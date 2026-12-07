@@ -464,7 +464,7 @@ const previewSites = coffeeSites.slice(0, 3);
     object-position: top center;
   }
 
-  .mini-media span {
+  .mini-media > span:not(.demo-pill) {
     display: grid;
     place-items: center;
     aspect-ratio: 16 / 9;
