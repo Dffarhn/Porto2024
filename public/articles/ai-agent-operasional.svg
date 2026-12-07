@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="50" x2="1460" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#132137"/>
+      <stop offset="1" stop-color="#080D16"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="430" y1="270" x2="1190" y2="730" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78E6D3"/>
+      <stop offset="1" stop-color="#8299FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" rx="40" fill="url(#background)"/>
+  <circle cx="800" cy="470" r="210" fill="#64DCCA" fill-opacity=".06"/>
+  <path d="M518 430H356V310H518M1082 430h162V310h-162M518 560H356v130h162m564-130h162v130h-162" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="518" y="330" width="564" height="340" rx="30" fill="#101A2A" stroke="url(#accent)" stroke-width="4"/>
+  <rect x="568" y="382" width="464" height="236" rx="22" fill="#0A111D" stroke="#2B3B52" stroke-width="2"/>
+  <circle cx="800" cy="500" r="118" fill="#111E30" stroke="url(#accent)" stroke-width="4"/>
+  <path d="M800 410v43m0 94v43m90-90h-43m-94 0h-43m154-64-30 30m-68 68-30 30m128 0-30-30m-68-68-30-30" stroke="#9BEBDD" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="800" cy="500" r="24" fill="#80E7D6"/>
+  <path d="M622 454h68m-68 46h46m-46 46h62m314-92h-55m55 46h-42m42 46h-62" stroke="#8194B1" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="704" cy="454" r="8" fill="#8299FF"/>
+  <circle cx="884" cy="546" r="8" fill="#8299FF"/>
+  <text x="800" y="800" text-anchor="middle" fill="#F3F6FB" font-family="Arial, sans-serif" font-size="45" font-weight="700">AI AGENT &amp; OPERASIONAL PLATFORM</text>
+  <text x="800" y="852" text-anchor="middle" fill="#AAB7C9" font-family="Arial, sans-serif" font-size="25">Menghubungkan percakapan dengan alur kerja nyata</text>
+</svg>
