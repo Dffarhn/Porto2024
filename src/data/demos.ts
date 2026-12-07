@@ -11,6 +11,12 @@ export interface DemoLink {
 }
 
 export const demos: Record<string, DemoLink> = {
+  imuii: {
+    href: "/projects/imuii/demo",
+    title: "Try the IMUII platform",
+    blurb:
+      "A playable replica of the dashboard and CLI: init a project from the terminal, import a GitHub repo or generate a portfolio with AI, then redeploy, fix a failing build by adding an environment variable, and read the pipeline logs.",
+  },
   mibebi: {
     href: "/projects/mibebi/demo",
     title: "Try the Mibebi cashier app",

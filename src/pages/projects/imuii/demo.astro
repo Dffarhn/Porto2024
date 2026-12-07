@@ -1,0 +1,86 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ImuiiDemo from "@/components/demos/imuii/ImuiiDemo";
+
+const siteURL = (Astro.site ?? new URL(Astro.url.origin)).href.replace(/\/$/, "");
+const jsonLdExtra = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteURL}/` },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${siteURL}/projects` },
+      { "@type": "ListItem", position: 3, name: "IMUII", item: `${siteURL}/projects/imuii` },
+      { "@type": "ListItem", position: 4, name: "Demo", item: `${siteURL}/projects/imuii/demo` },
+    ],
+  },
+];
+---
+
+<Layout
+  title="IMUII End-to-End Automation Platform · Interactive Demo"
+  description="Try a playable replica of IMUII: init a project from the CLI, import from GitHub or generate a portfolio with AI, then redeploy and read the pipeline logs."
+  imagePath="/og/imuii.jpg"
+  jsonLdExtra={jsonLdExtra}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  </Fragment>
+
+  <main class="demo-page">
+    <header class="demo-top">
+      <a href="/projects/imuii" class="demo-back">← Back to IMUII</a>
+      <span class="demo-tag">Interactive demo</span>
+    </header>
+
+    <section class="demo-intro">
+      <p class="kicker">IMUII · End-to-end automation</p>
+      <h1>From one command to a live deployment</h1>
+      <p class="lead">
+        IMUII automates the project lifecycle: initialize from the CLI, import from GitHub, or generate a site with AI, then track every
+        deployment, environment variable and log in one dashboard. This demo replays that loop in your browser.
+      </p>
+      <ol>
+        <li>Open <b>CLI</b>, run <i>imuii init</i>, name the project and pick a framework. Watch it get scaffolded and registered.</li>
+        <li>In <b>My Work</b>, open the new project and follow its pipeline log until it is <i>Deployed</i>.</li>
+        <li>Open <i>finance-web</i>: its deploy failed because <i>DATABASE_URL</i> is missing. Add it and press <i>Simpan dan deploy</i>.</li>
+        <li>In <b>Buat baru</b>, import a GitHub repo or generate a portfolio from a sample CV with AI.</li>
+      </ol>
+    </section>
+
+    <div class="frame" aria-label="IMUII app demo">
+      <div class="chrome">
+        <span></span><span></span><span></span>
+        <em>imuii.demo</em>
+      </div>
+      <div class="screen"><ImuiiDemo client:load /></div>
+    </div>
+    <p class="credit">
+      Not the real system: projects, repositories, logs and the AI step are fictional or simulated, with no backend, GitHub access or real deployment.</p>
+  </main>
+</Layout>
+
+<style>
+  .demo-page { min-height: 100dvh; padding: 1.25rem 1.5rem 3rem; }
+  .demo-top { display: flex; align-items: center; justify-content: space-between; max-width: 1180px; margin: 0 auto 1.5rem; }
+  .demo-back, .demo-tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--text-muted)); }
+  .demo-back:hover { color: rgb(var(--text)); opacity: 1; }
+  .demo-intro { max-width: 1180px; margin: 0 auto 1.75rem; color: rgb(var(--text-muted)); line-height: 1.65; }
+  .kicker { margin: 0 0 0.75rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  h1 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: rgb(var(--text)); }
+  .lead { margin: 0 0 1.25rem; max-width: 44rem; }
+  ol { list-style: decimal; margin: 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; max-width: 50rem; font-size: 0.92rem; }
+  ol b, ol i { color: rgb(var(--text)); }
+  .frame { max-width: 1180px; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 30px 70px rgba(0, 0, 0, 0.45); }
+  .chrome { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #1f1f21; }
+  .chrome span { width: 10px; height: 10px; border-radius: 50%; background: #444; }
+  .chrome em { margin-left: 10px; padding: 3px 14px; border-radius: 6px; background: #2c2c2f; color: #9a9a9f; font-family: var(--font-mono); font-size: 0.7rem; font-style: normal; }
+  .screen { height: min(780px, calc(100dvh - 5rem)); min-height: 560px; isolation: isolate; }
+  .credit { max-width: 1180px; margin: 1rem auto 0; font-size: 0.75rem; color: rgb(var(--text-muted)); }
+  @media (max-width: 720px) {
+    .demo-page { padding: 0.75rem 0.75rem 2rem; }
+    .demo-top { margin-bottom: 1rem; }
+    .frame { border-radius: 10px; }
+    .chrome em { display: none; }
+    .screen { height: calc(100dvh - 4rem); min-height: 520px; }
+  }
+</style>
