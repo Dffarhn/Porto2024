@@ -11,7 +11,10 @@ export async function getStaticPaths() {
 
 const { entry, all } = Astro.props;
 const { Content } = await entry.render();
-const { title, description, date, updated, tags, links } = entry.data;
+const { title, description, date, updated, tags, links, cover, coverAlt } = entry.data;
+const readMinutes = Math.max(1, Math.round(entry.body.split(/\s+/).length / 200));
+// SVG covers look fine on the page but are not valid social-share images.
+const ogPath = !cover.endsWith(".svg") ? cover : "/og.png";
 
 const navLinks = [
   { href: "/", text: "Home" },
@@ -42,24 +45,27 @@ const jsonLdExtra = [
     datePublished: date.toISOString(),
     dateModified: (updated ?? date).toISOString(),
     keywords: tags.join(", "),
+    image: new URL(ogPath, `${siteURL}/`).href,
     author: { "@id": `${siteURL}/#person` },
     mainEntityOfPage: { "@id": `${pageURL}#webpage` },
   },
 ];
 ---
 
-<Layout title={title} description={description} keywords={tags.join(", ")} ogType="article" jsonLdExtra={jsonLdExtra}>
+<Layout title={title} description={description} keywords={tags.join(", ")} imagePath={ogPath} ogType="article" jsonLdExtra={jsonLdExtra}>
   <Navbar navigasi={navLinks} />
   <main class="page">
     <article class="inner">
       <a class="back-link" href="/articles">All articles</a>
       <header>
         <p class="meta">
-          {fmt(date)}{updated && ` · updated ${fmt(updated)}`}{tags.length > 0 && ` · ${tags.join(" / ")}`}
+          {fmt(date)} · {readMinutes} min read{updated && ` · updated ${fmt(updated)}`}{tags.length > 0 && ` · ${tags.join(" / ")}`}
         </p>
         <h1>{title}</h1>
         <p class="lead">{description}</p>
       </header>
+
+      <img class="cover" src={cover} alt={coverAlt} decoding="async" fetchpriority="high" />
 
       <div class="prose"><Content /></div>
 
@@ -110,6 +116,8 @@ const jsonLdExtra = [
   h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; margin: 0 0 1rem; color: rgb(var(--text)); }
   .lead { color: rgb(var(--text-muted)); font-size: 1.05rem; line-height: 1.7; margin: 0 0 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(var(--border), 0.7); }
 
+  .cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid rgba(var(--border), 0.6); margin: -0.5rem 0 2.5rem; }
+
   .prose { color: rgb(var(--text-muted)); line-height: 1.8; }
   .prose :global(h2) { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; margin: 2.2rem 0 0.8rem; color: rgb(var(--text)); }
   .prose :global(h3) { font-size: 1.1rem; font-weight: 600; margin: 1.8rem 0 0.6rem; color: rgb(var(--text)); }
@@ -123,7 +131,10 @@ const jsonLdExtra = [
   .prose :global(pre) { padding: 1rem; overflow-x: auto; border-radius: 10px; border: 1px solid rgba(var(--border), 0.7); }
   .prose :global(pre code) { padding: 0; background: none; }
   .prose :global(blockquote) { padding-left: 1rem; border-left: 2px solid rgb(var(--border)); }
-  .prose :global(img) { max-width: 100%; border-radius: 10px; }
+  .prose :global(img) { display: block; max-width: 100%; height: auto; margin: 1.8rem auto 0.6rem; border-radius: 12px; border: 1px solid rgba(var(--border), 0.5); }
+  /* Caption: put it in italics on the line right after an image: ![alt](/x.jpg)
+*Caption* */
+  .prose :global(img + em) { display: block; text-align: center; font-size: 0.82rem; margin-bottom: 1.8rem; }
 
   .block { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(var(--border), 0.5); }
   .block h2 { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.8rem; color: rgb(var(--text)); }

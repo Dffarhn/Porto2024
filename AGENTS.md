@@ -14,6 +14,8 @@ description: "Ringkasan 1-2 kalimat (dipakai di daftar & SEO)"
 date: 2026-12-07            # YYYY-MM-DD
 updated: 2026-12-10         # opsional
 tags: ["Golang", "CI/CD"]
+cover: "/articles/slug-artikel.jpg"   # WAJIB, gambar sampul (16:10 / 16:9 ideal)
+coverAlt: "Deskripsi singkat gambar"       # WAJIB
 relatedProjects: ["imuii"]  # slug dari src/data/projects.ts
 relatedArticles: ["slug-artikel-lain"]  # nama file artikel lain tanpa .md
 links:                      # referensi, tampil di bagian "Links"
@@ -26,7 +28,12 @@ Isi artikel dalam Markdown. Link di dalam teks:
 - keluar: [teks](https://contoh.com)
 - proyek: [IMUII](/projects/imuii)
 - artikel lain: [teks](/articles/slug-artikel)
+- gambar di isi: ![alt](/articles/foto.jpg) lalu baris berikutnya *keterangan miring*
 ```
+
+Gambar: simpan di `public/articles/` (jpg/png/webp, usahakan < 300 KB, lebar ~1600px) dan rujuk dengan path `/articles/nama-file.ext`.
+**Setiap artikel wajib punya `cover` dan `coverAlt`**; tanpa itu `npm run build` gagal dan artikel tidak akan tayang.
+Cover tampil di daftar artikel, di atas artikel, dan jadi gambar saat dibagikan (SVG tidak dipakai untuk share, otomatis pakai gambar default).
 
 Slug yang salah di `relatedProjects`/`relatedArticles` diabaikan diam-diam, jadi cek ejaannya.
 

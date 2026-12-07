@@ -8,6 +8,7 @@ import AboutPage from "@/components/LandingPage/AboutPage.astro";
 import Achievements from "@/components/LandingPage/Achievements.astro";
 import WorkExperience from "@/components/LandingPage/WorkExperience.astro";
 import Education from "@/components/LandingPage/Education.astro";
+import LatestArticles from "@/components/LandingPage/LatestArticles.astro";
 import { featuredProjects } from "@/data/projects";
 
 const navLinks = [
@@ -51,7 +52,9 @@ const jsonLdExtra = [
 
   <section class="overflow-hidden" id="projects">
     <!-- Project cards + 1 Coffee 1 Web series -->
-    <CardProject />
+    <CardProject>
+      <LatestArticles />
+    </CardProject>
   </section>
   
   <section id="work-experience">

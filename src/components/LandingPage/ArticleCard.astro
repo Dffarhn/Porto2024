@@ -1,0 +1,163 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"articles">;
+  /** Position in the grid; shown as a small number badge and staggers the reveal. */
+  index?: number;
+}
+
+const { entry, index = 0 } = Astro.props;
+const { title, description, date, tags, cover, coverAlt } = entry.data;
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const minutes = Math.max(1, Math.round(entry.body.split(/\s+/).length / 200));
+---
+
+<a class="article-card" data-reveal style={`--i:${index % 3}`} href={`/articles/${entry.slug}`}>
+  <div class="article-media">
+    <img src={cover} alt={coverAlt} loading="lazy" decoding="async" />
+    <span class="article-no">{String(index + 1).padStart(2, "0")}</span>
+  </div>
+  <div class="article-body">
+    <p class="article-meta">{fmt(date)} · {minutes} min read</p>
+    <h3>{title}</h3>
+    <p class="article-desc">{description}</p>
+    <div class="article-foot">
+      {tags.length > 0 ? (
+        <ul class="article-tags">
+          {tags.slice(0, 2).map((t) => <li>{t}</li>)}
+        </ul>
+      ) : <span />}
+      <span class="article-read">Read <span aria-hidden="true">↗</span></span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .article-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .article-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .article-card:hover .article-media img {
+    transform: scale(1.05);
+  }
+
+  .article-no {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
+  .article-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+    padding: 1.25rem 1.25rem 1.1rem;
+  }
+
+  .article-meta {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(var(--text-muted));
+  }
+
+  .article-card h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .article-card:hover h3 {
+    color: var(--signal);
+  }
+
+  .article-desc {
+    margin: 0;
+    line-height: 1.55;
+    color: rgb(var(--text-muted));
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .article-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(var(--border), 0.6);
+  }
+
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: rgb(var(--text-muted));
+  }
+
+  .article-tags li {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+  }
+
+  .article-read {
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .article-card:hover .article-read {
+    color: var(--signal);
+  }
+</style>

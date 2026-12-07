@@ -87,11 +87,14 @@ const previewSites = coffeeSites.slice(0, 3);
     )}
   </div>
 
+  <!-- Optional content injected by the page (e.g. the latest articles), shown before the coffee series. -->
+  <slot />
+
   {series && (
     <div class="coffee-section" id="one-coffee-one-web">
       <div class="coffee-inner">
         <header class="coffee-heading">
-          <p class="section-index" data-reveal="fade">03 / Creative playground</p>
+          <p class="section-index" data-reveal="fade">04 / Creative playground</p>
           <div>
             <p class="coffee-count" data-reveal style="--i:1">{coffeeSites.length} places · {coffeeSites.length} visual languages</p>
             <h2 data-split style="--sd:100ms">One coffee.<br /><em>One website.</em></h2>

@@ -1,0 +1,124 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "./ArticleCard.astro";
+
+const latest = (await getCollection("articles", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+---
+
+{latest.length > 0 && (
+  <div class="articles-section" id="articles">
+    <div class="articles-inner">
+      <header class="articles-heading">
+        <p class="section-index" data-reveal="fade">03 / Writing</p>
+        <div>
+          <h2 data-split>Notes &amp; <em>write-ups.</em></h2>
+          <p data-reveal style="--i:3">Articles on how things were built, with links to the projects and references behind them.</p>
+        </div>
+      </header>
+
+      <div class="articles-grid">
+        {latest.map((a, index) => (
+          <ArticleCard entry={a} index={index} />
+        ))}
+      </div>
+
+      <div class="articles-actions" data-reveal="fade">
+        <a class="all-link" href="/articles">All articles <span>↗</span></a>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .articles-section {
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+  }
+
+  .articles-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: clamp(5rem, 10vw, 9rem) 1.5rem;
+  }
+
+  .articles-heading {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.35fr) 1.1fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .section-index {
+    margin: 0;
+    align-self: start;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--text-muted));
+  }
+
+  .articles-heading h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(3.1rem, 7vw, 7rem);
+    font-weight: 500;
+    letter-spacing: -0.075em;
+    line-height: 0.9;
+  }
+
+  .articles-heading h2 em {
+    color: var(--signal);
+    font-weight: 400;
+  }
+
+  .articles-heading p:not(.section-index) {
+    margin: 0;
+    max-width: 34rem;
+    line-height: 1.6;
+    color: rgb(var(--text-muted));
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .articles-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .all-link {
+    color: var(--ink);
+    font-size: 1.1rem;
+  }
+
+  .all-link:hover {
+    color: var(--signal);
+  }
+
+  @media (max-width: 900px) {
+    .articles-heading {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .articles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .articles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
