@@ -11,7 +11,7 @@ links:
   - label: "Google ML Kit: Text Recognition"
     href: "https://developers.google.com/ml-kit/vision/text-recognition/v2"
   - label: "OpenAI API documentation"
-    href: "https://platform.openai.com/docs/overview"
+    href: "https://platform.openai.com/docs"
   - label: "Cek Produk Halal BPJPH"
     href: "https://bpjph.halal.go.id/cari/sertifikat"
 draft: false
