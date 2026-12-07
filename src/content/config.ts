@@ -4,7 +4,10 @@ const articles = defineCollection({
   type: "content",
   schema: z.object({
     title: z.string(),
-    description: z.string(),
+    /** Meta description / search snippet. Google cuts snippets at ~160 characters. */
+    description: z.string().min(50).max(160),
+    /** Language of the article body; drives <html lang>, og:locale and JSON-LD inLanguage. */
+    lang: z.enum(["id", "en"]).default("id"),
     /** ISO date, e.g. 2026-12-07 */
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),

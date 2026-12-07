@@ -1,6 +1,6 @@
 ---
 title: "Teknologi Satelit Indonesia: BRIN Jajaki Kolaborasi dan Siapkan NEO-1"
-description: "BRIN menjajaki kerja sama satelit dengan Prancis, menargetkan NEO-1 pada 2027, dan mengembangkan GEOMIMO. Nilai berikutnya ada pada pengolahan data agar siap digunakan."
+description: "BRIN menjajaki kerja sama satelit dengan Prancis, menargetkan NEO-1 pada 2027 dan mengembangkan GEOMIMO. Nilai berikutnya ada pada pengolahan datanya."
 date: 2026-12-07
 tags: ["Teknologi Indonesia", "BRIN", "Satelit", "Geospasial"]
 cover: "/articles/brin-satelit-pengolahan-data-2026.webp"

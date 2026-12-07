@@ -10,7 +10,8 @@ Buat file `src/content/articles/<slug>.md` (slug = nama file, huruf kecil, pakai
 ```md
 ---
 title: "Judul"
-description: "Ringkasan 1-2 kalimat (dipakai di daftar & SEO)"
+description: "Ringkasan 50-160 karakter, menjawab isi artikel (snippet Google & kartu share)"
+lang: id                    # id (default) atau en, sesuai bahasa isi artikel
 date: 2026-12-07            # YYYY-MM-DD
 updated: 2026-12-10         # opsional
 tags: ["Golang", "CI/CD"]
@@ -35,7 +36,19 @@ Gambar: simpan di `public/articles/` (jpg/png/webp, usahakan < 300 KB, lebar ~16
 **Setiap artikel wajib punya `cover` dan `coverAlt`**; tanpa itu `npm run build` gagal dan artikel tidak akan tayang.
 Cover tampil di daftar artikel, di atas artikel, dan jadi gambar saat dibagikan (SVG tidak dipakai untuk share, otomatis pakai gambar default).
 
+### Aturan SEO (dicek build / dibuat otomatis)
+
+- `description` 50-160 karakter (build gagal di luar itu). Jangan sama antar artikel; tulis kalimat yang menjelaskan isi, bukan pembuka umum.
+- `title` ideal <= 60 karakter (judul tab ditambah " | Daffa Raihan"), memuat kata kunci utama di depan.
+- `lang` harus sesuai bahasa tulisan, supaya `<html lang>`, `og:locale` dan JSON-LD benar.
+- Isi artikel: satu topik, minimal ~300 kata, subjudul `##` (jangan pakai `#`, judul sudah H1), dan minimal 2 link internal ke `/projects/...` atau `/articles/...`.
+- Cover: `.webp`/`.jpg`/`.png` rasio ~16:9 atau 1.91:1, lebar >= 1200px. Cover `.svg` tidak bisa dipakai sebagai gambar share (jatuh ke gambar default), jadi hindari.
+- Gambar di isi wajib punya alt yang deskriptif.
+- `updated:` diisi saat artikel direvisi; dipakai sebagai `lastmod` di sitemap dan `dateModified`.
+- Otomatis dibuat: canonical, Open Graph + `article:*`, Twitter card, JSON-LD (BlogPosting, Breadcrumb, Blog/ItemList di `/articles`), sitemap dengan `lastmod`, `/rss.xml`, daftar artikel di `/llms.txt`, dan "Related articles" (diisi otomatis dari tag yang sama bila `relatedArticles` kosong). Artikel `draft: true` tidak masuk satu pun dari itu.
+
 Slug yang salah di `relatedProjects`/`relatedArticles` diabaikan diam-diam, jadi cek ejaannya.
+`public/llms.txt` sudah dipindah: edit profil di `src/data/llms-base.txt`, daftar artikel ditambahkan otomatis.
 
 ## Menambah mockup interaktif ("web dalam web")
 

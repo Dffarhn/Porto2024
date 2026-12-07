@@ -12,6 +12,7 @@ links:
     href: "https://docs.astro.build/en/guides/content-collections/"
   - label: "Go"
     href: "https://go.dev/"
+draft: true
 ---
 
 Ini artikel contoh. Hapus atau ubah sesuka hati; file baru cukup ditaruh di `src/content/articles/`.

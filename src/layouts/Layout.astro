@@ -12,6 +12,14 @@ interface Props {
   ogType?: "website" | "article";
   /** Extra schema.org nodes appended to the page's @graph. */
   jsonLdExtra?: Record<string, unknown>[];
+  /** Page language (default "en"). Articles pass their own. */
+  lang?: "en" | "id";
+  /** Real pixel size of imagePath. Omitted => no og:image:width/height tags instead of wrong ones. */
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
+  /** Adds article:* Open Graph tags. */
+  article?: { publishedTime: Date; modifiedTime?: Date; tags?: string[] };
 }
 
 const {
@@ -23,7 +31,17 @@ const {
   noindex = false,
   ogType = "website",
   jsonLdExtra = [],
+  lang = "en",
+  imageWidth,
+  imageHeight,
+  imageAlt,
+  article,
 } = Astro.props;
+const isDefaultImage = imagePath === "/og.png" || imagePath.startsWith("/og/");
+// The built-in OG images are 1200x630; custom ones (article covers) only get dimensions when given.
+const ogWidth = imageWidth ?? (isDefaultImage ? 1200 : undefined);
+const ogHeight = imageHeight ?? (isDefaultImage ? 630 : undefined);
+const ogLocale = lang === "id" ? "id_ID" : "en_US";
 
 const canonicalURL = Astro.site
   ? new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site).href
@@ -93,7 +111,7 @@ const jsonLd = {
       isPartOf: { "@id": `${siteURL}/#website` },
       about: { "@id": `${siteURL}/#person` },
       primaryImageOfPage: { "@type": "ImageObject", url: ogImageURL },
-      inLanguage: "en",
+      inLanguage: lang,
     },
     ...jsonLdExtra,
   ],
@@ -101,7 +119,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -131,6 +149,7 @@ const jsonLd = {
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <meta name="theme-color" content="#f2f0e8" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title="Daffa Raihan · Articles" href="/rss.xml" />
 
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
@@ -138,18 +157,26 @@ const jsonLd = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${fullTitle}`} />
+    {ogWidth && <meta property="og:image:width" content={String(ogWidth)} />}
+    {ogHeight && <meta property="og:image:height" content={String(ogHeight)} />}
+    <meta property="og:image:alt" content={imageAlt ?? fullTitle} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Daffa Raihan" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale} />
+    {article && (
+      <>
+        <meta property="article:published_time" content={article.publishedTime.toISOString()} />
+        <meta property="article:modified_time" content={(article.modifiedTime ?? article.publishedTime).toISOString()} />
+        <meta property="article:author" content={`${siteURL}/`} />
+        {(article.tags ?? []).map((tag) => <meta property="article:tag" content={tag} />)}
+      </>
+    )}
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:title" content={fullTitle} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImageURL} />
-    <meta property="twitter:image:alt" content={fullTitle} />
+    <meta property="twitter:image:alt" content={imageAlt ?? fullTitle} />
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:domain" content="daffaraihan.vercel.app" />
     {twitterHandle ? (

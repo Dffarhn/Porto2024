@@ -1,6 +1,6 @@
 ---
 title: "AI dan Kriptografi: Apa Arti Temuan OpenAI–Anthropic bagi Keamanan Internet?"
-description: "OpenAI dan Anthropic melaporkan bahwa model yang belum dirilis membantu menemukan kelemahan kriptografi yang sudah lama ada. Berikut konteks pengumuman dan langkah migrasi pasca-kuantum."
+description: "OpenAI dan Anthropic melaporkan model yang belum dirilis membantu menemukan kelemahan kriptografi lama. Simak konteksnya dan langkah migrasi pasca-kuantum."
 date: 2026-12-07
 tags: ["AI", "Keamanan Siber", "Kriptografi", "Post-Quantum Cryptography"]
 cover: "/articles/ai-cryptography-december-2026.webp"

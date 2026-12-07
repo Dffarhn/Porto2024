@@ -14,11 +14,48 @@ const navLinks = [
 const articles = (await getCollection("articles", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+
+const siteURL = (Astro.site ?? new URL(Astro.url.origin)).href.replace(/\/$/, "");
+const jsonLdExtra = [
+  {
+    "@type": "Blog",
+    "@id": `${siteURL}/articles#blog`,
+    name: "Daffa Raihan · Articles",
+    url: `${siteURL}/articles`,
+    inLanguage: "id",
+    author: { "@id": `${siteURL}/#person` },
+    publisher: { "@id": `${siteURL}/#person` },
+    blogPost: articles.map((a) => ({
+      "@type": "BlogPosting",
+      "@id": `${siteURL}/articles/${a.slug}#article`,
+      headline: a.data.title,
+      url: `${siteURL}/articles/${a.slug}`,
+      datePublished: a.data.date.toISOString(),
+    })),
+  },
+  {
+    "@type": "ItemList",
+    itemListElement: articles.map((a, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${siteURL}/articles/${a.slug}`,
+      name: a.data.title,
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteURL}/` },
+      { "@type": "ListItem", position: 2, name: "Articles", item: `${siteURL}/articles` },
+    ],
+  },
+];
 ---
 
 <Layout
-  title="Articles"
-  description="Notes and write-ups by Daffa Raihan on building web, backend and AI systems."
+  title="Articles on Web, Backend & AI Engineering"
+  description="Write-ups by Daffa Raihan on building production web, backend and AI systems: automation, pesantren platforms, OCR, and AI agents."
+  jsonLdExtra={jsonLdExtra}
 >
   <Navbar navigasi={navLinks} />
   <main class="page">
