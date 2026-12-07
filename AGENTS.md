@@ -58,6 +58,11 @@ Lihat entri `imuii` sebagai contoh dan union `Block` di file yang sama untuk fie
 Gunakan data demo yang wajar; jangan mengarang angka klaim yang tidak ada di `projects.ts`.
 Proyek tanpa entri tidak menampilkan bagian "Try it".
 
+### Demo kustom (stateful)
+
+Untuk demo yang lebih kaya dari blok generik (mis. kasir dengan keranjang dan laporan), buat komponen React di `src/components/demos/`, halaman khusus di `src/pages/projects/<slug>/demo.astro` (contoh: `/projects/mibebi/demo`, komponen dipasang dengan `client:load` di dalam bingkai ponsel), lalu daftarkan di `src/data/demos.ts` (key = slug proyek) supaya halaman proyek menampilkan kartu "Try it" yang menautkan ke demo. Demo kustom didahulukan dari mockup generik. Contoh: `MibebiDemo.tsx` (replika alur kasir Mibebi, gaya mengikuti app Flutter aslinya).
+Aturan: replika dibuat dari data contoh, tanpa backend, tanpa kunci/API key, dan jangan menyalin kode atau data asli aplikasi klien. Beri catatan di UI bahwa ini demo.
+
 ## Menambah proyek
 
 Tambahkan objek ke array `projects` di `src/data/projects.ts` (halaman `/projects/<slug>` dibuat otomatis).

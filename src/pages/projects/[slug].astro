@@ -5,6 +5,7 @@ import { projects } from "@/data/projects";
 import type { Project } from "@/data/projects";
 import { mockups } from "@/data/mockups";
 import MockupFrame from "@/components/MockupFrame";
+import { demos } from "@/data/demos";
 
 // The site is fully static: one page per project is generated at build time.
 export function getStaticPaths() {
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 
 const { project } = Astro.props;
 const mockup = mockups[project.slug];
+const demo = demos[project.slug];
 
 const navLinks = [
   { href: "/", text: "Home" },
@@ -143,10 +145,19 @@ const jsonLdExtra = [
         </div>
       </header>
 
-      {mockup && (
+      {(demo || mockup) && (
         <section class="detail-section">
           <h2>Try it</h2>
-          <MockupFrame client:visible mockup={mockup} accent={project.accent} />
+          {demo ? (
+            <a class="demo-card" href={demo.href}>
+              {demo.image && <img class="demo-card-img" src={demo.image} alt="" loading="lazy" decoding="async" />}
+              <span class="demo-card-body">
+                <strong>{demo.title}</strong>
+                <span>{demo.blurb}</span>
+                <span class="demo-card-cta">Open the live demo ↗</span>
+              </span>
+            </a>
+          ) : <MockupFrame client:visible mockup={mockup} accent={project.accent} />}
         </section>
       )}
 
@@ -428,6 +439,15 @@ const jsonLdExtra = [
   .frame-body li::before {
     content: "– ";
   }
+
+  .demo-card { display: grid; gap: 1.25rem; padding: 1.25rem; border: 1px solid rgba(var(--border), 0.8); border-radius: var(--radius-lg); background: rgb(var(--background-light)); color: inherit; }
+  .demo-card:hover { opacity: 1; border-color: rgb(var(--text-muted)); }
+  .demo-card-img { width: 100%; max-height: 22rem; object-fit: cover; object-position: top center; border-radius: 12px; border: 1px solid rgba(var(--border), 0.6); }
+  .demo-card-body { display: grid; gap: 0.6rem; align-content: center; }
+  .demo-card-body strong { font-size: 1.15rem; letter-spacing: -0.02em; color: rgb(var(--text)); }
+  .demo-card-body > span { color: rgb(var(--text-muted)); line-height: 1.6; }
+  .demo-card-cta { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: rgb(var(--text)) !important; text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 760px) { .demo-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
   .detail-section {
     margin: 2.5rem 0;
