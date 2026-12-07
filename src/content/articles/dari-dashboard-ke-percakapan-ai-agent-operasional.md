@@ -6,7 +6,7 @@ tags: ["AI", "Automation", "Developer Tools"]
 cover: "/articles/ai-agent-operasional.svg"
 coverAlt: "Ilustrasi AI agent di tengah antarmuka platform dengan jalur menuju operasional."
 relatedProjects: ["imuii", "hermes"]
-relatedArticles: []
+relatedArticles: ["chatbot-pesantren-berbasis-dokumen", "tryout-kedokteran-online-ai-assistant"]
 draft: false
 ---
 
@@ -46,7 +46,9 @@ Percakapan tidak harus menggantikan dashboard atau CLI. Ketiganya bisa melayani 
 
 Discord menambah jalur akses ketika pengguna sedang berada di luar dashboard. Namun, hasil tindakan tetap perlu terhubung kembali ke proyek dan status yang sama di IMUII.
 
-## Mengurangi perpindahan konteks
+## Hermes di konteks produk lain
+
+Hermes juga digunakan di luar operasional developer. Pada **[chatbot pesantren berbasis dokumen](/articles/chatbot-pesantren-berbasis-dokumen)**, agent membantu menjawab pertanyaan berdasarkan materi sekolah. Pada **[tryout kedokteran dengan AI assistant dan live class](/articles/tryout-kedokteran-online-ai-assistant)**, agent ditempatkan dalam pengalaman belajar. Peran agent mengikuti tugas dan sumber informasi yang tersedia di tiap produk.
 
 Nilai AI agent operasional bukan karena semua pekerjaan harus dilakukan lewat chat. Nilainya muncul ketika pengguna lebih cepat menemukan langkah yang dibutuhkan, tanpa kehilangan keterlacakan dan kendali atas sistem.
 
