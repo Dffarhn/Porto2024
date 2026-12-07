@@ -1,0 +1,43 @@
+# Panduan untuk AI (Claude, ChatGPT, dll.)
+
+Situs ini statis (Astro). Push ke `main` => Vercel build & deploy otomatis. Semua konten berbasis file, jadi cukup edit/tambah file lalu commit.
+Sebelum push, jalankan `npm run build` (menjalankan `astro check` + build) dan pastikan lolos.
+
+## Menambah artikel
+
+Buat file `src/content/articles/<slug>.md` (slug = nama file, huruf kecil, pakai `-`).
+
+```md
+---
+title: "Judul"
+description: "Ringkasan 1-2 kalimat (dipakai di daftar & SEO)"
+date: 2026-12-07            # YYYY-MM-DD
+updated: 2026-12-10         # opsional
+tags: ["Golang", "CI/CD"]
+relatedProjects: ["imuii"]  # slug dari src/data/projects.ts
+relatedArticles: ["slug-artikel-lain"]  # nama file artikel lain tanpa .md
+links:                      # referensi, tampil di bagian "Links"
+  - label: "Nama link"
+    href: "https://contoh.com"   # harus URL lengkap
+draft: false                # true = tidak ikut build
+---
+
+Isi artikel dalam Markdown. Link di dalam teks:
+- keluar: [teks](https://contoh.com)
+- proyek: [IMUII](/projects/imuii)
+- artikel lain: [teks](/articles/slug-artikel)
+```
+
+Slug yang salah di `relatedProjects`/`relatedArticles` diabaikan diam-diam, jadi cek ejaannya.
+
+## Menambah mockup interaktif ("web dalam web")
+
+Edit `src/data/mockups.ts`, tambahkan entri di objek `mockups` dengan **key = slug proyek** (harus ada di `src/data/projects.ts`).
+Tidak perlu menulis React: `screens` (menu samping) berisi `blocks` bertipe `text | stats | list | cards | table | chat | terminal | form`.
+Lihat entri `imuii` sebagai contoh dan union `Block` di file yang sama untuk field lengkapnya.
+Gunakan data demo yang wajar; jangan mengarang angka klaim yang tidak ada di `projects.ts`.
+Proyek tanpa entri tidak menampilkan bagian "Try it".
+
+## Menambah proyek
+
+Tambahkan objek ke array `projects` di `src/data/projects.ts` (halaman `/projects/<slug>` dibuat otomatis).

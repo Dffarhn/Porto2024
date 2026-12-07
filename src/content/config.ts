@@ -1,0 +1,25 @@
+import { defineCollection, z } from "astro:content";
+
+const articles = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** ISO date, e.g. 2026-12-07 */
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    /** Slugs from src/data/projects.ts that this article links to. */
+    relatedProjects: z.array(z.string()).default([]),
+    /** Slugs of other articles (file name without .md) that this article links to. */
+    relatedArticles: z.array(z.string()).default([]),
+    /** Extra references shown in a "Links" section under the article. */
+    links: z
+      .array(z.object({ label: z.string(), href: z.string().url() }))
+      .default([]),
+    /** draft: true keeps the article out of the build. */
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { articles };

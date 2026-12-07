@@ -3,6 +3,8 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/LandingPage/Navbar.astro";
 import { projects } from "@/data/projects";
 import type { Project } from "@/data/projects";
+import { mockups } from "@/data/mockups";
+import MockupFrame from "@/components/MockupFrame";
 
 // The site is fully static: one page per project is generated at build time.
 export function getStaticPaths() {
@@ -10,6 +12,7 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const mockup = mockups[project.slug];
 
 const navLinks = [
   { href: "/", text: "Home" },
@@ -139,6 +142,13 @@ const jsonLdExtra = [
           )}
         </div>
       </header>
+
+      {mockup && (
+        <section class="detail-section">
+          <h2>Try it</h2>
+          <MockupFrame client:visible mockup={mockup} accent={project.accent} />
+        </section>
+      )}
 
       {project.features.length > 0 && (
         <section class="detail-section">
