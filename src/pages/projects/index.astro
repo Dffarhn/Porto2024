@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/LandingPage/Navbar.astro";
 import { featuredProjects, seriesProjects, allTags } from "@/data/projects";
+import { demos } from "@/data/demos";
 
 const projects = [...featuredProjects, ...seriesProjects];
 
@@ -70,7 +71,7 @@ const jsonLdExtra = [
           <li data-tags={project.tagList.join(",")}>
             <a class="row" href={`/projects/${project.slug}`} style={`--project-accent: rgb(${project.accent})`}>
               <span class="num">{String(index + 1).padStart(2, "0")}</span>
-              <span class="name">{project.title}</span>
+              <span class="name">{project.title}{demos[project.slug] && <em class="demo-pill">Live demo</em>}</span>
               <span class="sub">{project.subtitle}</span>
               <span class="stack">{project.stack}</span>
               <span class="arrow">↗</span>
@@ -187,6 +188,21 @@ const jsonLdExtra = [
 
   .arrow {
     text-align: right;
+  }
+
+  .demo-pill {
+    display: inline-block;
+    margin-left: 0.7rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-style: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: middle;
   }
 
   .peek {

@@ -1,5 +1,6 @@
 ---
 import { spotlightProjects, moreProjects, allTags, seriesProjects } from "@/data/projects";
+import { demos } from "@/data/demos";
 
 const INITIAL_VISIBLE = 6;
 
@@ -27,6 +28,7 @@ const previewSites = coffeeSites.slice(0, 3);
             ) : (
               <div class="project-placeholder">{project.initials}</div>
             )}
+            {demos[project.slug] && <span class="demo-pill"><i></i>Live demo</span>}
             <span class="open-mark">View case ↗</span>
           </a>
 
@@ -39,6 +41,9 @@ const previewSites = coffeeSites.slice(0, 3);
             <p class="project-subtitle" data-reveal style="--i:2">{project.subtitle}</p>
             <p class="project-description" data-reveal style="--i:3">{project.shortDescription}</p>
             {project.impact && <p class="project-impact" data-reveal style="--i:4">{project.impact}</p>}
+            {demos[project.slug] && (
+              <a class="demo-cta" data-reveal style="--i:4" href={demos[project.slug].href}><i></i>Try the interactive demo <span>↗</span></a>
+            )}
             {project.techStack.length > 0 && (
               <ul class="project-stack" data-reveal style="--i:5">
                 {project.techStack.slice(0, 4).map((item) => <li>{item}</li>)}
@@ -64,6 +69,7 @@ const previewSites = coffeeSites.slice(0, 3);
             <a class="mini" data-reveal style={`--i:${index % 3}; --project-accent: rgb(${project.accent})`} href={`/projects/${project.slug}`} data-tags={(project.tags ?? []).join(",")}>
               <div class="mini-media">
                 {project.img ? <img src={project.img} alt={`Preview of ${project.title}`} loading="lazy" decoding="async" /> : <span>{project.initials}</span>}
+                {demos[project.slug] && <span class="demo-pill"><i></i>Live demo</span>}
               </div>
               <div class="mini-body">
                 <h4>{project.title}</h4>
@@ -217,6 +223,66 @@ const previewSites = coffeeSites.slice(0, 3);
 
   .project-media:hover img {
     transform: scale(1.025);
+  }
+
+  .demo-pill {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .demo-pill i,
+  .demo-cta i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+    animation: demo-ping 1.8s infinite;
+  }
+
+  .mini-media { position: relative; }
+
+  .demo-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.5rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .demo-cta:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  @keyframes demo-ping {
+    70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-pill i, .demo-cta i { animation: none; }
   }
 
   .project-placeholder {

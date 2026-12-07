@@ -1,0 +1,85 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ItcDemo from "@/components/demos/itc/ItcDemo";
+
+const siteURL = (Astro.site ?? new URL(Astro.url.origin)).href.replace(/\/$/, "");
+const jsonLdExtra = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteURL}/` },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${siteURL}/projects` },
+      { "@type": "ListItem", position: 3, name: "IT Centrum Finance", item: `${siteURL}/projects/it-centrum-finance` },
+      { "@type": "ListItem", position: 4, name: "Demo", item: `${siteURL}/projects/it-centrum-finance/demo` },
+    ],
+  },
+];
+---
+
+<Layout
+  title="IT Centrum Finance · Interactive Demo"
+  description="Try a playable replica of the IT Centrum finance app: double-entry journals, balance sheet, income statement, general ledger and client invoices."
+  imagePath="/og/it-centrum-finance.jpg"
+  jsonLdExtra={jsonLdExtra}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" />
+  </Fragment>
+
+  <main class="demo-page">
+    <header class="demo-top">
+      <a href="/projects/it-centrum-finance" class="demo-back">← Back to IT Centrum Finance</a>
+      <span class="demo-tag">Interactive demo</span>
+    </header>
+
+    <section class="demo-intro">
+      <p class="kicker">IT Centrum Finance · Accounting</p>
+      <h1>A small ledger that really balances</h1>
+      <p class="lead">
+        A playable replica of the finance app I built. Every transaction is a double-entry journal, and the dashboard, balance sheet, income
+        statement, general ledger and project profit are all calculated from those journals. It runs in your browser with sample data.
+      </p>
+      <ol>
+        <li><b>Jurnal</b> press <i>Tambah Jurnal</i>, pick Pemasukan or Pengeluaran, and check the journal preview. Withholding tax is optional on expenses.</li>
+        <li><b>Laporan</b> see the new entry in <i>Neraca</i> (it stays balanced), <i>Laba rugi</i> and <i>Buku besar</i> with running balance.</li>
+        <li><b>Client Invoice</b> open a sent invoice, press <i>Tandai Lunas</i> (a journal with tax split is created), then <i>Batalkan</i> to see the reversing journal.</li>
+        <li><b>Dashboard</b> and <b>Client Projects</b> update live. <i>Reset demo</i> in the sidebar restores the sample data.</li>
+      </ol>
+    </section>
+
+    <div class="frame" aria-label="IT Centrum Finance app demo">
+      <div class="chrome">
+        <span></span><span></span><span></span>
+        <em>finance.demo/overview</em>
+      </div>
+      <div class="screen"><ItcDemo client:load /></div>
+    </div>
+    <p class="credit">Not the real app: all clients, projects, amounts and accounts are fictional, with no backend or database.</p>
+  </main>
+</Layout>
+
+<style>
+  .demo-page { min-height: 100dvh; padding: 1.25rem 1.5rem 3rem; }
+  .demo-top { display: flex; align-items: center; justify-content: space-between; max-width: 1180px; margin: 0 auto 1.5rem; }
+  .demo-back, .demo-tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--text-muted)); }
+  .demo-back:hover { color: rgb(var(--text)); opacity: 1; }
+  .demo-intro { max-width: 1180px; margin: 0 auto 1.75rem; color: rgb(var(--text-muted)); line-height: 1.65; }
+  .kicker { margin: 0 0 0.75rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  h1 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: rgb(var(--text)); }
+  .lead { margin: 0 0 1.25rem; max-width: 44rem; }
+  ol { list-style: decimal; margin: 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; max-width: 50rem; font-size: 0.92rem; }
+  ol b, ol i { color: rgb(var(--text)); }
+  .frame { max-width: 1180px; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 30px 70px rgba(0, 0, 0, 0.45); }
+  .chrome { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #1f1f21; }
+  .chrome span { width: 10px; height: 10px; border-radius: 50%; background: #444; }
+  .chrome em { margin-left: 10px; padding: 3px 14px; border-radius: 6px; background: #2c2c2f; color: #9a9a9f; font-family: var(--font-mono); font-size: 0.7rem; font-style: normal; }
+  .screen { height: min(780px, calc(100dvh - 5rem)); min-height: 560px; isolation: isolate; }
+  .credit { max-width: 1180px; margin: 1rem auto 0; font-size: 0.75rem; color: rgb(var(--text-muted)); }
+  @media (max-width: 720px) {
+    .demo-page { padding: 0.75rem 0.75rem 2rem; }
+    .demo-top { margin-bottom: 1rem; }
+    .frame { border-radius: 10px; }
+    .chrome em { display: none; }
+    .screen { height: calc(100dvh - 4rem); min-height: 520px; }
+  }
+</style>

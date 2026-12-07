@@ -111,6 +111,10 @@ const jsonLdExtra = [
             )}
           </dl>
 
+          {demo && (
+            <a class="hero-demo" href={demo.href}><i></i>Try the interactive demo <span>↗</span></a>
+          )}
+
           {project.links && project.links.length > 0 && (
             <div class="link-row">
               {project.links.map((link) => (
@@ -345,6 +349,25 @@ const jsonLdExtra = [
     margin: 0.2rem 0 0;
     color: rgb(var(--text));
   }
+
+  .hero-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    padding: 0.8rem 1.3rem;
+    border-radius: 999px;
+    background: rgb(var(--text));
+    color: rgb(var(--background));
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hero-demo:hover { opacity: 0.85; }
+  .hero-demo i { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: hero-ping 1.8s infinite; }
+  @keyframes hero-ping { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } }
+  @media (prefers-reduced-motion: reduce) { .hero-demo i { animation: none; } }
 
   .link-row {
     display: flex;

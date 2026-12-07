@@ -1,0 +1,95 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import HalalMateDemo from "@/components/demos/halalmate/HalalMateDemo";
+
+const siteURL = (Astro.site ?? new URL(Astro.url.origin)).href.replace(/\/$/, "");
+const jsonLdExtra = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteURL}/` },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${siteURL}/projects` },
+      { "@type": "ListItem", position: 3, name: "HalalMate", item: `${siteURL}/projects/halalmate` },
+      { "@type": "ListItem", position: 4, name: "Demo", item: `${siteURL}/projects/halalmate/demo` },
+    ],
+  },
+];
+---
+
+<Layout
+  title="HalalMate App · Interactive Demo"
+  description="Try a playable replica of HalalMate: scan snack packaging, read the AI halal verdict with dalil and madzhab views, chat with HocaAI and check restaurants."
+  imagePath="/og/halalmate.jpg"
+  jsonLdExtra={jsonLdExtra}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Icons&family=Material+Icons+Outlined&family=Material+Icons+Round&display=block"
+    />
+  </Fragment>
+
+  <main class="demo-page">
+    <header class="demo-top">
+      <a href="/projects/halalmate" class="demo-back">← Back to HalalMate</a>
+      <span class="demo-tag">Interactive demo</span>
+    </header>
+
+    <div class="demo-layout">
+      <aside class="demo-guide">
+        <p class="kicker">HalalMate · Halal food assistant</p>
+        <h1>Scan a snack, get a verdict</h1>
+        <p class="lead">
+          This is a playable replica of the Flutter app. The layout and colours follow the real app, and the AI pipeline
+          is simulated with sample products. Everything runs in your browser.
+        </p>
+        <ol>
+          <li><b>Snack</b> tab: type a name such as <i>biskuit</i>, <i>permen jeli</i> or <i>wafer</i>, or use <i>Take a Picture</i> with the mock camera.</li>
+          <li>Watch the pipeline run (OCR, ingredient extraction, AI analysis, dalil and madzhab), then read the verdict.</li>
+          <li>Open <i>Detail Ingredients</i> to see safe, doubtful and haram ingredients, and the madzhab comparison.</li>
+          <li><b>Chat</b>: ask HocaAI about gelatin, E471 or nearby restaurants, and open a restaurant from the reply.</li>
+          <li><b>Search</b> on the home screen: paste a sample Google Maps link to check a restaurant, or bookmark places.</li>
+        </ol>
+        <p class="note">
+          Not the real app: sample products and restaurants, no backend and no keys. Madzhab views are demo text, not a
+          fatwa. Logout resets the demo. The app is in Indonesian, as in production.
+        </p>
+      </aside>
+
+      <div class="device" aria-label="HalalMate app demo">
+        <div class="screen"><HalalMateDemo client:load /></div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .demo-page { min-height: 100dvh; padding: 1.25rem 1.5rem 3rem; }
+  .demo-top { display: flex; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto 1.5rem; }
+  .demo-back, .demo-tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--text-muted)); }
+  .demo-back:hover { color: rgb(var(--text)); opacity: 1; }
+  .demo-layout { display: grid; gap: 2.5rem; align-items: center; justify-items: center; max-width: 1040px; margin: 0 auto; }
+  .demo-guide { max-width: 28rem; color: rgb(var(--text-muted)); line-height: 1.65; }
+  .kicker { margin: 0 0 0.75rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  h1 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: rgb(var(--text)); }
+  .lead { margin: 0 0 1.25rem; }
+  ol { list-style: decimal; margin: 0 0 1.25rem; padding-left: 1.4rem; display: grid; gap: 0.6rem; font-size: 0.92rem; }
+  ol b, ol i { color: rgb(var(--text)); }
+  .note { margin: 0; font-size: 0.8rem; }
+
+  .device { width: 390px; max-width: 100%; height: min(844px, calc(100dvh - 6rem)); min-height: 560px; padding: 10px; border-radius: 46px; background: #0b0b0c; box-shadow: 0 0 0 2px #2a2b2d, 0 30px 70px rgba(0, 0, 0, 0.45); }
+  .screen { width: 100%; height: 100%; overflow: hidden; border-radius: 36px; background: #f8fafc; isolation: isolate; }
+
+  @media (min-width: 900px) {
+    .demo-layout { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start; }
+    .device { justify-self: end; }
+  }
+  @media (max-width: 520px) {
+    .demo-page { padding: 0; }
+    .demo-top { margin: 0; padding: 0.6rem 1rem; }
+    .demo-guide { display: none; }
+    .device { width: 100%; height: calc(100dvh - 2.6rem); min-height: 0; padding: 0; border-radius: 0; box-shadow: none; }
+    .screen { border-radius: 0; }
+  }
+</style>
