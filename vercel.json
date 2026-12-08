@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "daffaraihan.vercel.app" }],
+      "destination": "https://www.daffaraihan.my.id/$1",
+      "permanent": true
+    }
+  ]
+}
