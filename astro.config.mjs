@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 
 import { readdirSync, readFileSync } from "node:fs";
 
-const site = "https://daffaraihan.vercel.app";
+const site = "https://daffaraihan.my.id";
 
 // lastmod for article URLs, read from frontmatter (`updated`, else `date`) so search engines
 // see real freshness instead of the build time. Drafts are skipped.

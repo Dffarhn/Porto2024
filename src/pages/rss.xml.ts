@@ -6,7 +6,7 @@ export async function GET(context: APIContext) {
   const articles = (await getCollection("articles", ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
-  const site = context.site ?? new URL("https://daffaraihan.vercel.app");
+  const site = context.site ?? new URL("https://daffaraihan.my.id");
 
   return rss({
     title: "Daffa Raihan · Articles",

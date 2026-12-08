@@ -26,4 +26,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://daffaraihan.vercel.app/sitemap-index.xml
+Sitemap: https://daffaraihan.my.id/sitemap-index.xml
