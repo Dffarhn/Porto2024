@@ -5,7 +5,7 @@ import base from "@/data/llms-base.txt?raw";
 // /llms.txt = the hand-written profile in src/data/llms-base.txt + an auto-generated article list,
 // so new articles are discoverable by AI crawlers without editing anything.
 export async function GET(context: APIContext) {
-  const site = (context.site ?? new URL("https://daffaraihan.my.id")).href.replace(/\/$/, "");
+  const site = (context.site ?? new URL("https://www.daffaraihan.my.id")).href.replace(/\/$/, "");
   const articles = (await getCollection("articles", ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
