@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "16 coffee shop sites, each with its own visual language.",
+    impact: "18 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -454,6 +454,22 @@ export const projects: Project[] = [
           "A 24-hour coffee shop that doubles as a workspace and meeting spot, with the line “Your corner. Any hour.” The page speaks to students and remote workers with warm night imagery, an after-dark feature, and “no last call.”",
         highlights: ["24 Hours", "Workspace", "Late Night", "Cozy"],
       },
+      {
+        number: "17",
+        name: "Flo Coffee Roastery",
+        url: "https://flo-pakualaman-coffee-concept.d-raihan2004.chatgpt.site/",
+        description:
+          "An editorial concept for Flo Coffee Roastery in Pakualaman, built around small-batch roasting and its café menu. A menu roulette gives visitors a playful way to discover a drink.",
+        highlights: ["Pakualaman", "Small-Batch Roasting", "Menu Roulette"],
+      },
+      {
+        number: "18",
+        name: "Space Roastery",
+        url: "https://space-roastery-coffee-concept.d-raihan2004.chatgpt.site/",
+        description:
+          "An orbital visual concept for Space Roastery’s home-brewing identity and Milky Way espresso blend. A tasting-note mini-game invites visitors to collect the listed flavor notes.",
+        highlights: ["Home Brewing", "Milky Way Espresso Blend", "Tasting-Note Mini-Game"],
+      },
     ],
   },
 ];
@@ -463,6 +479,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "17", // Flo Coffee Roastery
+  "18", // Space Roastery
   "07", // UD Mitra
   "05", // Bura Bura HQ
   "10", // Punk Ala Rich
