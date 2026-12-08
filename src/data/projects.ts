@@ -458,6 +458,7 @@ export const projects: Project[] = [
         number: "17",
         name: "Flo Coffee Roastery",
         url: "https://flo-pakualaman-coffee-concept.d-raihan2004.chatgpt.site/",
+        img: "/project/1coffe1web/flo.webp",
         description:
           "An editorial concept for Flo Coffee Roastery in Pakualaman, built around small-batch roasting and its café menu. A menu roulette gives visitors a playful way to discover a drink.",
         highlights: ["Pakualaman", "Small-Batch Roasting", "Menu Roulette"],
@@ -466,6 +467,7 @@ export const projects: Project[] = [
         number: "18",
         name: "Space Roastery",
         url: "https://space-roastery-coffee-concept.d-raihan2004.chatgpt.site/",
+        img: "/project/1coffe1web/space.webp",
         description:
           "An orbital visual concept for Space Roastery’s home-brewing identity and Milky Way espresso blend. A tasting-note mini-game invites visitors to collect the listed flavor notes.",
         highlights: ["Home Brewing", "Milky Way Espresso Blend", "Tasting-Note Mini-Game"],
