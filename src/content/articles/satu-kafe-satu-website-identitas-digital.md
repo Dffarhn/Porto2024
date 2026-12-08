@@ -1,8 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 16 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang landing page berbeda untuk 16 kedai kopi, mengikuti karakter, cerita, dan nilai unik setiap brand."
+title: "Satu Kafe, Satu Website: 18 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang landing page berbeda untuk 18 kedai kopi, mengikuti karakter dan identitas tiap brand."
 lang: id
 date: 2026-12-07
+updated: 2026-12-08
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -13,18 +14,24 @@ links:
     href: "https://aftr-coffee-sagan.d-raihan2004.chatgpt.site"
   - label: "Landing page First Lap Coffee"
     href: "https://first-lap-coffee.d-raihan2004.chatgpt.site"
+  - label: "Landing page Flo Coffee Roastery"
+    href: "https://flo-pakualaman-coffee-concept.d-raihan2004.chatgpt.site/"
+  - label: "Landing page Space Roastery"
+    href: "https://space-roastery-coffee-concept.d-raihan2004.chatgpt.site/"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek saat ini mencakup 16 situs dengan bahasa visual masing-masing. Seri ini masih berjalan, jadi angka tersebut menggambarkan cakupan karya yang tercatat, bukan klaim bahwa semua situs telah menjadi kanal resmi atau menghasilkan metrik bisnis tertentu.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek saat ini mencakup 18 situs dengan bahasa visual masing-masing. Seri ini masih berjalan, jadi angka tersebut menggambarkan cakupan karya yang tercatat, bukan klaim bahwa semua situs telah menjadi kanal resmi atau menghasilkan metrik bisnis tertentu.
 
 ## Karakter tempat menjadi bahan desain
 
 Pendekatan yang dipakai bukan menyalin satu template lalu mengganti warna dan logo. Setiap halaman mencoba menerjemahkan karakter, cerita, dan nilai unik tempat ke dalam pilihan tipografi, tata letak, interaksi, serta cara menyusun ceritanya. Pertanyaan awalnya sederhana: jika kepribadian kedai ini menjadi sebuah website, seperti apa rasanya?
 
 Contohnya, landing page **[AFTR Coffee Sagan](https://aftr-coffee-sagan.d-raihan2004.chatgpt.site)** membawa nuansa urban untuk tempat yang beroperasi 24 jam dan dapat dipakai bekerja atau berkumpul. Sementara **[First Lap × Java Grind Works](https://first-lap-coffee.d-raihan2004.chatgpt.site)** memakai gagasan perjalanan dari pagi hingga malam sebagai benang merah. Dua tempat dalam kategori yang sama mendapat cara bercerita yang berbeda karena pengalaman yang ingin mereka tonjolkan juga berbeda.
+
+Dua konsep terbaru membawa identitas itu ke dalam interaksi: **[Flo Coffee Roastery](https://flo-pakualaman-coffee-concept.d-raihan2004.chatgpt.site/)** memakai roda menu untuk memilih minuman, sementara **[Space Roastery](https://space-roastery-coffee-concept.d-raihan2004.chatgpt.site/)** mengajak pengunjung menangkap empat catatan rasa Milky Way.
 
 ## Mengapa tidak memakai satu template saja?
 
