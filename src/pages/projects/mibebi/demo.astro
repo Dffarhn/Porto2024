@@ -69,7 +69,7 @@ const jsonLdExtra = [
   .demo-top { display: flex; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto 1.5rem; }
   .demo-back, .demo-tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--text-muted)); }
   .demo-back:hover { color: rgb(var(--text)); opacity: 1; }
-  .demo-layout { display: grid; gap: 2.5rem; align-items: center; justify-items: center; max-width: 1040px; margin: 0 auto; }
+  .demo-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: center; justify-items: center; max-width: 1040px; margin: 0 auto; }
   .demo-guide { max-width: 28rem; color: rgb(var(--text-muted)); line-height: 1.65; }
   .kicker { margin: 0 0 0.75rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
   h1 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: rgb(var(--text)); }
@@ -80,7 +80,7 @@ const jsonLdExtra = [
 
   /* iPhone-ish bezel; the app inside is 390px wide like a real phone. */
   .device { width: 390px; max-width: 100%; height: min(844px, calc(100dvh - 6rem)); min-height: 560px; padding: 10px; border-radius: 46px; background: #0b0b0c; box-shadow: 0 0 0 2px #2a2b2d, 0 30px 70px rgba(0, 0, 0, 0.45); }
-  .screen { width: 100%; height: 100%; overflow: hidden; border-radius: 36px; background: #f9fafb; isolation: isolate; }
+  .screen { width: 100%; min-width: 0; height: 100%; overflow: hidden; border-radius: 36px; background: #f9fafb; isolation: isolate; }
 
   @media (min-width: 900px) {
     .demo-layout { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start; }
