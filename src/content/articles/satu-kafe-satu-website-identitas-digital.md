@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 18 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang landing page berbeda untuk 18 kedai kopi, mengikuti karakter dan identitas tiap brand."
+title: "Satu Kafe, Satu Website: 20 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 20 landing page konsep dengan identitas visual dan interaksi yang berbeda untuk kedai kopi."
 lang: id
 date: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -18,12 +18,20 @@ links:
     href: "https://flo-pakualaman-coffee-concept.d-raihan2004.chatgpt.site/"
   - label: "Landing page Space Roastery"
     href: "https://space-roastery-coffee-concept.d-raihan2004.chatgpt.site/"
+  - label: "Konsep web Moikai Coffee"
+    href: "https://moikai-komorebi-jogja.d-raihan2004.chatgpt.site/"
+  - label: "Sumber resmi Moikai Coffee"
+    href: "https://moikaikopi.com/id/tentang"
+  - label: "Konsep web Wovey Coffee"
+    href: "https://wovey-soft-hours-jogja.d-raihan2004.chatgpt.site/"
+  - label: "Sumber resmi Wovey Coffee"
+    href: "https://woveycoffee.com/"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek saat ini mencakup 18 situs dengan bahasa visual masing-masing. Seri ini masih berjalan, jadi angka tersebut menggambarkan cakupan karya yang tercatat, bukan klaim bahwa semua situs telah menjadi kanal resmi atau menghasilkan metrik bisnis tertentu.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek saat ini mencakup 20 landing page konsep dengan bahasa visual masing-masing. Dua rilisan terbaru, untuk Moikai Coffee dan Wovey Coffee, tersedia sebagai situs publik. Keduanya adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -32,6 +40,10 @@ Pendekatan yang dipakai bukan menyalin satu template lalu mengganti warna dan lo
 Contohnya, landing page **[AFTR Coffee Sagan](https://aftr-coffee-sagan.d-raihan2004.chatgpt.site)** membawa nuansa urban untuk tempat yang beroperasi 24 jam dan dapat dipakai bekerja atau berkumpul. Sementara **[First Lap × Java Grind Works](https://first-lap-coffee.d-raihan2004.chatgpt.site)** memakai gagasan perjalanan dari pagi hingga malam sebagai benang merah. Dua tempat dalam kategori yang sama mendapat cara bercerita yang berbeda karena pengalaman yang ingin mereka tonjolkan juga berbeda.
 
 Dua konsep terbaru membawa identitas itu ke dalam interaksi: **[Flo Coffee Roastery](https://flo-pakualaman-coffee-concept.d-raihan2004.chatgpt.site/)** memakai roda menu untuk memilih minuman, sementara **[Space Roastery](https://space-roastery-coffee-concept.d-raihan2004.chatgpt.site/)** mengajak pengunjung menangkap empat catatan rasa Milky Way.
+
+Rilisan terbaru pada 9 Desember 2026 memperlihatkan dua pendekatan yang berbeda. **[Moikai Coffee](https://moikai-komorebi-jogja.d-raihan2004.chatgpt.site/)** memakai bahasa editorial Japanese-vintage yang terinspirasi dari cerita “mou ikkai” dan mural ombak serta Gunung Fuji yang tercantum pada kanal resmi cabang CDT. Interaksi Menu Match memasangkan suasana pilihan dengan minuman yang ada di menu resmi. **[Wovey Coffee](https://wovey-soft-hours-jogja.d-raihan2004.chatgpt.site/)** memakai kolase lembut untuk mengangkat gagasan “third place” yang disebut brand; pengalaman “Rangkai jeda” mengajak pengunjung menyusun suasana singkatnya sendiri. Keduanya diberi penanda jelas sebagai konsep independen dan tidak menerima pesanan, reservasi, atau pembayaran.
+
+Riset identitas Moikai bersumber dari **[halaman resmi tentang Moikai](https://moikaikopi.com/id/tentang)** dan **[informasi cabang](https://moikaikopi.com/id/cabang)**. Untuk Wovey, rujukannya adalah **[situs resmi Wovey Coffee](https://woveycoffee.com/)**. Informasi menu maupun lokasi dapat berubah; halaman konsep mengarahkan pengunjung kembali ke kanal resmi untuk pembaruan.
 
 ## Mengapa tidak memakai satu template saja?
 

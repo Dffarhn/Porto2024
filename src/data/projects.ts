@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "18 coffee shop sites, each with its own visual language.",
+    impact: "20 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -472,6 +472,22 @@ export const projects: Project[] = [
           "An orbital visual concept for Space Roastery’s home-brewing identity and Milky Way espresso blend. A tasting-note mini-game invites visitors to collect the listed flavor notes.",
         highlights: ["Home Brewing", "Milky Way Espresso Blend", "Tasting-Note Mini-Game"],
       },
+      {
+        number: "19",
+        name: "Moikai Coffee",
+        url: "https://moikai-komorebi-jogja.d-raihan2004.chatgpt.site/",
+        description:
+          "A Japanese-vintage concept inspired by Moikai’s ‘mou ikkai’ name and the official CDT branch’s indigo wave and Mt. Fuji mural. A menu-match mini experience pairs visitors with listed drinks; this is an independent portfolio concept.",
+        highlights: ["Japanese Vintage", "Mou Ikkai", "Menu Match", "CDT Mural Inspiration"],
+      },
+      {
+        number: "20",
+        name: "Wovey Coffee",
+        url: "https://wovey-soft-hours-jogja.d-raihan2004.chatgpt.site/",
+        description:
+          "A soft, collage-like concept translating Wovey’s self-described third-place, work-friendly mood into a choose-your-pause mini experience. Officially listed offerings include espresso-based drinks, manual brew, and fresh bakery; this is an independent portfolio concept.",
+        highlights: ["Third Place", "Work-Friendly", "Rangkai Jeda Mini-Experience", "Espresso & Manual Brew"],
+      },
     ],
   },
 ];
@@ -483,6 +499,8 @@ export const projects: Project[] = [
 const coffeeOrder = [
   "17", // Flo Coffee Roastery
   "18", // Space Roastery
+  "20", // Wovey Coffee
+  "19", // Moikai Coffee
   "07", // UD Mitra
   "05", // Bura Bura HQ
   "10", // Punk Ala Rich
