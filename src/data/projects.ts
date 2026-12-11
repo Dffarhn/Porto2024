@@ -508,17 +508,19 @@ export const projects: Project[] = [
         number: "23",
         name: "Samasta Coffee",
         url: "https://samasta-orbit-study-jogja.d-raihan2004.chatgpt.site/",
+        img: "/project/1coffe1web/samasta.webp",
         description:
-          "Samasta Coffee’s official Linktree lists Condong Catur, Depok, Sleman and hours of 10.00–24.00 WIB. This independent concept uses an original orbit illustration and a sequence-memory game.",
-        highlights: ["Condong Catur · Depok · Sleman (official Linktree)", "Hours 10.00–24.00 WIB (official Linktree)", "Orbit Memory Game"],
+          "A redesigned independent concept based on public visual research into Samasta Coffee’s joglo setting and green surroundings. It pairs six generated concept photographs with ‘Rakit satu momen’, an activity for composing a shared-table scene. The official Linktree lists Condong Catur, Depok, Sleman and hours of 10.00–24.00 WIB.",
+        highlights: ["Joglo & green setting (visual research)", "Six generated concept photos", "Rakit Satu Momen activity"],
       },
       {
         number: "24",
         name: "Simetri Coffee Yogyakarta",
         url: "https://simetri-axis-study-jogja.d-raihan2004.chatgpt.site/",
+        img: "/project/1coffe1web/simetri.webp",
         description:
-          "A geometric concept inspired by Simetri Coffee Yogyakarta’s official Linktree line, “Because a Great Coffee, Deserve a Great Home.” It pairs an original axis illustration with a four-pair memory game.",
-        highlights: ["Official line about coffee and home", "Official Linktree lists menu and location links", "Axis Memory Game"],
+          "A redesigned editorial concept built around Simetri Coffee Yogyakarta’s official ‘great home’ line and public interior-photo research. Six generated concept photographs accompany ‘Ruang yang seimbang’, a touch- and keyboard-friendly composition puzzle. The page is an independent portfolio study, not the café’s official site.",
+        highlights: ["‘Great home’ line (official Linktree)", "Six generated concept photos", "Ruang Seimbang composition puzzle"],
       },
     ],
   },
