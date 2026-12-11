@@ -476,33 +476,37 @@ export const projects: Project[] = [
         number: "19",
         name: "Moikai Coffee",
         url: "https://moikai-komorebi-jogja.d-raihan2004.chatgpt.site/",
+        img: "/project/1coffe1web/moikai-site.webp",
         description:
-          "A Japanese-vintage concept inspired by Moikai’s ‘mou ikkai’ name and the official CDT branch’s indigo wave and Mt. Fuji mural. A menu-match mini experience pairs visitors with listed drinks; this is an independent portfolio concept.",
-        highlights: ["Japanese Vintage", "Mou Ikkai", "Menu Match", "CDT Mural Inspiration"],
+          "A kissaten-inspired editorial layout built around Moikai’s official ‘mou ikkai’ name story. Six generated concept photographs support the page, while Menu Match pairs a visitor’s chosen mood with drink names listed on Moikai’s official menu. Independent portfolio concept; the images are not café or product photography.",
+        highlights: ["Japanese-vintage editorial", "Six generated concept photos", "Menu Match", "Official CDT research"],
       },
       {
         number: "20",
         name: "Wovey Coffee",
         url: "https://wovey-soft-hours-jogja.d-raihan2004.chatgpt.site/",
+        img: "/project/1coffe1web/wovey-site.webp",
         description:
-          "A soft, collage-like concept translating Wovey’s self-described third-place, work-friendly mood into a choose-your-pause mini experience. Officially listed offerings include espresso-based drinks, manual brew, and fresh bakery; this is an independent portfolio concept.",
-        highlights: ["Third Place", "Work-Friendly", "Rangkai Jeda Mini-Experience", "Espresso & Manual Brew"],
+          "An asymmetric soft-hours collage translates Wovey’s official third-place and work-friendly positioning into a ‘Rangkai Jeda’ activity. Six generated concept photographs form a bright, layered moodboard. Its address is corrected to Jl. Krasak Timur No. 28a per Wovey’s official location page; this remains an independent concept.",
+        highlights: ["Third-place collage", "Six generated concept photos", "Rangkai Jeda activity", "Krasak Timur No. 28a (official)"],
       },
       {
         number: "21",
         name: "Cozzé Coffee",
         url: "https://cozze-coffee-cozy-hours-jogja.d-raihan2004.chatgpt.site/",
+        img: "/project/1coffe1web/cozze-site.webp",
         description:
-          "An illustrated editorial concept shaped by Cozzé Coffee’s official #staycozyatcozzé line and its listed 07.00–01.00 brewing hours. A touch- and keyboard-friendly timing mini-game adds a small pause; this is an independent concept, not the café’s official site.",
-        highlights: ["#StayCozyAtCozzé", "Brewing Hours 07.00–01.00", "Kyai Mojo · Bantul", "Warm Moment Mini-Game"],
+          "A dark, time-led composition turns Cozzé’s official #staycozyatcozzé line and 07.00–01.00 brewing hours into a day-to-night visual sequence. Six generated concept photographs accompany the touch- and keyboard-friendly ‘Catch the Cozy Glow’ mini-game. Independent portfolio concept.",
+        highlights: ["Day-to-night visual timeline", "Six generated concept photos", "#StayCozyAtCozzé", "Catch the Cozy Glow game"],
       },
       {
         number: "22",
         name: "dêCORED coffee & eatery",
         url: "https://decored-open-table-jogja.d-raihan2004.chatgpt.site/",
+        img: "/project/1coffe1web/decored-site.webp",
         description:
-          "An artbook-like table study for dêCORED coffee & eatery, whose official Linktree lists daily hours of 10.00–01.00 and an address on Jl. Pangeran Diponegoro No.17. A table-composition activity lets visitors combine light, shape, and moment; this is an independent concept.",
-        highlights: ["Coffee & Eatery", "Open Daily 10.00–01.00", "Diponegoro No.17 · Gowongan", "Interactive Table Composition"],
+          "A graphic art-book layout treats the page as a sequence of table compositions, with six generated still-life photographs and a keyboard- and touch-friendly activity for moving objects and light. dêCORED’s official Linktree lists daily hours of 10.00–01.00 and Jl. Pangeran Diponegoro No. 17, Gowongan. Independent portfolio concept.",
+        highlights: ["Art-book grid", "Six generated concept photos", "Set the Table activity", "Official address and hours"],
       },
       {
         number: "23",
