@@ -1,6 +1,6 @@
 ---
-title: "Satu Kafe, Satu Website: 22 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 22 landing page konsep dengan identitas visual dan interaksi yang berbeda untuk kedai kopi."
+title: "Satu Kafe, Satu Website: 24 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 24 landing page konsep dengan identitas visual dan interaksi yang berbeda untuk kedai kopi."
 lang: id
 date: 2026-12-07
 updated: 2026-12-11
@@ -34,12 +34,20 @@ links:
     href: "https://decored-open-table-jogja.d-raihan2004.chatgpt.site/"
   - label: "Kanal resmi dêCORED coffee & eatery"
     href: "https://linktr.ee/decored.coffee"
+  - label: "Konsep web Samasta Coffee"
+    href: "https://samasta-orbit-study-jogja.d-raihan2004.chatgpt.site/"
+  - label: "Kanal resmi Samasta Coffee"
+    href: "https://linktr.ee/samastacoffee"
+  - label: "Konsep web Simetri Coffee Yogyakarta"
+    href: "https://simetri-axis-study-jogja.d-raihan2004.chatgpt.site/"
+  - label: "Kanal resmi Simetri Coffee Yogyakarta"
+    href: "https://linktr.ee/simetricoffeeyk"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 22 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 24 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -56,6 +64,8 @@ Dua rilisan pada 11 Desember 2026 menambah cara bercerita yang kontras. **[Cozz�
 Riset identitas Moikai bersumber dari **[halaman resmi tentang Moikai](https://moikaikopi.com/id/tentang)** dan **[informasi cabang](https://moikaikopi.com/id/cabang)**. Untuk Wovey, rujukannya adalah **[situs resmi Wovey Coffee](https://woveycoffee.com/)**. Informasi menu maupun lokasi dapat berubah; halaman konsep mengarahkan pengunjung kembali ke kanal resmi untuk pembaruan.
 
 Untuk rilisan terbaru, **[Linktree resmi Cozzé Coffee](https://linktr.ee/cozze.idn)** mencantumkan alamat di Jl. Kyai Mojo, Kembang, Ngestiharjo, Kabupaten Bantul serta brewing hours 07.00–01.00. **[Linktree resmi dêCORED coffee & eatery](https://linktr.ee/decored.coffee)** mencantumkan alamat Jl. Pangeran Diponegoro No.17, Gowongan, Kota Yogyakarta dan jam buka harian 10.00–01.00. Halaman konsep menautkan kanal tersebut sebagai sumber pembaruan, tanpa menyalin alur pemesanan atau reservasi.
+
+Dua konsep tambahan pada 11 Desember 2026 membawa arah visual yang berbeda lagi. **[Samasta Coffee](https://samasta-orbit-study-jogja.d-raihan2004.chatgpt.site/)** diterjemahkan lewat komposisi orbit berwarna gelap dan permainan mengingat urutan cahaya. Linktree resminya mencantumkan area Condong Catur, Depok, Sleman serta waktu 10.00–24.00 WIB; halaman konsep mengarahkan pembaca ke sana untuk informasi bisnis. **[Simetri Coffee Yogyakarta](https://simetri-axis-study-jogja.d-raihan2004.chatgpt.site/)** mengambil frasa pada kanal resminya tentang coffee dan home sebagai titik berangkat bagi tata letak simetris, ilustrasi dua cangkir, dan permainan mencocokkan bentuk. Keduanya memakai ilustrasi orisinal yang diberi label, bukan foto kedai atau produk, dan halaman tidak menyediakan transaksi atau reservasi.
 
 ## Mengapa tidak memakai satu template saja?
 
