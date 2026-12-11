@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "22 coffee shop sites, each with its own visual language.",
+    impact: "24 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -504,6 +504,22 @@ export const projects: Project[] = [
           "An artbook-like table study for dêCORED coffee & eatery, whose official Linktree lists daily hours of 10.00–01.00 and an address on Jl. Pangeran Diponegoro No.17. A table-composition activity lets visitors combine light, shape, and moment; this is an independent concept.",
         highlights: ["Coffee & Eatery", "Open Daily 10.00–01.00", "Diponegoro No.17 · Gowongan", "Interactive Table Composition"],
       },
+      {
+        number: "23",
+        name: "Samasta Coffee",
+        url: "https://samasta-orbit-study-jogja.d-raihan2004.chatgpt.site/",
+        description:
+          "Samasta Coffee’s official Linktree lists Condong Catur, Depok, Sleman and hours of 10.00–24.00 WIB. This independent concept uses an original orbit illustration and a sequence-memory game.",
+        highlights: ["Condong Catur · Depok · Sleman (official Linktree)", "Hours 10.00–24.00 WIB (official Linktree)", "Orbit Memory Game"],
+      },
+      {
+        number: "24",
+        name: "Simetri Coffee Yogyakarta",
+        url: "https://simetri-axis-study-jogja.d-raihan2004.chatgpt.site/",
+        description:
+          "A geometric concept inspired by Simetri Coffee Yogyakarta’s official Linktree line, “Because a Great Coffee, Deserve a Great Home.” It pairs an original axis illustration with a four-pair memory game.",
+        highlights: ["Official line about coffee and home", "Official Linktree lists menu and location links", "Axis Memory Game"],
+      },
     ],
   },
 ];
@@ -513,6 +529,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "24", // Simetri Coffee Yogyakarta
+  "23", // Samasta Coffee
   "22", // dêCORED coffee & eatery
   "21", // Cozzé Coffee
   "17", // Flo Coffee Roastery
