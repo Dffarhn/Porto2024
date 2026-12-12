@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "24 coffee shop sites, each with its own visual language.",
+    impact: "26 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -526,6 +526,22 @@ export const projects: Project[] = [
           "A redesigned editorial concept built around Simetri Coffee Yogyakarta’s official ‘great home’ line and public interior-photo research. Six generated concept photographs accompany ‘Ruang yang seimbang’, a touch- and keyboard-friendly composition puzzle. The page is an independent portfolio study, not the café’s official site.",
         highlights: ["‘Great home’ line (official Linktree)", "Six generated concept photos", "Ruang Seimbang composition puzzle"],
       },
+      {
+        number: "25",
+        name: "Klinik Kopi",
+        url: "https://klinik-kopi-origin-field-notes-yogyakarta.d-raihan2004.chatgpt.site",
+        description:
+          "An independent field-atlas concept based on Klinik Kopi’s official origin list, stated coffee education mission, and micro-roastery timeline. Eight editorial sections use six original generated concept images; location and dates are linked to official pages. No booking, ordering, or payment flow is presented.",
+        highlights: ["Origin names and mission (official About)", "Eight-section field-atlas layout", "Six original generated concept images"],
+      },
+      {
+        number: "26",
+        name: "Blanco Coffee & Books",
+        url: "https://blanco-coffee-books-every-step-matters.d-raihan2004.chatgpt.site",
+        description:
+          "An independent book-index concept based on Blanco’s official history, Coffee & Books identity, stated fair-trade supply-chain intent, and published address. Nine editorial sections use six original generated concept images. No booking, ordering, or payment flow is presented.",
+        highlights: ["History and supply-chain intent (official pages)", "Nine-section book-index art direction", "Six original generated concept images"],
+      },
     ],
   },
 ];
@@ -535,6 +551,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "26", // Blanco Coffee & Books
+  "25", // Klinik Kopi
   "24", // Simetri Coffee Yogyakarta
   "23", // Samasta Coffee
   "22", // dêCORED coffee & eatery
