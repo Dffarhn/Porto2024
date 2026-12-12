@@ -530,6 +530,7 @@ export const projects: Project[] = [
         number: "25",
         name: "Klinik Kopi",
         url: "https://klinik-kopi-origin-field-notes-yogyakarta.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/klinik-site.webp",
         description:
           "An independent field-atlas concept based on Klinik Kopi’s official origin list, stated coffee education mission, and micro-roastery timeline. Eight editorial sections use six original generated concept images; location and dates are linked to official pages. No booking, ordering, or payment flow is presented.",
         highlights: ["Origin names and mission (official About)", "Eight-section field-atlas layout", "Six original generated concept images"],
@@ -538,6 +539,7 @@ export const projects: Project[] = [
         number: "26",
         name: "Blanco Coffee & Books",
         url: "https://blanco-coffee-books-every-step-matters.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/blanco-site.webp",
         description:
           "An independent book-index concept based on Blanco’s official history, Coffee & Books identity, stated fair-trade supply-chain intent, and published address. Nine editorial sections use six original generated concept images. No booking, ordering, or payment flow is presented.",
         highlights: ["History and supply-chain intent (official pages)", "Nine-section book-index art direction", "Six original generated concept images"],
