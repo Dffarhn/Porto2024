@@ -1,0 +1,275 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Navbar from "@/components/LandingPage/Navbar.astro";
+import { audiences, type Audience } from "@/data/audiences";
+
+export function getStaticPaths() {
+  return audiences.map((audience) => ({
+    params: { audience: audience.slug },
+    props: { audience },
+  }));
+}
+
+const { audience } = Astro.props as { audience: Audience };
+
+const navLinks = [
+  { href: "/#projects", text: "Work" },
+  { href: "/#about", text: "Profile" },
+  { href: "/articles", text: "Articles" },
+  { href: "/#contact", text: "Contact" },
+];
+---
+
+<Layout title={audience.seoTitle} description={audience.seoDescription}>
+  <Navbar navigasi={navLinks} />
+
+  <main class="audience">
+    <div class="inner">
+      <nav class="switcher" aria-label="Choose what brings you here">
+        {audiences.map((item) => (
+          <a href={`/${item.slug}`} aria-current={item.slug === audience.slug ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <header class="intro">
+        <h1 data-split>{audience.headline}</h1>
+        <p data-reveal style="--i:3">{audience.lead}</p>
+      </header>
+
+      <dl class="facts" data-reveal="fade">
+        {audience.facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section class="proofs" aria-labelledby="proof-title">
+        <h2 id="proof-title">{audience.proofTitle}</h2>
+        <ul>
+          {audience.proofs.map((proof) => (
+            <li data-reveal>
+              <h3>{proof.title}</h3>
+              <p>{proof.text}</p>
+              {proof.project && (
+                <a href={`/projects/${proof.project}`} aria-label={`See the project: ${proof.title}`}>
+                  See the project ↗
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="cta" data-reveal="fade">
+        <div>
+          <h2>{audience.cta.title}</h2>
+          <p>{audience.cta.text}</p>
+        </div>
+        <div class="actions">
+          <a class="primary" href={audience.cta.href} target="_blank" rel="noopener noreferrer">
+            {audience.cta.label} ↗
+          </a>
+          {audience.secondary && (
+            <a href={audience.secondary.href} download={audience.secondary.download}>
+              {audience.secondary.label}
+            </a>
+          )}
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .audience {
+    padding: 6.5rem 1.5rem 4rem;
+  }
+
+  .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .switcher a,
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+
+  .switcher a:hover {
+    color: var(--signal);
+    border-color: var(--signal);
+  }
+
+  .switcher a[aria-current="page"] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .intro {
+    padding: clamp(2.5rem, 7vw, 5rem) 0;
+  }
+
+  h1 {
+    max-width: 15ch;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 500;
+    line-height: 0.98;
+  }
+
+  .intro p {
+    max-width: 36rem;
+    margin: 1.25rem 0 0;
+    font-size: 1.15rem;
+    color: rgb(var(--text-muted));
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 1.25rem 0;
+    border-block: 1px solid rgba(var(--text), 0.3);
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    color: rgb(var(--text-muted));
+  }
+
+  dd {
+    margin: 0.35rem 0 0;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .proofs {
+    padding: 3.5rem 0;
+  }
+
+  .proofs h2 {
+    font-size: 1.75rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.25rem;
+    background: rgb(var(--background-light));
+    border: 1px solid rgba(var(--border), 0.8);
+    border-radius: var(--radius-lg);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  li p {
+    margin: 0;
+    color: rgb(var(--text-muted));
+  }
+
+  li a {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--signal);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--dark-surface);
+    border-radius: var(--radius-lg);
+  }
+
+  .cta h2 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    color: var(--on-dark);
+  }
+
+  .cta p {
+    max-width: 32rem;
+    margin: 0;
+    color: var(--on-dark-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .actions a {
+    color: var(--on-dark);
+    border-color: var(--on-dark-muted);
+  }
+
+  .actions a.primary {
+    background: var(--acid);
+    border-color: var(--acid);
+    color: var(--on-acid);
+  }
+
+  .actions a:hover {
+    opacity: 0.85;
+  }
+
+  @media (max-width: 760px) {
+    .audience {
+      padding-inline: 1rem;
+    }
+
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .actions,
+    .actions a {
+      width: 100%;
+    }
+  }
+</style>

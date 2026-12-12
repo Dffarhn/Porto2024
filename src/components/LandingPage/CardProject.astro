@@ -610,6 +610,8 @@ const previewSites = coffeeSites.slice(0, 3);
   .coffee-tile img {
     width: 100%;
     height: auto;
+    /* Reserves space before lazy loading (real ratio wins after), so anchor jumps land correctly. */
+    aspect-ratio: auto 16 / 9;
     display: block;
     object-fit: contain;
     border: 1px solid rgba(22, 23, 19, 0.25);

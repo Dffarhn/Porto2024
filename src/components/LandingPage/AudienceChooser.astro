@@ -1,0 +1,91 @@
+---
+import { audiences } from "@/data/audiences";
+---
+
+<div class="chooser">
+  <div class="inner">
+    <h2 data-reveal="fade">What brings you here?</h2>
+    <ul>
+      {audiences.map((audience, index) => (
+        <li data-reveal style={`--i:${index}`}>
+          <a href={`/${audience.slug}`}>
+            <span>{audience.label}</span>
+            <strong>{audience.choice}</strong>
+            <em aria-hidden="true">↗</em>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .chooser {
+    padding: 4rem 1.5rem;
+    background: var(--paper);
+  }
+
+  .inner {
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 500;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1.25rem;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-lg);
+    color: var(--ink);
+  }
+
+  a:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  span {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+  }
+
+  strong {
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  em {
+    align-self: end;
+    font-style: normal;
+  }
+
+  @media (max-width: 760px) {
+    .chooser {
+      padding: 3rem 1rem;
+    }
+
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

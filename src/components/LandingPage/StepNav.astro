@@ -1,0 +1,192 @@
+---
+interface Props {
+  /** In page order; `id` must match a section on the page. */
+  steps: { id: string; label: string }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<nav class="step-nav" aria-label="Page sections">
+  <ol>
+    {steps.map((step) => (
+      <li>
+        <a href={`#${step.id}`} data-step={step.id}>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="label">{step.label}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  /* Sits inside the 1.5rem page gutter so it never covers content. Below 901px there is no
+     room, so phones keep the top progress bar instead. */
+  .step-nav {
+    position: fixed;
+    left: 3px;
+    top: 50%;
+    z-index: 90;
+    display: none;
+    transform: translateY(-50%);
+    padding: 0.35rem 0;
+    background: rgba(var(--background), 0.92);
+    border: 1px solid rgba(var(--text), 0.25);
+    border-radius: 999px;
+  }
+
+  ol {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Track from the first dot to the last, filled by --step-progress (0 to 1). */
+  ol::before,
+  ol::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+  }
+
+  ol::before {
+    background: rgba(var(--text), 0.2);
+  }
+
+  ol::after {
+    background: var(--signal);
+    transform-origin: 50% 0;
+    transform: scaleY(var(--step-progress, 0));
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 28px;
+  }
+
+  .dot {
+    position: relative;
+    z-index: 1;
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: rgb(var(--background));
+    border: 1px solid rgb(var(--text-muted));
+  }
+
+  a.is-passed .dot,
+  a[aria-current="step"] .dot {
+    background: var(--signal);
+    border-color: var(--signal);
+  }
+
+  a[aria-current="step"] .dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .label {
+    position: absolute;
+    left: calc(100% + 8px);
+    padding: 0.15rem 0.6rem;
+    background: rgb(var(--background));
+    border: 1px solid rgba(var(--text), 0.25);
+    border-radius: 999px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--transition-fast), visibility var(--transition-fast);
+  }
+
+  a:hover .label,
+  a:focus-visible .label {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (min-width: 901px) {
+    .step-nav {
+      display: block;
+    }
+
+    :global(body:has(.step-nav) .scroll-progress) {
+      display: none;
+    }
+  }
+
+  /* Wide screens have a real margin, so the current section can stay named. */
+  @media (min-width: 1640px) {
+    .step-nav {
+      left: 12px;
+    }
+
+    a[aria-current="step"] .label {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".step-nav");
+  const items = Array.from(nav?.querySelectorAll<HTMLAnchorElement>("[data-step]") ?? [])
+    .map((link) => ({ link, section: document.getElementById(link.dataset.step!) }))
+    .filter((item): item is { link: HTMLAnchorElement; section: HTMLElement } => item.section !== null);
+
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    if (!nav || items.length < 2) return;
+
+    // A section is current once its top passes 40% of the screen.
+    const line = window.innerHeight * 0.4;
+    const tops = items.map((item) => item.section.getBoundingClientRect().top);
+    let current = 0;
+    tops.forEach((top, index) => {
+      if (top <= line) current = index;
+    });
+
+    // The last section may be too short to reach that line.
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    if (atEnd) current = items.length - 1;
+
+    items.forEach(({ link }, index) => {
+      if (index === current) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+      link.classList.toggle("is-passed", index < current);
+    });
+
+    let within = 0;
+    if (current < items.length - 1) {
+      const span = tops[current + 1] - tops[current];
+      if (span > 0) within = Math.min(1, Math.max(0, (line - tops[current]) / span));
+    }
+    nav.style.setProperty("--step-progress", String((current + within) / (items.length - 1)));
+  }
+
+  function requestUpdate() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  update();
+</script>

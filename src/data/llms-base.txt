@@ -8,6 +8,12 @@ LinkedIn: https://linkedin.com/in/dapdap
 Instagram: https://instagram.com/dffar.hn
 CV (PDF): https://www.daffaraihan.my.id/project/CV.pdf
 
+## Work with me
+
+- [For companies](https://www.daffaraihan.my.id/hire): remote roles only.
+- [For clients](https://www.daffaraihan.my.id/freelance): websites, web systems, apps and chatbots; price quoted after discussion.
+- [For researchers](https://www.daffaraihan.my.id/research): explainable AI and AI for halal detection.
+
 ## Core toolkit
 
 - Backend: Golang, NestJS, PHP, Laravel

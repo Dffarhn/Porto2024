@@ -9,6 +9,8 @@ import Achievements from "@/components/LandingPage/Achievements.astro";
 import WorkExperience from "@/components/LandingPage/WorkExperience.astro";
 import Education from "@/components/LandingPage/Education.astro";
 import LatestArticles from "@/components/LandingPage/LatestArticles.astro";
+import AudienceChooser from "@/components/LandingPage/AudienceChooser.astro";
+import StepNav from "@/components/LandingPage/StepNav.astro";
 import { featuredProjects } from "@/data/projects";
 
 const navLinks = [
@@ -17,6 +19,17 @@ const navLinks = [
   { href: "/articles", text: "Articles" },
   { href: "#work-experience", text: "Experience" },
   { href: "#contact", text: "Contact" },
+];
+
+const steps = [
+  { id: "greeting", label: "Home" },
+  { id: "visitor", label: "Start here" },
+  { id: "about", label: "Profile" },
+  { id: "projects", label: "Work" },
+  { id: "work-experience", label: "Experience" },
+  { id: "achievements", label: "Awards" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
 ];
 
 const siteURL = (Astro.site ?? new URL(Astro.url.origin)).href.replace(/\/$/, "");
@@ -41,11 +54,16 @@ const jsonLdExtra = [
   keywords="daffa raihan, daffaraihan, daffa raihan portfolio, daffa raihan uii, universitas islam indonesia, uii informatics, full stack developer, full stack engineer, software engineer, backend engineer, nestjs developer, golang developer, next.js developer, laravel developer, php developer, flutter developer, postgresql, mysql, ci/cd, ai agents, claude, hermes agent, system design, indes 2025, automata 2025, explainable ai, xai"
 >
   <Navbar navigasi={navLinks} />
+  <StepNav steps={steps} />
 
   <section id="greeting">
     <Greeting />
   </section>
   
+  <section id="visitor">
+    <AudienceChooser />
+  </section>
+
   <section id="about">
     <AboutPage />
   </section>
