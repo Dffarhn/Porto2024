@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 26 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 26 landing page konsep dengan bahasa visual yang berbeda untuk kedai kopi."
+title: "Satu Kafe, Satu Website: 28 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 28 landing page konsep dengan bahasa visual berbeda, termasuk rilisan AWOR dan DUMMIN."
 lang: id
 date: 2026-12-07
-updated: 2026-12-12
+updated: 2026-12-13
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -52,12 +52,22 @@ links:
     href: "https://blanco-coffee-books-every-step-matters.d-raihan2004.chatgpt.site"
   - label: "Sumber resmi Blanco Coffee & Books"
     href: "https://blancocoffee.id/about-us/"
+  - label: "Konsep web AWOR Coffee — The Other Half"
+    href: "https://awor-other-half-2026.d-raihan2004.chatgpt.site"
+  - label: "Profil resmi AWOR Coffee"
+    href: "https://www.instagram.com/awor.coffee/"
+  - label: "Konsep web DUMMIN Coffee & Spaces UKDW — After Hours"
+    href: "https://dummin-after-hours-2026.d-raihan2004.chatgpt.site"
+  - label: "Situs resmi DUMMIN Coffee & Spaces"
+    href: "https://dummin.id/"
+  - label: "Tentang DUMMIN Coffee & Spaces"
+    href: "https://dummin.id/about-14/"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 26 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 28 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -77,6 +87,8 @@ Untuk rilisan terbaru, **[Linktree resmi Cozzé Coffee](https://linktr.ee/cozze.
 
 Dua konsep tambahan pada 11 Desember 2026 kini memakai cerita dan interaksi yang berbeda. **[Samasta Coffee](https://samasta-orbit-study-jogja.d-raihan2004.chatgpt.site/)** berangkat dari riset publik tentang bentuk joglo dan area hijau yang mengitari kedai, lalu mengubahnya menjadi enam foto konsep generatif. Aktivitas “Rakit satu momen” mengajak pengunjung menyusun suasana meja dari pilihan teman, ritme, dan arah pandang. Linktree resmi mencantumkan area Condong Catur, Depok, Sleman serta waktu 10.00–24.00 WIB. **[Simetri Coffee Yogyakarta](https://simetri-axis-study-jogja.d-raihan2004.chatgpt.site/)** berangkat dari kalimat resmi tentang coffee dan home, lalu memakai enam foto konsep generatif untuk menerjemahkan ruang rumah, cahaya, meja, dan detail seduh. Dalam puzzle “Ruang yang seimbang”, pengunjung memindahkan tiga objek visual di sekitar sumbu sampai komposisinya seimbang. Seluruh gambar generatif diberi label sebagai visual konsep, bukan foto tempat atau produk sebenarnya; kedua halaman adalah portfolio independen tanpa pemesanan, reservasi, atau pembayaran.
 Pada 12 Desember 2026, seri bertambah dengan dua halaman yang memakai struktur editorial berbeda dan tidak menambahkan interaksi yang tak diperlukan. **[Klinik Kopi — Atlas Asal](https://klinik-kopi-origin-field-notes-yogyakarta.d-raihan2004.chatgpt.site)** mengubah daftar asal, misi edukasi, dan lini masa micro-roastery pada halaman resmi menjadi atlas berisi delapan bagian. **[Blanco Coffee & Books — Every Step Matters](https://blanco-coffee-books-every-step-matters.d-raihan2004.chatgpt.site)** memakai sembilan bagian bergaya indeks buku berdasarkan sejarah, identitas Coffee & Books, dan arah rantai pasok yang mereka publikasikan. Masing-masing halaman memuat enam gambar konsep generatif orisinal dengan keterangan yang menjelaskan bahwa gambar bukan foto kedai, pemasok, staf, maupun produk sebenarnya. Informasi alamat atau fakta bisnis ditautkan ke sumber resmi; tidak ada alur pemesanan, reservasi, atau pembayaran.
+
+Pada 13 Desember 2026, dua konsep baru melanjutkan pendekatan itu dengan bentuk visual yang berlainan. **[AWOR Coffee — The Other Half](https://awor-other-half-2026.d-raihan2004.chatgpt.site)** menerjemahkan frasa “Your other half”, catatan tahun berdiri 2013, dan judul beberapa highlight publik AWOR ke dalam komposisi editorial dua sisi berwarna biru dan jingga. Halamannya juga merujuk unggahan resmi Beanlist Desember 2026 yang menyebut kolaborasi bulanan dengan roaster lokal, tanpa menambah klaim tentang biji atau harga. **[DUMMIN Coffee & Spaces UKDW — After Hours](https://dummin-after-hours-2026.d-raihan2004.chatgpt.site)** memakai jurnal visual malam dengan kisi gelap dan aksen lime, berangkat dari jadwal 24 jam, alamat UKDW, serta penggunaan ruang untuk bekerja, belajar, bertemu, atau bersantai yang dicantumkan kanal resmi. Kedua halaman memiliki delapan bagian dan enam gambar konsep generatif yang dibuat untuk rilisan ini. Semua gambar dijelaskan sebagai ilustrasi, bukan dokumentasi kedai atau produknya; kedua situs adalah konsep independen tanpa transaksi, pemesanan, atau reservasi.
 
 ## Mengapa tidak memakai satu template saja?
 

@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "26 coffee shop sites, each with its own visual language.",
+    impact: "28 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -544,6 +544,22 @@ export const projects: Project[] = [
           "An independent book-index concept based on Blanco’s official history, Coffee & Books identity, stated fair-trade supply-chain intent, and published address. Nine editorial sections use six original generated concept images. No booking, ordering, or payment flow is presented.",
         highlights: ["History and supply-chain intent (official pages)", "Nine-section book-index art direction", "Six original generated concept images"],
       },
+      {
+        number: "27",
+        name: "AWOR Coffee — The Other Half",
+        url: "https://awor-other-half-2026.d-raihan2004.chatgpt.site",
+        description:
+          "An independent visual concept built from AWOR Coffee’s official ‘Your other half’ identity, 2013 establishment note, public profile highlights, and December 2026 beanlist post. Eight editorial sections use six original generated concept images; no order, reservation, or payment flow is presented.",
+        highlights: ["‘Your other half’ and 2013 (official profile)", "December 2026 beanlist collaboration (official post)", "Dual-editorial art direction · six generated concept images"],
+      },
+      {
+        number: "28",
+        name: "DUMMIN Coffee & Spaces UKDW — After Hours",
+        url: "https://dummin-after-hours-2026.d-raihan2004.chatgpt.site",
+        description:
+          "An independent after-hours concept based on DUMMIN’s official 24-hour UKDW schedule, published address, and work/study/meeting positioning. Eight sections use six original generated concept images; no order, reservation, or payment flow is presented.",
+        highlights: ["UKDW hours and address (official site/profile)", "Work, study, meeting, unwind positioning (official About)", "Dark 24-hour visual log · six generated concept images"],
+      },
     ],
   },
 ];
@@ -553,6 +569,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "28", // DUMMIN Coffee & Spaces UKDW
+  "27", // AWOR Coffee
   "26", // Blanco Coffee & Books
   "25", // Klinik Kopi
   "24", // Simetri Coffee Yogyakarta
