@@ -1,4 +1,6 @@
 ---
+import StackTree from "./StackTree.astro";
+
 const stats = [
   { value: "5+", label: "years building software" },
   { value: "10", label: "production systems shipped" },
@@ -13,11 +15,17 @@ const roles = [
 ];
 
 const stackGroups = [
-  { label: "Backend", items: ["Golang", "NestJS", "PHP", "Laravel"] },
-  { label: "Web & Mobile", items: ["Next.js", "Flutter"] },
-  { label: "Data", items: ["PostgreSQL", "MySQL", "Redis"] },
-  { label: "AI", items: ["OpenAI", "Claude", "Hermes"] },
-  { label: "Infra", items: ["Docker", "CI/CD"] },
+  {
+    label: "Backend",
+    items: [{ name: "Golang", icon: "go" }, { name: "NestJS", icon: "nestjs" }, { name: "PHP", icon: "php" }, { name: "Laravel", icon: "laravel" }],
+  },
+  { label: "Web & Mobile", items: [{ name: "Next.js", icon: "nextdotjs" }, { name: "Flutter", icon: "flutter" }] },
+  {
+    label: "Data",
+    items: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "MySQL", icon: "mysql" }, { name: "Redis", icon: "redis" }],
+  },
+  { label: "AI", items: [{ name: "OpenAI", icon: "openai" }, { name: "Claude", icon: "anthropic" }, { name: "Hermes", icon: "hermesagent", art: true }] },
+  { label: "Infra", items: [{ name: "Docker", icon: "docker" }, { name: "CI/CD", icon: "githubactions" }] },
 ];
 ---
 
@@ -96,18 +104,7 @@ const stackGroups = [
 
     <div class="stack-row" data-reveal="fade">
       <p>Core toolkit</p>
-      <dl class="stack-groups">
-        {stackGroups.map((group, index) => (
-          <div class="stack-group" data-reveal style={`--i:${index}`}>
-            <dt>{group.label}</dt>
-            <dd>
-              <ul>
-                {group.items.map((item) => <li>{item}</li>)}
-              </ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <StackTree groups={stackGroups} />
     </div>
   </div>
 </div>
@@ -392,7 +389,6 @@ const stackGroups = [
 
   .stack-row {
     display: grid;
-    grid-template-columns: minmax(150px, 0.35fr) 1.65fr;
     gap: 2rem;
     padding-top: 1.25rem;
     border-top: 1px solid rgba(242, 240, 232, 0.28);
@@ -406,66 +402,12 @@ const stackGroups = [
     color: var(--on-dark-muted);
   }
 
-  .stack-groups {
-    margin: 0;
-  }
-
-  .stack-group {
-    display: grid;
-    grid-template-columns: minmax(120px, 0.3fr) 1fr;
-    gap: 1.5rem;
-    align-items: center;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid rgba(242, 240, 232, 0.14);
-  }
-
-  .stack-group:first-child {
-    padding-top: 0;
-  }
-
-  .stack-group:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
-
-  .stack-group dt {
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--on-dark-muted);
-  }
-
-  .stack-group dd {
-    margin: 0;
-  }
-
-  .stack-row ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .stack-row li {
-    padding: 0.55rem 0.85rem;
-    border: 1px solid rgba(242, 240, 232, 0.3);
-    border-radius: 999px;
-    color: var(--on-dark);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-  }
-
   @media (max-width: 760px) {
     .profile-section { padding-inline: 1rem; }
     .section-heading,
     .profile-top,
-    .profile-statement,
-    .stack-row { grid-template-columns: 1fr; }
+    .profile-statement { grid-template-columns: 1fr; }
     .route { justify-self: start; max-width: none; }
-    .stack-group { grid-template-columns: 1fr; gap: 0.6rem; }
     .profile-grid { gap: 3rem; }
     .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stat {

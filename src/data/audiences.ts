@@ -25,6 +25,19 @@ export interface Audience {
   proofs: AudienceProof[];
   cta: { title: string; text: string; label: string; href: string };
   secondary?: { label: string; href: string; download?: boolean };
+  /** Buttons under the lead. The first one is the filled one. */
+  heroLinks?: { label: string; href: string; download?: boolean }[];
+  /** Optional sections; a page only shows the ones it has. */
+  impact?: { value: string; label: string }[];
+  experience?: { org: string; role: string; period: string; text: string }[];
+  servicesTitle?: string;
+  experienceTitle?: string;
+  /** Drawn as branches under one root topic. */
+  interests?: { root: string; branches: { title: string; text: string; project?: string }[] };
+  problems?: { problem: string; solution: string; project?: string }[];
+  services?: { title: string; text: string; includes: string }[];
+  steps?: { title: string; text: string }[];
+  faqs?: { q: string; a: string }[];
 }
 
 const linkedIn = "https://linkedin.com/in/dapdap";
@@ -37,28 +50,59 @@ export const audiences: Audience[] = [
     seoTitle: "Hire a Remote Full-stack Engineer",
     seoDescription:
       "Daffa Raihan, full-stack and backend engineer open to remote roles: Golang, NestJS, Next.js, Laravel, Flutter and applied AI.",
-    headline: "A full-stack engineer who ships to production.",
-    lead: "I build backends, web and mobile apps, and the automation around them. Based in Yogyakarta, open to remote roles only.",
+    headline: "Building reliable systems. Engineering intelligent solutions.",
+    lead: "Backend-focused software engineer working on production systems, APIs, business automation and applied AI. Open to remote roles only.",
+    heroLinks: [
+      { label: "Download CV", href: "/project/CV.pdf", download: true },
+      { label: "View engineering work ↓", href: "#work" },
+    ],
     facts: [
       { label: "Work setup", value: "Remote only" },
-      { label: "Backend", value: "Golang, NestJS, Laravel" },
-      { label: "Web and mobile", value: "Next.js, Flutter" },
-      { label: "Data and infra", value: "PostgreSQL, Redis, Docker, CI/CD" },
+      { label: "Based in", value: "Yogyakarta, Indonesia" },
+      { label: "Focus", value: "Backend and applied AI" },
+      { label: "Study", value: "M.Kom. Informatics, UII, 2026 to 2028" },
     ],
-    proofTitle: "Why it is worth a call",
+    impact: [
+      { value: "45+", label: "active projects managed by IMUII" },
+      { value: "82%", label: "deployment success rate on IMUII" },
+      { value: "93%", label: "classification accuracy in HalalMate" },
+      { value: "3.97", label: "undergraduate GPA, out of 4.00" },
+    ],
+    servicesTitle: "What I bring to your team",
+    services: [
+      { title: "Backend engineering", text: "APIs, database design, authentication and integration.", includes: "Golang, NestJS, Laravel, PostgreSQL, Redis" },
+      { title: "Applied AI", text: "LLM features, agents and automation inside real products.", includes: "OpenAI, Claude, Hermes" },
+      { title: "Deployment", text: "Getting software to production and keeping releases repeatable.", includes: "Docker, CI/CD" },
+      { title: "End-to-end ownership", text: "From requirements and architecture to a running product.", includes: "Next.js, Flutter" },
+    ],
+    experience: [
+      { org: "QBIT", role: "Full Stack Web Developer Intern", period: "Jan 2026 to present", text: "NestJS monorepo, RAG workflows and an AI chatbot." },
+      { org: "Emica", role: "Full Stack Web Developer", period: "Jun 2025 to present", text: "Reservations and analytics product." },
+      { org: "UII Informatics Laboratory", role: "Laboratory Assistant", period: "Sep 2023 to Jan 2026", text: "Mentored 150+ students." },
+      { org: "Savebite", role: "Full Stack Mobile Developer", period: "Aug 2024 to Jan 2025", text: "Backend services and Android features for a food-tech app." },
+      { org: "TEDxUII", role: "Backend Developer", period: "May 2024 to Jun 2024", text: "Backend for a web-based ticketing system." },
+    ],
+    proofTitle: "Engineering work",
     proofs: [
       {
-        title: "Built a platform from scratch",
-        text: "IMUII, my automation platform, manages 45+ active projects with an 82% deployment success rate.",
+        title: "IMUII",
+        text: "Automation platform I built from scratch as founder and technical architect.",
         project: "imuii",
       },
       {
-        title: "Working in product teams",
-        text: "Full Stack Web Developer at Emica since June 2025, and Full Stack Web Developer intern at QBIT since January 2026.",
+        title: "AHLAN",
+        text: "Chatbot platform for pesantren admissions over WhatsApp and Telegram, integrated with Hermes.",
+        project: "ahlan",
       },
       {
-        title: "Strong foundations",
-        text: "S.Kom. Informatics, UII, GPA 3.97 / 4.00, Cum Laude. Mentored 150+ students as a laboratory assistant.",
+        title: "Hermes @ IMUII",
+        text: "An AI agent on IMUII, operable from the dashboard and from Discord.",
+        project: "hermes",
+      },
+      {
+        title: "KeepUp",
+        text: "Backend for mental health research at UII: authentication, access control and automated reports.",
+        project: "keepup",
       },
     ],
     cta: {
@@ -76,13 +120,46 @@ export const audiences: Audience[] = [
     seoTitle: "Freelance Web and App Developer",
     seoDescription:
       "Hire Daffa Raihan for websites, web systems, mobile apps and AI chatbots. Price is quoted after a short talk about your needs.",
-    headline: "Tell me the problem. I build the product.",
-    lead: "Websites, internal systems, mobile apps and chatbots for businesses, schools and organisations.",
-    facts: [
-      { label: "Websites", value: "Company profiles and landing pages" },
-      { label: "Web systems", value: "Dashboards, finance, exams, attendance" },
-      { label: "Apps and chatbots", value: "Mobile apps, WhatsApp and Telegram bots" },
-      { label: "Price", value: "Quoted after we discuss the scope" },
+    headline: "Your business deserves better software.",
+    lead: "I help businesses, schools and organisations turn everyday problems into websites, custom applications and automation.",
+    heroLinks: [
+      { label: "Discuss your project ↗", href: linkedIn },
+      { label: "See services ↓", href: "#services" },
+    ],
+    facts: [],
+    problems: [
+      { problem: "We still run everything on spreadsheets.", solution: "A custom management system", project: "it-centrum-finance" },
+      { problem: "We don't have a proper website.", solution: "Website and online presence", project: "uii-tanda-mata" },
+      { problem: "My team repeats the same tasks all day.", solution: "Workflow automation and AI", project: "imuii" },
+      { problem: "Our applications don't talk to each other.", solution: "API and system integration" },
+      { problem: "I have a product idea but no way to build it.", solution: "First version of your product", project: "mibebi" },
+      { problem: "Customers wait too long for answers.", solution: "WhatsApp and Telegram chatbot", project: "ahlan" },
+    ],
+    services: [
+      { title: "Websites", text: "For being found and trusted.", includes: "Company profiles, landing pages" },
+      { title: "Web systems", text: "For daily operations.", includes: "Dashboards, finance, exams, attendance" },
+      { title: "Mobile apps", text: "For work on the phone.", includes: "Cashier, ordering and field apps" },
+      { title: "Chatbots and automation", text: "For repetitive work.", includes: "WhatsApp and Telegram bots, AI assistants" },
+    ],
+    steps: [
+      { title: "Talk", text: "You describe the problem and when you need it solved." },
+      { title: "Scope and price", text: "We agree on what gets built first, then on the price." },
+      { title: "Build", text: "I build it and you check it against the agreed scope." },
+      { title: "Launch", text: "The finished product is deployed so your team or customers can use it." },
+    ],
+    faqs: [
+      {
+        q: "How much does it cost?",
+        a: "It depends on the scope. I quote a price after we discuss what you need.",
+      },
+      {
+        q: "I don't know which kind of system I need. Is that a problem?",
+        a: "No. Describe what is slow or painful today and we work out the solution from there.",
+      },
+      {
+        q: "Who will I be talking to?",
+        a: "Me. I am an independent developer, so the person you talk to is the person building it.",
+      },
     ],
     proofTitle: "Things already in use",
     proofs: [
@@ -121,29 +198,44 @@ export const audiences: Audience[] = [
     seoTitle: "Research Collaboration in Explainable AI",
     seoDescription:
       "Collaborate with Daffa Raihan, informatics researcher at UII, on explainable AI and AI-based halal food detection.",
-    headline: "Research that ends up as working software.",
-    lead: "I am a Master's student in Informatics at Universitas Islam Indonesia, interested in explainable AI and its use in real products.",
+    headline: "Exploring reliable and efficient intelligent systems.",
+    lead: "I am a Master's student in Informatics at Universitas Islam Indonesia. My work connects explainable AI with software that people can actually use.",
+    heroLinks: [
+      { label: "Download CV", href: "/project/CV.pdf", download: true },
+      { label: "Explore research ↓", href: "#work" },
+    ],
     facts: [
       { label: "Topics", value: "Explainable AI, AI for halal detection" },
       { label: "Affiliation", value: "Universitas Islam Indonesia" },
       { label: "Study", value: "M.Kom. Informatics, 2026 to 2028" },
       { label: "Support", value: "Research Assistant Scholarship, fully funded" },
     ],
-    proofTitle: "Work so far",
+    interests: {
+      root: "Explainable AI",
+      branches: [
+        { title: "Halal detection", text: "Explaining why a food product is flagged, not only the label.", project: "halalmate" },
+        { title: "OCR and LLM pipelines", text: "Reading ingredient lists from photos and reasoning over them.", project: "halalmate" },
+        { title: "Research software", text: "Systems that help a research team collect and report data.", project: "keepup" },
+      ],
+    },
+    experienceTitle: "Academic journey",
+    experience: [
+      { org: "Universitas Islam Indonesia", role: "M.Kom. Informatics", period: "2026 to 2028", text: "Research Assistant Scholarship, fully funded." },
+      { org: "Automata 2025", role: "Best Paper", period: "2025", text: "For XAI-based halal detection." },
+      { org: "INDES 2025, Malaysia", role: "Silver Medal", period: "2025", text: "For HalalMate." },
+      { org: "UII Informatics Laboratory", role: "Laboratory Assistant", period: "Sep 2023 to Jan 2026", text: "Teaching and mentoring 150+ students." },
+      { org: "Universitas Islam Indonesia", role: "S.Kom. Informatics", period: "2022 to 2026", text: "GPA 3.97 / 4.00, Cum Laude, Gold Pin." },
+    ],
+    proofTitle: "Research work",
     proofs: [
       {
-        title: "Best Paper, Automata 2025",
-        text: "For XAI-based halal detection.",
+        title: "HalalMate",
+        text: "An OCR and LLM pipeline for checking halal food, with 93% classification accuracy.",
         project: "halalmate",
       },
       {
-        title: "Silver Medal, INDES 2025",
-        text: "HalalMate, an OCR and LLM pipeline for checking halal food, with 93% classification accuracy.",
-        project: "halalmate",
-      },
-      {
-        title: "Engineering for a research team",
-        text: "KeepUp: backend for mental health research at UII, with access control and automated reports.",
+        title: "KeepUp",
+        text: "Backend for mental health research at UII, with access control and automated reports.",
         project: "keepup",
       },
     ],

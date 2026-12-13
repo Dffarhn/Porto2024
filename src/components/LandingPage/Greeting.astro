@@ -23,7 +23,7 @@ const socialLinks = [
         <h1 class="hero-title" data-split style="--sd:150ms">
           Systems that<br />
           <span>ship.</span> Products<br />
-          that matter.
+          that <span class="swap" data-words="matter. sell. grow. last.">matter.</span>
         </h1>
         <div class="hero-bottom">
           <p class="hero-lead" data-reveal style="--i:6">
@@ -74,6 +74,31 @@ const socialLinks = [
     </div>
   </div>
 </section>
+
+<script>
+  // Cycles the last headline word. It slides inside the mask that data-split already puts around it.
+  const swap = document.querySelector<HTMLElement>(".hero-title .swap");
+  const words = swap?.dataset.words?.split(" ") ?? [];
+
+  if (swap && words.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const timing = { duration: 320, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" };
+    let index = 0;
+
+    setInterval(() => {
+      const word = swap.querySelector<HTMLElement>(".w-in");
+      // Wait for the headline's entrance, so a swap never shows a word the reveal is still hiding.
+      if (!word || document.hidden || !swap.closest(".is-in")) return;
+
+      const out = word.animate({ transform: ["translateY(0)", "translateY(-118%)"], opacity: [1, 0, 0] }, { ...timing, fill: "forwards" });
+      out.onfinish = () => {
+        index = (index + 1) % words.length;
+        word.textContent = words[index];
+        out.cancel();
+        word.animate({ transform: ["translateY(118%)", "translateY(0)"], opacity: [0, 1] }, timing);
+      };
+    }, 2600);
+  }
+</script>
 
 <style>
   .hero {
@@ -160,6 +185,17 @@ const socialLinks = [
     color: var(--signal);
     font-style: italic;
     font-weight: 400;
+  }
+
+  .hero-title .swap {
+    font-weight: 500;
+  }
+
+  /* The word spans are created by scripts/motion.ts, so they carry no Astro scope. */
+  .hero-title .swap :global(.w-in) {
+    text-decoration: underline var(--acid);
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.08em;
   }
 
   .hero-bottom {

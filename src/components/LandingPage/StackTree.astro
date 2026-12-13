@@ -1,0 +1,293 @@
+---
+/**
+ * Core toolkit drawn as a tree: tools → category → one hub. One tool per category is lit at a time.
+ * Logos are Simple Icons (CC0) in public/icons/stack. Narrow screens get a plain list instead.
+ */
+interface Props {
+  groups: { label: string; items: { name: string; icon?: string; art?: boolean }[] }[];
+}
+
+const { groups } = Astro.props;
+
+const columns = groups.map((group, c) => {
+  const cx = 68 + c * 136;
+  const n = group.items.length;
+  // Four tools sit in two staggered rows; fewer share one row.
+  const spots =
+    n === 4
+      ? [[-40, 28], [40, 28], [-20, 70], [20, 70]]
+      : group.items.map((_, i) => [(i - (n - 1) / 2) * 40, 70]);
+
+  return {
+    ...group,
+    cx,
+    trunk: `M${cx} 214 C${cx} 270 340 250 340 306`,
+    tools: group.items.map((item, i) => {
+      const x = cx + spots[i][0];
+      const y = spots[i][1];
+      return { ...item, x, y, path: `M${cx} 162 C${cx} 130 ${x} 136 ${x} ${y + 34}` };
+    }),
+  };
+});
+---
+
+<div class="tree" data-reveal="fade">
+  <svg viewBox="0 0 680 370" aria-hidden="true" focusable="false">
+    <g class="lines">
+      {columns.map((column, c) => (
+        <>
+          <path class:list={["trunk", { "is-on": c === 0 }]} data-col={c} d={column.trunk} />
+          {column.tools.map((tool, i) => (
+            <path class:list={["branch", { "is-on": i === 0 }]} data-col={c} data-i={i} d={tool.path} />
+          ))}
+        </>
+      ))}
+    </g>
+
+    {columns.map((column, c) => (
+      <g>
+        {column.tools.map((tool, i) => (
+          <g class:list={["tool", { "is-on": i === 0 }]} data-col={c} data-i={i} data-name={tool.name}>
+            <title>{tool.name}</title>
+            <rect x={tool.x - 17} y={tool.y} width="34" height="34" rx="7" />
+            {tool.icon ? (
+              <Fragment set:html={`<image href="/icons/stack/${tool.icon}.svg" x="${tool.x - (tool.art ? 12 : 10)}" y="${tool.y + (tool.art ? 5 : 7)}" width="${tool.art ? 24 : 20}" height="${tool.art ? 24 : 20}"></image>`} />
+            ) : (
+              <text class="initial" x={tool.x} y={tool.y + 23}>{tool.name[0]}</text>
+            )}
+          </g>
+        ))}
+        <rect class="card" x={column.cx - 62} y="162" width="124" height="52" rx="10" />
+        <text class="category" x={column.cx} y="184">{column.label}</text>
+        <text class="caption" data-caption={c} x={column.cx} y="203">{column.tools[0].name}</text>
+      </g>
+    ))}
+
+    <rect class="hub" x="215" y="306" width="250" height="52" rx="10" />
+    <text class="hub-label" x="340" y="338">To support your <tspan class="hub-word">business</tspan></text>
+  </svg>
+
+  <ul class="tree-list">
+    {groups.map((group) => (
+      <li>
+        <strong>{group.label}</strong>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              {item.icon && <img src={`/icons/stack/${item.icon}.svg`} alt="" width="14" height="14" loading="lazy" />}
+              {item.name}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+    <li class="list-hub">To support your <span class="hub-word">business</span></li>
+  </ul>
+</div>
+
+<script>
+  const tree = document.querySelector<HTMLElement>(".tree");
+
+  if (tree) {
+    const all = <T extends Element>(selector: string) => Array.from(tree.querySelectorAll<T>(selector));
+    const tools = all<SVGGElement>(".tool");
+    const branches = all<SVGPathElement>(".branch");
+    const trunks = all<SVGPathElement>(".trunk");
+    const sizes = trunks.map((_, c) => tools.filter((t) => t.dataset.col === String(c)).length);
+    const current = sizes.map(() => 0);
+
+    // Re-appending a lit line draws it above the dim ones it crosses.
+    const light = (el: SVGElement, on: boolean) => {
+      el.classList.toggle("is-on", on);
+      if (on) el.parentNode?.appendChild(el);
+    };
+
+    const show = (col: number, i: number) => {
+      current[col] = i;
+      trunks.forEach((t) => light(t, t.dataset.col === String(col)));
+      [...tools, ...branches].forEach((el) => {
+        if (el.dataset.col !== String(col)) return;
+        const on = el.dataset.i === String(i);
+        if (el instanceof SVGPathElement) return light(el, on);
+        el.classList.toggle("is-on", on);
+        if (on) tree.querySelector(`[data-caption="${col}"]`)!.textContent = el.dataset.name ?? "";
+      });
+    };
+
+    let hovering = false;
+    let visible = false;
+    let turn = 0;
+
+    tools.forEach((t) => t.addEventListener("pointerenter", () => show(Number(t.dataset.col), Number(t.dataset.i))));
+    tree.addEventListener("pointerenter", () => (hovering = true));
+    tree.addEventListener("pointerleave", () => (hovering = false));
+    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(tree);
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // The hub's last word says who this is for. Both copies (tree and narrow list) change together.
+      const audiences = ["business", "startup", "school", "research"];
+      const hubWords = all<Element>(".hub-word");
+      let audience = 0;
+
+      setInterval(() => {
+        if (!visible || document.hidden) return;
+        audience = (audience + 1) % audiences.length;
+        const fades = hubWords.map((el) => el.animate({ opacity: [1, 0] }, { duration: 220, fill: "forwards" }));
+        fades[0].onfinish = () => {
+          hubWords.forEach((el, i) => {
+            el.textContent = audiences[audience];
+            fades[i].cancel();
+            el.animate({ opacity: [0, 1] }, { duration: 220 });
+          });
+        };
+      }, 2600);
+
+      setInterval(() => {
+        if (!visible || hovering || document.hidden) return;
+        const col = turn++ % sizes.length;
+        show(col, (current[col] + 1) % sizes[col]);
+      }, 1100);
+    }
+  }
+</script>
+
+<style>
+  .tree svg {
+    display: block;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: rgba(242, 240, 232, 0.16);
+    stroke-width: 1.5;
+    transition: stroke 300ms ease;
+  }
+
+  .branch.is-on { stroke: var(--acid); }
+  .trunk.is-on { stroke: #7d98ff; }
+
+  .tool { cursor: default; }
+
+  .tool rect {
+    fill: var(--dark-surface);
+    stroke: rgba(242, 240, 232, 0.22);
+    transition: fill 300ms ease, stroke 300ms ease;
+  }
+
+  /* <image> is injected with set:html (the compiler rewrites a literal one to <img>), so it has no scope. */
+  .tool :global(image) {
+    filter: invert(1);
+    opacity: 0.5;
+    transition: filter 300ms ease, opacity 300ms ease;
+  }
+
+  .tool.is-on rect {
+    fill: var(--acid);
+    stroke: var(--acid);
+  }
+
+  .tool.is-on :global(image) {
+    filter: none;
+    opacity: 1;
+  }
+
+  text { text-anchor: middle; }
+
+  .initial {
+    fill: var(--on-dark-muted);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .tool.is-on .initial { fill: #161713; }
+
+  .card {
+    fill: var(--dark-surface);
+    stroke: rgba(242, 240, 232, 0.35);
+  }
+
+  .category {
+    fill: var(--on-dark);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .caption {
+    fill: var(--acid);
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .hub { fill: #f2f0e8; }
+
+  .hub-label {
+    fill: #161713;
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .hub-word { fill: #3157ff; color: #3157ff; }
+
+  .tree-list { display: none; }
+
+  @media (max-width: 760px) {
+    .tree svg { display: none; }
+
+    .tree-list,
+    .tree-list ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tree-list { display: grid; }
+
+    .tree-list > li {
+      display: grid;
+      gap: 0.6rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(242, 240, 232, 0.14);
+    }
+
+    .tree-list strong {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--on-dark);
+    }
+
+    .tree-list ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .tree-list ul li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid rgba(242, 240, 232, 0.3);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--on-dark);
+    }
+
+    .tree-list img { filter: invert(1); }
+
+    .tree-list > .list-hub {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border: 0;
+      border-radius: 10px;
+      background: #f2f0e8;
+      color: #161713;
+      font-weight: 500;
+      text-align: center;
+    }
+  }
+</style>
