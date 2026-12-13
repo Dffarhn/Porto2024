@@ -548,6 +548,7 @@ export const projects: Project[] = [
         number: "27",
         name: "AWOR Coffee — The Other Half",
         url: "https://awor-other-half-2026.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/awor-site.jpg",
         description:
           "An independent visual concept built from AWOR Coffee’s official ‘Your other half’ identity, 2013 establishment note, public profile highlights, and December 2026 beanlist post. Eight editorial sections use six original generated concept images; no order, reservation, or payment flow is presented.",
         highlights: ["‘Your other half’ and 2013 (official profile)", "December 2026 beanlist collaboration (official post)", "Dual-editorial art direction · six generated concept images"],
@@ -556,6 +557,7 @@ export const projects: Project[] = [
         number: "28",
         name: "DUMMIN Coffee & Spaces UKDW — After Hours",
         url: "https://dummin-after-hours-2026.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/dummin-site.jpg",
         description:
           "An independent after-hours concept based on DUMMIN’s official 24-hour UKDW schedule, published address, and work/study/meeting positioning. Eight sections use six original generated concept images; no order, reservation, or payment flow is presented.",
         highlights: ["UKDW hours and address (official site/profile)", "Work, study, meeting, unwind positioning (official About)", "Dark 24-hour visual log · six generated concept images"],
