@@ -11,9 +11,11 @@ const { steps } = Astro.props;
   <ol>
     {steps.map((step) => (
       <li>
-        <a href={`#${step.id}`} data-step={step.id}>
+        {/* The visible label is visibility:hidden until hover, which also hides it from
+            assistive tech, so the link needs its own name. */}
+        <a href={`#${step.id}`} data-step={step.id} aria-label={step.label}>
           <span class="dot" aria-hidden="true"></span>
-          <span class="label">{step.label}</span>
+          <span class="label" aria-hidden="true">{step.label}</span>
         </a>
       </li>
     ))}
