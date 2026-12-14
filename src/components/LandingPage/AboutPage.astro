@@ -2,16 +2,17 @@
 import StackTree from "./StackTree.astro";
 
 const stats = [
-  { value: "5+", label: "years building software" },
-  { value: "10", label: "production systems shipped" },
-  { value: "150+", label: "students mentored" },
-  { value: "2", label: "awards earned" },
+  { value: "5+", label: "years building software", note: "Web · Mobile · Backend", href: "#work-experience", arrow: "↘" },
+  { value: "10", label: "production systems shipped", note: "Featured projects", href: "/projects", arrow: "↗" },
+  { value: "150+", label: "students mentored", note: "UII Informatics Lab", href: "#work-experience", arrow: "↘" },
+  // Matches the awards in Achievements.astro (the scholarship listed there is not counted).
+  { value: "3", label: "awards earned", note: "Gold Pin · INDES · Automata", href: "#achievements", arrow: "↘" },
 ];
 
 const roles = [
-  { key: "researcher", title: "Researcher", note: "Explainable AI · UII Informatics", y: 18 },
-  { key: "fullstack", title: "Full Stack Engineer", note: "Web · Mobile · Backend", y: 50 },
-  { key: "ai", title: "AI Engineer", note: "Applied AI · Agents", y: 82 },
+  { key: "researcher", title: "Researcher", note: "Explainable AI · UII Informatics", y: 18, href: "/research", arrow: "↗", path: "M14 150 H80 C130 150 130 54 176 54 H216" },
+  { key: "fullstack", title: "Full Stack Engineer", note: "Web · Mobile · Backend", y: 50, href: "#projects", arrow: "↘", path: "M14 150 H216" },
+  { key: "ai", title: "AI Engineer", note: "Applied AI · Agents", y: 82, href: "#projects", arrow: "↘", path: "M14 150 H80 C130 150 130 246 176 246 H216" },
 ];
 
 const stackGroups = [
@@ -59,32 +60,23 @@ const stackGroups = [
               <path class="line line-fullstack" pathLength="1" d="M80 150 H216" />
               <path class="line line-ai" pathLength="1" d="M80 150 C130 150 130 246 176 246 H216" />
             </g>
+            {roles.map((role) => <path class="flow" pathLength="1" d={role.path} />)}
+            {roles.map((role) => <path class="tip" pathLength="1" d={role.path} />)}
+            <circle class="ripple ripple-start" cx="14" cy="150" r="7" />
+            <circle class="ripple ripple-end" cx="216" cy="150" r="6" />
             <circle class="node node-start" cx="14" cy="150" r="7" />
             <circle class="node node-end node-researcher" cx="216" cy="54" r="6" />
             <circle class="node node-end node-fullstack" cx="216" cy="150" r="6" />
             <circle class="node node-end node-ai" cx="216" cy="246" r="6" />
-
-            <g class="dots">
-              <circle r="3.5">
-                <animateMotion dur="4.2s" begin="2s" repeatCount="indefinite" keyTimes="0;0.6;1" keyPoints="0;1;1" calcMode="linear" path="M14 150 H80 C130 150 130 54 176 54 H216" />
-                <animate attributeName="opacity" dur="4.2s" begin="2s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.05;0.55;0.62;1" />
-              </circle>
-              <circle r="3.5">
-                <animateMotion dur="4.2s" begin="2.7s" repeatCount="indefinite" keyTimes="0;0.6;1" keyPoints="0;1;1" calcMode="linear" path="M14 150 H216" />
-                <animate attributeName="opacity" dur="4.2s" begin="2.7s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.05;0.55;0.62;1" />
-              </circle>
-              <circle r="3.5">
-                <animateMotion dur="4.2s" begin="3.4s" repeatCount="indefinite" keyTimes="0;0.6;1" keyPoints="0;1;1" calcMode="linear" path="M14 150 H80 C130 150 130 246 176 246 H216" />
-                <animate attributeName="opacity" dur="4.2s" begin="3.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.05;0.55;0.62;1" />
-              </circle>
-            </g>
           </svg>
 
           <ul class="route-labels">
             {roles.map((role, index) => (
               <li class={`route-label label-${role.key}`} style={`top:${role.y}%; --i:${index}`}>
-                <strong>{role.title}</strong>
-                <span>{role.note}</span>
+                <a href={role.href}>
+                  <strong>{role.title} <i aria-hidden="true">{role.arrow}</i></strong>
+                  <span>{role.note}</span>
+                </a>
               </li>
             ))}
           </ul>
@@ -95,8 +87,12 @@ const stackGroups = [
       <div class="stats-grid" aria-label="Career highlights">
         {stats.map((stat, index) => (
           <article class="stat" data-reveal style={`--i:${index}`}>
-            <strong data-count>{stat.value}</strong>
-            <span>{stat.label}</span>
+            <a href={stat.href}>
+              <i class="stat-arrow" aria-hidden="true">{stat.arrow}</i>
+              <strong data-count>{stat.value}</strong>
+              <span class="stat-label">{stat.label}</span>
+              <span class="stat-note">{stat.note}</span>
+            </a>
           </article>
         ))}
       </div>
@@ -108,6 +104,136 @@ const stackGroups = [
     </div>
   </div>
 </div>
+
+<script>
+  const route = document.querySelector<HTMLElement>(".route");
+
+  if (route) {
+    const all = <T extends Element>(selector: string) => Array.from(route.querySelectorAll<T>(selector));
+    const labels = all<HTMLElement>(".route-label");
+    const nodes = all<SVGCircleElement>(".node-end");
+    const flows = all<SVGPathElement>(".flow");
+    const tips = all<SVGPathElement>(".tip");
+    const rippleStart = route.querySelector<SVGCircleElement>(".ripple-start")!;
+    const rippleEnd = route.querySelector<SVGCircleElement>(".ripple-end")!;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let run = 0; // bumps on every new turn so older callbacks give up
+    let current = -1;
+    let held = false;
+    let visible = false;
+    let timer: number | undefined;
+    let playing: Animation[] = [];
+
+    const ripple = (el: SVGCircleElement) =>
+      el.animate({ transform: ["scale(1)", "scale(3.5)"], opacity: [0.9, 0] }, { duration: 700, easing: "ease-out" });
+
+    const setLive = (i: number) => {
+      route.classList.toggle("has-live", i >= 0);
+      labels.forEach((el, n) => el.classList.toggle("is-live", n === i));
+      nodes.forEach((el, n) => el.classList.toggle("is-live", n === i));
+    };
+
+    const stop = () => {
+      run++;
+      window.clearTimeout(timer);
+      playing.forEach((a) => a.cancel());
+      playing = [];
+      setLive(-1);
+    };
+
+    const rest = (i: number, delay: number) => {
+      const id = run;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (id !== run) return;
+        setLive(-1);
+        const back = flows[i].animate(
+          [{ strokeDashoffset: 0, opacity: 1 }, { strokeDashoffset: 1, opacity: 1 }],
+          { duration: 450, easing: "ease-in", fill: "forwards" },
+        );
+        playing.push(back);
+        back.onfinish = () => {
+          if (id !== run) return;
+          if (visible) return play((i + 1) % labels.length);
+          stop();
+          current = i;
+        };
+      }, delay);
+    };
+
+    const play = (i: number) => {
+      stop();
+      const id = run;
+      current = i;
+      const timing: KeyframeAnimationOptions = { duration: 900, delay: 250, easing: "ease-in-out" };
+
+      ripple(rippleStart);
+      const fill = flows[i].animate(
+        [{ strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }],
+        { ...timing, fill: "forwards" },
+      );
+      playing = [
+        fill,
+        tips[i].animate([{ strokeDashoffset: 0, opacity: 1 }, { strokeDashoffset: -1, opacity: 1 }], timing),
+      ];
+
+      fill.onfinish = () => {
+        if (id !== run) return;
+        setLive(i);
+        rippleEnd.setAttribute("cy", nodes[i].getAttribute("cy")!);
+        ripple(rippleEnd);
+        if (!held) rest(i, 2000);
+      };
+    };
+
+    // Reduced motion: no turns and no travel, the branch is simply filled.
+    const fillNow = (i: number) => {
+      flows.forEach((el, n) => {
+        el.style.opacity = n === i ? "1" : "0";
+        el.style.strokeDashoffset = "0";
+      });
+      setLive(i);
+    };
+
+    // Pointing at or tabbing to a role fills its branch and keeps it there.
+    labels.forEach((label, i) => {
+      const hold = () => {
+        held = true;
+        if (still) return fillNow(i);
+        if (current === i && label.classList.contains("is-live")) return window.clearTimeout(timer);
+        play(i);
+      };
+      const release = () => {
+        held = false;
+        if (still) return fillNow(-1);
+        if (label.classList.contains("is-live")) rest(i, 1200);
+      };
+      label.addEventListener("pointerenter", hold);
+      label.addEventListener("pointerleave", release);
+      label.addEventListener("focusin", hold);
+      label.addEventListener("focusout", release);
+    });
+
+    if (!still) {
+      let started = false;
+      new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          if (!visible || held) return;
+          // The first turn waits for the branches to finish drawing in.
+          if (!started) {
+            started = true;
+            timer = window.setTimeout(() => play(0), 1900);
+          } else if (!flows.some((el) => el.getAnimations().length)) {
+            play((current + 1) % labels.length);
+          }
+        },
+        { threshold: 0.3 },
+      ).observe(route);
+    }
+  }
+</script>
 
 <style>
   .profile-section {
@@ -239,8 +365,31 @@ const stackGroups = [
     stroke: var(--acid);
   }
 
-  .route .dots circle {
-    fill: var(--acid);
+  .route .flow,
+  .route .tip {
+    fill: none;
+    stroke: var(--acid);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    opacity: 0;
+  }
+
+  .route .flow { stroke-dasharray: 1 1; }
+
+  /* A dot riding the front of the fill. */
+  .route .tip {
+    stroke: #fbffe6;
+    stroke-width: 8;
+    stroke-dasharray: 0.001 2;
+  }
+
+  .route .ripple {
+    fill: none;
+    stroke: var(--acid);
+    stroke-width: 1.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
   }
 
   .route-labels {
@@ -258,7 +407,26 @@ const stackGroups = [
     transform: translateY(-50%);
     display: grid;
     gap: 0.2rem;
-    cursor: default;
+    transition: opacity 300ms ease;
+  }
+
+  .route-label a {
+    display: grid;
+    gap: 0.2rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .route-label a:focus-visible {
+    outline: 2px solid var(--acid);
+    outline-offset: 6px;
+    border-radius: 4px;
+  }
+
+  .route-label i {
+    font-style: normal;
+    font-size: 0.75em;
+    color: var(--on-dark-muted);
   }
 
   .route-label strong {
@@ -278,31 +446,25 @@ const stackGroups = [
     color: var(--on-dark-muted);
   }
 
-  /* Hover a role: its branch lights up */
-  .route:has(.label-researcher:hover) .line-researcher,
-  .route:has(.label-fullstack:hover) .line-fullstack,
-  .route:has(.label-ai:hover) .line-ai {
-    stroke: var(--acid);
-    stroke-width: 2.5;
-  }
-
-  .route:has(.label-researcher:hover) .node-researcher,
-  .route:has(.label-fullstack:hover) .node-fullstack,
-  .route:has(.label-ai:hover) .node-ai {
+  /* The role whose branch is filled. */
+  .route .node.is-live {
     fill: var(--acid);
     stroke: var(--acid);
   }
 
-  .route-label:hover strong {
+  .route-label.is-live strong,
+  .route-label.is-live i,
+  .route-label a:hover strong {
     color: var(--acid);
   }
+
+  .route.has-live .route-label:not(.is-live) { opacity: 0.4; }
 
   @media (prefers-reduced-motion: no-preference) {
     /* Branches draw themselves, then the labels arrive; dots keep travelling afterwards. */
     .js .route:not(.is-in) .line { stroke-dashoffset: 1; }
     .js .route:not(.is-in) .node-end { opacity: 0; }
     .js .route:not(.is-in) .route-label { opacity: 0; }
-    .js .route:not(.is-in) .dots { opacity: 0; }
 
     .js .route.is-in .line {
       animation: route-draw 900ms var(--ease-out) backwards;
@@ -327,8 +489,6 @@ const stackGroups = [
     .js .route.is-in .node-fullstack { --i: 1; }
     .js .route.is-in .node-ai { --i: 2; }
 
-    .js .route.is-in .dots { animation: m-fade 600ms ease 1800ms backwards; }
-
     @keyframes route-draw { from { stroke-dashoffset: 1; } }
     @keyframes route-pop { from { opacity: 0; transform: scale(0.2); } }
     @keyframes route-label {
@@ -337,9 +497,6 @@ const stackGroups = [
   }
 
 
-  @media (prefers-reduced-motion: reduce) {
-    .route .dots { display: none; }
-  }
 
   .stats-grid {
     display: grid;
@@ -349,30 +506,77 @@ const stackGroups = [
   }
 
   .stat {
-    min-height: 155px;
-    padding: 1.4rem 1.5rem;
     display: grid;
-    align-content: end;
-    gap: 1.25rem;
     border-right: 1px solid rgba(242, 240, 232, 0.28);
-    transition: color 200ms ease;
   }
 
-  .stat:first-child {
-    padding-left: 0;
+  .stat a {
+    position: relative;
+    min-height: 170px;
+    padding: 2.6rem 1.5rem 1.4rem;
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    color: inherit;
+    text-decoration: none;
   }
+
+  /* Same sweeping line as the experience rows. */
+  .stat a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--acid);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .stat a:hover::after,
+  .stat a:focus-visible::after { transform: scaleX(1); }
+
+  .stat a:focus-visible {
+    outline: 2px solid var(--acid);
+    outline-offset: -4px;
+  }
+
+  .stat:first-child a { padding-left: 0; }
 
   .stat:last-child {
     border-right: 0;
   }
 
-  .stat > span:last-child {
+  .stat-arrow {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.25rem;
+    font-style: normal;
+    color: var(--on-dark-muted);
+    transition: color 200ms ease, translate 200ms ease;
+  }
+
+  .stat a:hover .stat-arrow {
+    color: var(--acid);
+    translate: 2px -2px;
+  }
+
+  .stat-label,
+  .stat-note {
     font-family: var(--font-mono);
     font-size: 0.64rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--on-dark-muted);
   }
+
+  .stat-label {
+    margin-top: 0.65rem;
+    color: var(--on-dark);
+  }
+
+  .stat-note { color: var(--on-dark-muted); }
 
   .stat strong {
     color: var(--on-dark);
@@ -383,8 +587,14 @@ const stackGroups = [
     transition: color 200ms ease;
   }
 
-  .stat:hover strong {
+  .stat a:hover strong,
+  .stat a:focus-visible strong {
     color: var(--acid);
+  }
+
+  /* Keep clear of the dot navigation on the left edge (see StepNav). */
+  @media (min-width: 901px) and (max-width: 1500px) {
+    .profile-section { padding-inline: 3.5rem; }
   }
 
   .stack-row {
@@ -410,12 +620,12 @@ const stackGroups = [
     .route { justify-self: start; max-width: none; }
     .profile-grid { gap: 3rem; }
     .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat {
-      min-height: 130px;
+    .stat { border-bottom: 1px solid rgba(242, 240, 232, 0.28); }
+    .stat a,
+    .stat:first-child a {
+      min-height: 140px;
       padding: 1.25rem;
-      border-bottom: 1px solid rgba(242, 240, 232, 0.28);
     }
-    .stat:first-child { padding-left: 1.25rem; }
     .stat:nth-child(2n) { border-right: 0; }
     .stat:nth-last-child(-n + 2) { border-bottom: 0; }
   }

@@ -53,7 +53,10 @@ const experiences = [
             <span class="row-number">0{index + 1}</span>
             <span class="company">{item.company}</span>
             <span class="role">{item.role}</span>
-            <span class="period">{item.period}</span>
+            <span class="period">
+              {item.period.endsWith("Present") && <i class="live" aria-hidden="true"></i>}
+              {item.period}
+            </span>
             <span class="toggle" aria-hidden="true"></span>
           </summary>
           <div class="row-content">
@@ -65,6 +68,62 @@ const experiences = [
     </div>
   </div>
 </div>
+
+<script>
+  const rows = Array.from(document.querySelectorAll<HTMLDetailsElement>(".experience-row"));
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const running = new Map<HTMLDetailsElement, Animation>();
+  const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+  // Opens or closes one row from wherever its height currently is.
+  const set = (row: HTMLDetailsElement, open: boolean) => {
+    const content = row.querySelector<HTMLElement>(".row-content")!;
+    const from = row.open ? content.offsetHeight : 0;
+    const fromPadding = row.open ? getComputedStyle(content).paddingBottom : "0px";
+
+    running.get(row)?.cancel();
+    row.classList.toggle("is-closing", !open);
+    if (still) {
+      row.classList.remove("is-closing");
+      row.open = open;
+      return;
+    }
+    row.open = true;
+
+    const full = { height: `${content.offsetHeight}px`, paddingBottom: getComputedStyle(content).paddingBottom };
+    const shut = { height: "0px", paddingBottom: "0px" };
+    const animation = content.animate(
+      [{ height: `${from}px`, paddingBottom: fromPadding }, open ? full : shut],
+      { duration: open ? 450 : 300, easing: ease, fill: "forwards" },
+    );
+    running.set(row, animation);
+    animation.onfinish = () => {
+      if (!open) row.open = false;
+      row.classList.remove("is-closing");
+      animation.cancel();
+      running.delete(row);
+    };
+
+    if (!open) return;
+    // The summary text and each point follow one another in.
+    content.querySelectorAll("p, li").forEach((el, i) => {
+      el.animate(
+        { opacity: [0, 1], transform: ["translateY(12px)", "translateY(0)"] },
+        { duration: 400, delay: 90 + i * 60, easing: ease, fill: "backwards" },
+      );
+    });
+  };
+
+  rows.forEach((row) => {
+    row.querySelector("summary")!.addEventListener("click", (event) => {
+      event.preventDefault();
+      const open = !row.open || row.classList.contains("is-closing");
+      // One row at a time.
+      if (open) rows.forEach((other) => other !== row && other.open && set(other, false));
+      set(row, open);
+    });
+  });
+</script>
 
 <style>
   .experience-section {
@@ -131,11 +190,29 @@ const experiences = [
     padding: 1.5rem 0;
     cursor: pointer;
     list-style: none;
-    transition: color 180ms ease, padding 180ms ease;
+    position: relative;
+    transition: color 180ms ease;
   }
 
+  /* A line sweeps along the bottom of the row under the pointer. */
+  summary::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  summary:hover::after,
+  summary:focus-visible::after { transform: scaleX(1); }
+
   summary::-webkit-details-marker { display: none; }
-  summary:hover { color: var(--signal); padding-left: 0.5rem; }
+  summary:hover { color: var(--signal); }
 
   .row-number,
   .period {
@@ -156,6 +233,21 @@ const experiences = [
 
   .period { text-align: right; }
 
+  .live {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: live-pulse 2s ease-out infinite;
+  }
+
+  @keyframes live-pulse {
+    from { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+    70%, to { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+  }
+
   .toggle {
     position: relative;
     width: 1rem;
@@ -173,12 +265,14 @@ const experiences = [
     background: currentColor;
   }
 
-  .toggle::after {
-    transform: rotate(90deg);
-    transition: transform 180ms ease;
-  }
+  .toggle::before,
+  .toggle::after { transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
 
-  details[open] .toggle::after { transform: rotate(0deg); }
+  .toggle::after { transform: rotate(90deg); }
+
+  /* Plus turns into minus; .is-closing turns it back while the row is still shrinking. */
+  details[open]:not(.is-closing) .toggle::before,
+  details[open]:not(.is-closing) .toggle::after { transform: rotate(180deg); }
 
   .row-content {
     display: grid;
@@ -186,6 +280,8 @@ const experiences = [
     gap: 2rem;
     margin-left: calc(3rem + 1rem);
     padding: 0 2.5rem 2rem 0;
+    overflow: hidden;
+    align-content: start;
   }
 
   .row-content p {
@@ -215,6 +311,18 @@ const experiences = [
     position: absolute;
     left: 0;
     color: var(--signal);
+  }
+
+  /* Keep clear of the dot navigation on the left edge (see StepNav). */
+  @media (min-width: 901px) and (max-width: 1500px) {
+    .experience-section { padding-inline: 3.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live { animation: none; }
+    summary::after,
+    .toggle::before,
+    .toggle::after { transition: none; }
   }
 
   @media (max-width: 820px) {

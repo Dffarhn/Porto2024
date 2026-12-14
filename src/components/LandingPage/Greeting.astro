@@ -200,10 +200,9 @@ const socialLinks = [
 
   .hero-bottom {
     display: grid;
-    grid-template-columns: minmax(220px, 0.7fr) 1fr;
-    gap: 1.5rem;
-    align-items: end;
-    margin-top: clamp(2.5rem, 6vw, 5.5rem);
+    justify-items: start;
+    gap: 1.75rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
   }
 
   .hero-lead {
@@ -218,7 +217,6 @@ const socialLinks = [
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-    justify-content: flex-end;
   }
 
   .btn {
@@ -385,19 +383,15 @@ const socialLinks = [
     padding-block: 1rem;
   }
 
+  /* Keep clear of the dot navigation on the left edge (see StepNav). */
+  @media (min-width: 901px) and (max-width: 1500px) {
+    .hero { padding-inline: 3.5rem; }
+  }
+
   @media (max-width: 900px) {
     .hero-grid {
       grid-template-columns: 1fr;
       padding-top: 3.5rem;
-    }
-
-    .hero-bottom {
-      grid-template-columns: 1fr;
-      align-items: start;
-    }
-
-    .hero-actions {
-      justify-content: flex-start;
     }
 
     .hero-visual {
@@ -449,6 +443,10 @@ const socialLinks = [
 
     .hero-social a {
       font-size: 0.8rem;
+    }
+
+    .hero-actions {
+      justify-self: stretch;
     }
 
     .btn {

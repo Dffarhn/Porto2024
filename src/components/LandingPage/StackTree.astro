@@ -1,6 +1,7 @@
 ---
 /**
- * Core toolkit drawn as a tree: tools → category → one hub. One tool per category is lit at a time.
+ * Core toolkit drawn as a tree: tools → category → one point, with the audience sentence below it.
+ * One beat: light a tool, a pulse runs from it down to the point, then the sentence's last word rolls.
  * Logos are Simple Icons (CC0) in public/icons/stack. Narrow screens get a plain list instead.
  */
 interface Props {
@@ -12,36 +13,34 @@ const { groups } = Astro.props;
 const columns = groups.map((group, c) => {
   const cx = 68 + c * 136;
   const n = group.items.length;
-  // Four tools sit in two staggered rows; fewer share one row.
-  const spots =
-    n === 4
-      ? [[-40, 28], [40, 28], [-20, 70], [20, 70]]
-      : group.items.map((_, i) => [(i - (n - 1) / 2) * 40, 70]);
+  // All tools share one row; a group of four sits a little tighter.
+  const gap = n > 3 ? 38 : 40;
 
   return {
     ...group,
     cx,
     trunk: `M${cx} 214 C${cx} 270 340 250 340 306`,
     tools: group.items.map((item, i) => {
-      const x = cx + spots[i][0];
-      const y = spots[i][1];
-      return { ...item, x, y, path: `M${cx} 162 C${cx} 130 ${x} 136 ${x} ${y + 34}` };
+      const x = cx + (i - (n - 1) / 2) * gap;
+      const y = 70;
+      return { ...item, x, y, path: `M${x} ${y + 34} C${x} 136 ${cx} 130 ${cx} 162` };
     }),
   };
 });
 ---
 
 <div class="tree" data-reveal="fade">
-  <svg viewBox="0 0 680 370" aria-hidden="true" focusable="false">
+  <svg viewBox="0 42 680 274" aria-hidden="true" focusable="false">
     <g class="lines">
       {columns.map((column, c) => (
         <>
-          <path class:list={["trunk", { "is-on": c === 0 }]} data-col={c} d={column.trunk} />
+          <path class:list={["trunk", { "is-on": c === 0 }]} data-col={c} d={column.trunk} pathLength="1" />
           {column.tools.map((tool, i) => (
-            <path class:list={["branch", { "is-on": i === 0 }]} data-col={c} data-i={i} d={tool.path} />
+            <path class:list={["branch", { "is-on": i === 0 }]} data-col={c} data-i={i} d={tool.path} pathLength="1" />
           ))}
         </>
       ))}
+      <path class="pulse" pathLength="1" />
     </g>
 
     {columns.map((column, c) => (
@@ -57,14 +56,14 @@ const columns = groups.map((group, c) => {
             )}
           </g>
         ))}
-        <rect class="card" x={column.cx - 62} y="162" width="124" height="52" rx="10" />
+        <rect class="card" data-card={c} x={column.cx - 62} y="162" width="124" height="52" rx="10" />
         <text class="category" x={column.cx} y="184">{column.label}</text>
         <text class="caption" data-caption={c} x={column.cx} y="203">{column.tools[0].name}</text>
       </g>
     ))}
 
-    <rect class="hub" x="215" y="306" width="250" height="52" rx="10" />
-    <text class="hub-label" x="340" y="338">To support your <tspan class="hub-word">business</tspan></text>
+    <circle class="ping" cx="340" cy="306" r="5" />
+    <circle class="node" cx="340" cy="306" r="5" />
   </svg>
 
   <ul class="tree-list">
@@ -81,8 +80,9 @@ const columns = groups.map((group, c) => {
         </ul>
       </li>
     ))}
-    <li class="list-hub">To support your <span class="hub-word">business</span></li>
   </ul>
+
+  <p class="hub">To support your <span class="slot"><span class="hub-word">business</span></span></p>
 </div>
 
 <script>
@@ -95,6 +95,8 @@ const columns = groups.map((group, c) => {
     const trunks = all<SVGPathElement>(".trunk");
     const sizes = trunks.map((_, c) => tools.filter((t) => t.dataset.col === String(c)).length);
     const current = sizes.map(() => 0);
+    const pulse = tree.querySelector<SVGPathElement>(".pulse")!;
+    let active = 0;
 
     // Re-appending a lit line draws it above the dim ones it crosses.
     const light = (el: SVGElement, on: boolean) => {
@@ -104,6 +106,7 @@ const columns = groups.map((group, c) => {
 
     const show = (col: number, i: number) => {
       current[col] = i;
+      active = col;
       trunks.forEach((t) => light(t, t.dataset.col === String(col)));
       [...tools, ...branches].forEach((el) => {
         if (el.dataset.col !== String(col)) return;
@@ -112,41 +115,90 @@ const columns = groups.map((group, c) => {
         el.classList.toggle("is-on", on);
         if (on) tree.querySelector(`[data-caption="${col}"]`)!.textContent = el.dataset.name ?? "";
       });
+      pulse.parentNode?.appendChild(pulse);
     };
 
     let hovering = false;
     let visible = false;
+    let ready = false;
     let turn = 0;
 
     tools.forEach((t) => t.addEventListener("pointerenter", () => show(Number(t.dataset.col), Number(t.dataset.i))));
     tree.addEventListener("pointerenter", () => (hovering = true));
     tree.addEventListener("pointerleave", () => (hovering = false));
-    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(tree);
 
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // The hub's last word says who this is for. Both copies (tree and narrow list) change together.
+      // The sentence's last word says who this is for.
       const audiences = ["business", "startup", "school", "research"];
-      const hubWords = all<Element>(".hub-word");
+      const word = tree.querySelector<HTMLElement>(".hub-word")!;
+      const ping = tree.querySelector<SVGCircleElement>(".ping")!;
+      const narrow = window.matchMedia("(max-width: 760px)");
       let audience = 0;
 
-      setInterval(() => {
-        if (!visible || document.hidden) return;
+      // Lines stay hidden until the tree is first seen, then draw from top to bottom.
+      tree.classList.add("will-draw");
+
+      const roll = () => {
         audience = (audience + 1) % audiences.length;
-        const fades = hubWords.map((el) => el.animate({ opacity: [1, 0] }, { duration: 220, fill: "forwards" }));
-        fades[0].onfinish = () => {
-          hubWords.forEach((el, i) => {
-            el.textContent = audiences[audience];
-            fades[i].cancel();
-            el.animate({ opacity: [0, 1] }, { duration: 220 });
-          });
+        const out = word.animate(
+          { transform: ["translateY(0)", "translateY(-100%)"], opacity: [1, 0] },
+          { duration: 220, easing: "ease-in", fill: "forwards" },
+        );
+        out.onfinish = () => {
+          word.textContent = audiences[audience];
+          out.cancel();
+          word.animate(
+            { transform: ["translateY(100%)", "translateY(0)"], opacity: [0, 1] },
+            { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" },
+          );
         };
-      }, 2600);
+      };
+
+      // A short dash travelling the whole path.
+      const run = (d: string, duration: number) => {
+        pulse.setAttribute("d", d);
+        return pulse.animate(
+          [{ strokeDashoffset: 0.22, opacity: 1 }, { strokeDashoffset: -1, opacity: 1 }],
+          { duration, easing: "ease-in-out" },
+        );
+      };
+
+      const beat = () => {
+        // While hovering, keep replaying the flow of the tool under the pointer.
+        if (!hovering) {
+          const col = turn++ % sizes.length;
+          show(col, (current[col] + 1) % sizes[col]);
+        }
+        // The narrow list has no lines, so only the word moves there.
+        if (narrow.matches) return roll();
+
+        const col = active;
+        const branch = branches.find((b) => b.dataset.col === String(col) && b.dataset.i === String(current[col]))!;
+        run(branch.getAttribute("d")!, 550).onfinish = () => {
+          tree.querySelector(`[data-card="${col}"]`)!.animate(
+            { stroke: ["#d9ff57", "rgba(242, 240, 232, 0.35)"] },
+            { duration: 700 },
+          );
+          run(trunks.find((t) => t.dataset.col === String(col))!.getAttribute("d")!, 750).onfinish = () => {
+            ping.animate({ transform: ["scale(1)", "scale(4)"], opacity: [0.8, 0] }, { duration: 650, easing: "ease-out" });
+            roll();
+          };
+        };
+      };
+
+      new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          if (!visible || tree.classList.contains("drawn")) return;
+          tree.classList.add("drawn");
+          setTimeout(() => (ready = true), 1500);
+        },
+        { threshold: 0.35 },
+      ).observe(tree);
 
       setInterval(() => {
-        if (!visible || hovering || document.hidden) return;
-        const col = turn++ % sizes.length;
-        show(col, (current[col] + 1) % sizes[col]);
-      }, 1100);
+        if (ready && visible && !document.hidden) beat();
+      }, 2600);
     }
   }
 </script>
@@ -168,7 +220,39 @@ const columns = groups.map((group, c) => {
   }
 
   .branch.is-on { stroke: var(--acid); }
-  .trunk.is-on { stroke: #7d98ff; }
+  .trunk.is-on { stroke: var(--acid); }
+
+  .will-draw path:not(.pulse) {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  .drawn path:not(.pulse) {
+    stroke-dashoffset: 0;
+    transition: stroke 300ms ease, stroke-dashoffset 700ms ease;
+  }
+
+  .drawn .trunk { transition-delay: 0s, 600ms; }
+
+  .pulse {
+    stroke: #fbffe6;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 0.22 2;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+  }
+
+  .node { fill: var(--acid); }
+
+  .ping {
+    fill: none;
+    stroke: var(--acid);
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
 
   .tool { cursor: default; }
 
@@ -222,15 +306,26 @@ const columns = groups.map((group, c) => {
     font-size: 10px;
   }
 
-  .hub { fill: #f2f0e8; }
-
-  .hub-label {
-    fill: #161713;
-    font-size: 17px;
+  .hub {
+    margin: 1rem 0 0;
+    color: var(--on-dark);
+    font-size: clamp(1.25rem, 2.4vw, 2rem);
     font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
   }
 
-  .hub-word { fill: #3157ff; color: #3157ff; }
+  /* Clips the word while it rolls. */
+  .slot {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+
+  .hub-word {
+    display: inline-block;
+    color: var(--acid);
+  }
 
   .tree-list { display: none; }
 
@@ -279,15 +374,5 @@ const columns = groups.map((group, c) => {
 
     .tree-list img { filter: invert(1); }
 
-    .tree-list > .list-hub {
-      margin-top: 1rem;
-      padding: 0.9rem 1rem;
-      border: 0;
-      border-radius: 10px;
-      background: #f2f0e8;
-      color: #161713;
-      font-weight: 500;
-      text-align: center;
-    }
   }
 </style>

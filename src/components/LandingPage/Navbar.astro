@@ -75,7 +75,6 @@ const { navigasi } = Astro.props as Props;
     id="mobile-nav-backdrop"
     class="mobile-nav-backdrop"
     aria-hidden="true"
-    hidden
   ></div>
   <div
     id="mobile-nav-panel"
@@ -84,11 +83,10 @@ const { navigasi } = Astro.props as Props;
     aria-modal="true"
     aria-label="Mobile navigation"
     aria-hidden="true"
-    hidden
   >
     <ul class="mobile-nav-list">
-      {navigasi.map((link) => (
-        <li>
+      {navigasi.map((link, i) => (
+        <li style={`--i: ${i}`}>
           <a href={link.href} class="mobile-nav-link">{link.text}</a>
         </li>
       ))}
@@ -306,49 +304,94 @@ const { navigasi } = Astro.props as Props;
   }
 
   /* Backdrop + panel (mobile / narrow screens) */
+  /* Closed state uses visibility (not [hidden]) so closing can animate too. */
   .mobile-nav-backdrop {
     position: fixed;
     inset: 0;
     top: var(--nav-offset, 56px);
-    background: rgba(var(--text), 0.4);
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     z-index: 90;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.2s ease, visibility 0.2s ease;
-    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
   }
 
   .mobile-nav-backdrop.is-open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transition: opacity 0.3s ease;
   }
 
+  /* The panel unfolds from the corner where the menu button sits. */
   .mobile-nav-panel {
     position: fixed;
     left: 0;
     right: 0;
-    top: var(--nav-offset, 56px);
+    top: calc(var(--nav-offset, 56px) + 8px);
     z-index: 95;
     max-height: min(70vh, 520px);
     overflow-y: auto;
-    margin: 0 1rem;
+    margin: 0 0.75rem;
     background: var(--paper);
     border: 1px solid var(--ink);
-    border-radius: 16px;
+    border-radius: 24px;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-    transform: translateY(-8px);
+    clip-path: inset(0 0 100% 75% round 24px);
+    transform: translateY(-10px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s ease;
+    transition:
+      clip-path 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.3s ease,
+      opacity 0.25s ease 0.05s,
+      visibility 0s linear 0.3s;
   }
 
   .mobile-nav-panel.is-open {
+    clip-path: inset(-60px round 24px);
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transition:
+      clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.15s ease;
+  }
+
+  /* Links rise one after another on open, and leave together on close. */
+  .mobile-nav-list li {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.15s ease, transform 0.2s ease;
+  }
+
+  .mobile-nav-panel.is-open li {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.3s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(0.1s + var(--i) * 55ms);
+  }
+
+  @media (min-width: 1025px) {
+    .mobile-nav-backdrop,
+    .mobile-nav-panel {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav-backdrop,
+    .mobile-nav-panel,
+    .mobile-nav-list li {
+      transition: none !important;
+    }
   }
 
   .mobile-nav-list {
@@ -443,8 +486,6 @@ const { navigasi } = Astro.props as Props;
       panel?.classList.remove("is-open");
       backdrop?.setAttribute("aria-hidden", "true");
       panel?.setAttribute("aria-hidden", "true");
-      backdrop?.setAttribute("hidden", "");
-      panel?.setAttribute("hidden", "");
       document.body.classList.remove("nav-open");
     }
 
@@ -455,8 +496,6 @@ const { navigasi } = Astro.props as Props;
       hamburger?.setAttribute("aria-label", "Close menu");
       backdrop?.classList.add("is-open");
       panel?.classList.add("is-open");
-      backdrop?.removeAttribute("hidden");
-      panel?.removeAttribute("hidden");
       backdrop?.setAttribute("aria-hidden", "false");
       panel?.setAttribute("aria-hidden", "false");
       document.body.classList.add("nav-open");
