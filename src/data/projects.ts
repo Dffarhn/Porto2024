@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "28 coffee shop sites, each with its own visual language.",
+    impact: "30 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -562,6 +562,30 @@ export const projects: Project[] = [
           "An independent after-hours concept based on DUMMIN’s official 24-hour UKDW schedule, published address, and work/study/meeting positioning. Eight sections use six original generated concept images; no order, reservation, or payment flow is presented.",
         highlights: ["UKDW hours and address (official site/profile)", "Work, study, meeting, unwind positioning (official About)", "Dark 24-hour visual log · six generated concept images"],
       },
+      {
+        "number": "29",
+        "name": "Couvée — Color Counter",
+        "url": "https://couvee-color-counter-yogyakarta.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/couvee-site.jpg",
+        "description": "An independent concept based on Couvée’s official April 2017 origin story, published drink names, and Yogyakarta location listings. Nine sections use six original generated concept images in a coral-and-burgundy drinks-led composition.",
+        "highlights": [
+          "April 2017 story (couvee.co.id/story)",
+          "Menu names and Jogja addresses (official site)",
+          "Nine sections · six generated visuals · live hero capture"
+        ]
+      },
+      {
+        "number": "30",
+        "name": "Hayati Coffee Roaster — Living Matter",
+        "url": "https://hayati-living-matter-yogyakarta.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/hayati-site.jpg",
+        "description": "An independent botanical concept based on Hayati’s official Yogyakarta roastery story, filter and espresso categories, published tasting notes, and Demangan Baru address. Nine sections use six original generated concept images without ordering or payment flows.",
+        "highlights": [
+          "2017 roastery story (hayaticoffee.com/about)",
+          "Roast categories and tasting-note explanation (official shop)",
+          "Nine sections · six generated visuals · live hero capture"
+        ]
+      },
     ],
   },
 ];
@@ -571,6 +595,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "30", // Hayati Coffee Roaster
+  "29", // Couvee
   "28", // DUMMIN Coffee & Spaces UKDW
   "27", // AWOR Coffee
   "26", // Blanco Coffee & Books
