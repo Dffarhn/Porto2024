@@ -1,39 +1,72 @@
 ---
+import { Image } from "astro:assets";
 import { audiences, type AudienceSlug } from "@/data/audiences";
+import portrait from "../../assets/me.png";
 
-// What each card leads to: a short preview of the page behind it, plus a line icon.
-const extras: Record<AudienceSlug, { hint: string; icon: string }> = {
-  hire: {
-    hint: "CV, experience and engineering work",
-    icon: "M3 8.5A1.5 1.5 0 0 1 4.5 7h15A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.500zM8.500 7V5.500A1.500 1.500 0 0 1 10 4h4a1.500 1.500 0 0 1 1.500 1.500V7M3 12.500h18",
-  },
-  freelance: {
-    hint: "Services, problems I solve and how we work",
-    icon: "M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 8.500h18M10 12l-2.500 2.500L10 17M14 12l2.500 2.500L14 17",
-  },
-  research: {
-    hint: "Research interests, awards and academic journey",
-    icon: "M9 3h6M10 3v6l-5.200 9A2 2 0 0 0 6.500 21h11a2 2 0 0 0 1.700-3L14 9V3M7.500 14.500h9",
-  },
+// What each card leads to: a short preview of the page behind it.
+const hints: Record<AudienceSlug, string> = {
+  hire: "CV, experience and engineering work",
+  freelance: "Services, problems I solve and how we work",
+  research: "Research interests, awards and academic journey",
 };
+
+// The freelance card is the featured one, so it comes first.
+const order: AudienceSlug[] = ["freelance", "hire", "research"];
+const cards = order.map((slug) => audiences.find((audience) => audience.slug === slug)!);
 ---
 
 <div class="chooser">
   <div class="inner">
     <h2 data-reveal="fade">What brings you here?</h2>
     <ul>
-      {audiences.map((audience, index) => (
-        <li data-reveal style={`--i:${index}`}>
+      {cards.map((audience, index) => (
+        <li class={audience.slug} data-reveal style={`--i:${index}`}>
           <a href={`/${audience.slug}`} class={audience.slug}>
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false">
-                <path d={extras[audience.slug].icon} />
-              </svg>
+            <span class="top">
+              <span class="label">{audience.label}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
             </span>
-            <span class="arrow" aria-hidden="true">↗</span>
-            <span class="label">{audience.label}</span>
-            <strong>{audience.choice}</strong>
-            <span class="hint">{extras[audience.slug].hint}</span>
+
+            {audience.slug === "freelance" && (
+              <span class="window" aria-hidden="true">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="screen">
+                  <span class="side"><i></i><i></i><i></i><i></i></span>
+                  <span class="tiles"><i></i><i></i><i></i></span>
+                  <span class="bars">
+                    {[35, 55, 45, 70, 60, 100].map((height) => <i style={`height:${height}%`} />)}
+                  </span>
+                </span>
+              </span>
+            )}
+
+            {audience.slug === "hire" && (
+              <span class="profile" aria-hidden="true">
+                <Image class="photo" src={portrait} alt="" width={112} height={112} />
+                <span class="who">
+                  <b>Daffa Raihan</b>
+                  <small>Full-stack Developer</small>
+                  <span class="chips"><span>Golang</span><span>React</span><span>CI/CD</span></span>
+                </span>
+                <span class="tag">CV</span>
+              </span>
+            )}
+
+            {audience.slug === "research" && (
+              <svg class="graph" viewBox="0 0 130 42" aria-hidden="true" focusable="false">
+                <path d="M8 30 38 10 70 28 100 8 122 24M38 10H100" />
+                <circle cx="8" cy="30" r="4" />
+                <circle cx="38" cy="10" r="5" />
+                <circle class="focus" cx="70" cy="28" r="6" />
+                <circle cx="100" cy="8" r="4" />
+                <circle cx="122" cy="24" r="3" />
+              </svg>
+            )}
+
+            <span class="copy">
+              <strong>{audience.choice}</strong>
+              <span class="hint">{hints[audience.slug]}</span>
+            </span>
           </a>
         </li>
       ))}
@@ -53,29 +86,31 @@ const extras: Record<AudienceSlug, { hint: string; icon: string }> = {
   }
 
   h2 {
+    margin: 0 0 2rem;
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     font-weight: 500;
   }
 
   ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  li.freelance {
+    grid-row: span 2;
+  }
+
   a {
-    --accent: var(--signal-surface);
-    --on-accent-icon: #fff;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto auto 1fr;
-    gap: 0.5rem 1rem;
+    display: flex;
+    flex-direction: column;
     height: 100%;
     box-sizing: border-box;
-    padding: 1.5rem;
+    overflow: hidden;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
     border: 1px solid rgba(var(--text), 0.22);
     border-radius: var(--radius-lg);
     background: rgb(var(--background-light));
@@ -84,88 +119,271 @@ const extras: Record<AudienceSlug, { hint: string; icon: string }> = {
   }
 
   a.freelance {
-    --accent: var(--acid);
-    --on-accent-icon: #161713;
-  }
-
-  a.research {
-    --accent: var(--ink);
-    --on-accent-icon: var(--paper);
+    border-color: var(--acid);
+    background: var(--acid);
+    color: #161713;
   }
 
   a:hover,
   a:focus-visible {
     translate: 0 -4px;
-    border-color: var(--ink);
     opacity: 1;
   }
 
-  .icon {
-    display: grid;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    margin-bottom: 1rem;
-    border-radius: 14px;
-    background: var(--accent);
-    color: var(--on-accent-icon);
-    transition: rotate 250ms var(--ease-out);
+  a.hire {
+    border-color: var(--signal-surface);
+    background: var(--signal-surface);
+    color: #fff;
   }
 
-  a:hover .icon {
-    rotate: -6deg;
-  }
-
-  svg {
-    width: 1.6rem;
-    height: 1.6rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .arrow {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 1px solid rgba(var(--text), 0.3);
-    border-radius: 50%;
-    transition: background 250ms ease, color 250ms ease, border-color 250ms ease;
-  }
-
-  a:hover .arrow {
-    background: var(--ink);
+  a.research:hover,
+  a.research:focus-visible {
     border-color: var(--ink);
-    color: var(--paper);
   }
 
-  .label,
-  strong,
-  .hint {
-    grid-column: 1 / -1;
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
   }
 
   .label {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgb(var(--text-muted));
+  }
+
+  .arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    transition: rotate 250ms var(--ease-out);
+  }
+
+  .freelance .arrow {
+    background: #161713;
+    color: var(--acid);
+  }
+
+  .hire .arrow {
+    background: #fff;
+    color: var(--signal-surface);
+  }
+
+  .research .arrow {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  a:hover .arrow,
+  a:focus-visible .arrow {
+    rotate: 45deg;
+  }
+
+  .copy {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: auto;
   }
 
   strong {
-    font-size: 1.4rem;
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
     font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .freelance strong {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
   }
 
   .hint {
     font-size: 0.9rem;
     line-height: 1.45;
     color: rgb(var(--text-muted));
+  }
+
+  .hire .hint,
+  .freelance .hint {
+    color: inherit;
+  }
+
+  /* Decorative mini app window on the featured card. */
+  .window {
+    display: block;
+    margin: 2rem -3.5rem 2.5rem 0;
+    padding: 1rem;
+    border-radius: 14px;
+    background: #161713;
+    rotate: -3deg;
+    transition: rotate 350ms var(--ease-out);
+  }
+
+  a.freelance:hover .window,
+  a.freelance:focus-visible .window {
+    rotate: 0deg;
+  }
+
+  .window i {
+    display: block;
+    background: #3a3b34;
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .dots i:first-child {
+    background: var(--acid);
+  }
+
+  .screen {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0.75rem 1rem;
+  }
+
+  .side {
+    display: grid;
+    grid-row: span 2;
+    align-content: start;
+    gap: 0.6rem;
+  }
+
+  .side i {
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .tiles i {
+    height: 2.75rem;
+    border-radius: 8px;
+    background: #2a2b25;
+  }
+
+  .tiles i:first-child,
+  .bars i:last-child {
+    background: var(--acid);
+  }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    height: 5rem;
+  }
+
+  .bars i {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+  }
+
+  /* Decorative mini profile card on the hiring card. */
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.25rem 0 1.75rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: #f3f1ea;
+    color: #161713;
+    rotate: 2deg;
+    transition: rotate 350ms var(--ease-out);
+  }
+
+  a.hire:hover .profile,
+  a.hire:focus-visible .profile {
+    rotate: 0deg;
+  }
+
+  .profile :global(.photo) {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--acid);
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .who {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .who b {
+    font-weight: 500;
+  }
+
+  .who small {
+    font-size: 0.8rem;
+    color: #5c5d55;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+
+  .chips span {
+    padding: 0.1rem 0.55rem;
+    border: 1px solid rgba(22, 23, 19, 0.25);
+    border-radius: 99px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+  }
+
+  .tag {
+    align-self: flex-start;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    background: #161713;
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+  }
+
+  .graph {
+    width: 9rem;
+    height: auto;
+    margin: 0.75rem 0 1.25rem;
+    fill: var(--ink);
+  }
+
+  .graph path {
+    fill: none;
+    stroke: rgba(var(--text), 0.45);
+  }
+
+  .graph .focus {
+    fill: var(--signal);
   }
 
   @media (max-width: 760px) {
@@ -175,6 +393,10 @@ const extras: Record<AudienceSlug, { hint: string; icon: string }> = {
 
     ul {
       grid-template-columns: 1fr;
+    }
+
+    li.freelance {
+      grid-row: auto;
     }
   }
 </style>
