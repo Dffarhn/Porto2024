@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 30 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 30 landing page konsep dengan bahasa visual berbeda, termasuk Couvée dan Hayati Coffee Roaster."
+title: "Satu Kafe, Satu Website: 32 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 32 landing page konsep dengan bahasa visual berbeda, termasuk Tanamera Tugu dan Nako Rumah Sangrai."
 lang: id
 date: 2026-12-07
-updated: 2026-12-14
+updated: 2026-12-15
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -74,12 +74,24 @@ links:
     href: "https://hayaticoffee.com/about"
   - label: "Kategori biji dan FAQ Hayati"
     href: "https://hayaticoffee.com/shop"
+  - label: "Konsep Tanamera Tugu — Red Line"
+    href: "https://tanamera-tugu-red-line-yogyakarta.d-raihan2004.chatgpt.site"
+  - label: "Cerita resmi Tanamera"
+    href: "https://www.tanameracoffee.co.id/about-us"
+  - label: "Cabang resmi Tanamera Tugu"
+    href: "https://www.tanameracoffee.co.id/find-us/OL00026"
+  - label: "Konsep Nako Rumah Sangrai — Time Rooms"
+    href: "https://nako-time-rooms-yogyakarta.d-raihan2004.chatgpt.site"
+  - label: "Cerita dan cold brew resmi Rumah Sangrai"
+    href: "https://kanmagroup.id/brands/kopi-nako-rumah-sangrai/about"
+  - label: "Direktori resmi Rumah Sangrai"
+    href: "https://kanmagroup.id/brands/kopi-nako-rumah-sangrai/outlets"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 30 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 32 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -121,3 +133,12 @@ Di proyek **[Mibebi POS untuk operasional kafe](/articles/mibebi-pos-kafe-operas
 Karya visual yang berbeda baru menjawab satu bagian dari persoalan. Untuk menilai manfaat bisnisnya, pemilik kedai masih perlu melihat data seperti kunjungan ke halaman lokasi, klik menuju kontak atau menu, dan pertanyaan pengunjung. Angka tersebut tidak tersedia di catatan proyek, jadi artikel ini tidak mengklaim dampak konversi tertentu.
 
 Yang bisa dilihat sekarang adalah prinsip desainnya: bisnis yang menjual pengalaman sebaiknya punya ruang digital yang terasa sesuai dengan pengalaman itu. Lihat **[seri 1 Coffee 1 Web](/projects/1-coffee-1-web)** untuk membandingkan bagaimana karakter kedai diterjemahkan ke dalam landing page yang berbeda.
+
+
+## Rilisan 15 Desember: garis merah dan ruang waktu
+
+Dua konsep berikutnya membawa total seri menjadi **32 landing page**. [Tanamera Coffee Yogyakarta–Tugu — Red Line](https://tanamera-tugu-red-line-yogyakarta.d-raihan2004.chatgpt.site) memakai tipografi condensed merah, hero seperti poster, katalog dalam bidang gelap, dan studi ruang beraksen merah. Ceritanya berangkat dari [asal nama serta perjalanan kopi Tanamera](https://www.tanameracoffee.co.id/about-us). Alamat dan jam cabang dirujuk dari [direktori Tugu resmi](https://www.tanameracoffee.co.id/find-us/OL00026); nama kopi dalam katalog nasional tidak diperlakukan sebagai jaminan stok cabang.
+
+[Kopi Nako Rumah Sangrai Yogyakarta — Time Rooms](https://nako-time-rooms-yogyakarta.d-raihan2004.chatgpt.site) memakai bidang biru pucat, potongan gambar geometris, serta tahapan waktu yang disusun bertingkat. Dasarnya adalah [cerita Everything Needs Time dan proses cold brew dari operator](https://kanmagroup.id/brands/kopi-nako-rumah-sangrai/about), dengan informasi kunjungan dari [direktori resmi Kanma Group](https://kanmagroup.id/brands/kopi-nako-rumah-sangrai/outlets). Susunan bagian dan komposisinya berbeda dari Red Line.
+
+Masing-masing halaman memiliki delapan section isi serta penutup sumber, dan enam gambar generatif orisinal yang diterapkan langsung. Gambar diberi alt text serta caption sebagai visual konsep, bukan foto tempat, produk, atau proses asli. Seluruh aset juga disimpan dalam repo bersama screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Kedua halaman menyatakan status konsep independen oleh Daffa Raihan dan tidak menyediakan alur transaksi.

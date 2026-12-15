@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "30 coffee shop sites, each with its own visual language.",
+    impact: "32 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -586,6 +586,30 @@ export const projects: Project[] = [
           "Nine sections · six generated visuals · live hero capture"
         ]
       },
+      {
+        "number": "31",
+        "name": "Tanamera Coffee Yogyakarta–Tugu — Red Line",
+        "url": "https://tanamera-tugu-red-line-yogyakarta.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/tanamera-site.jpg",
+        "description": "An independent concept for Tanamera’s officially listed Yogyakarta–Tugu outlet on Jl. Jend. Sudirman no. 3. Red condensed typography, a poster-led hero, eight content sections and a source footer use six original generated visuals, with national catalog information kept separate from branch availability.",
+        "highlights": [
+          "Tugu address and 08:00–22:00 hours (tanameracoffee.co.id/find-us/OL00026)",
+          "2013 origin and Indonesian coffee process (official About Us)",
+          "Red Line · six generated visuals · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "32",
+        "name": "Kopi Nako Rumah Sangrai Yogyakarta — Time Rooms",
+        "url": "https://nako-time-rooms-yogyakarta.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/nako-site.jpg",
+        "description": "An independent concept for the Yogyakarta branch listed by Kanma Group at Jl. Jend. Sudirman No.52. Cool architectural layouts translate the brand’s Everything Needs Time campaign and published cold-brew stages into eight content sections and a source footer, using six original generated visuals.",
+        "highlights": [
+          "Yogyakarta address and 24-hour listing (kanmagroup.id outlet directory)",
+          "18–24h cold brew, 48h nitrogen, up to 72h total (official brand story)",
+          "Time Rooms · six generated visuals · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -595,6 +619,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "31", // Tanamera Tugu
+  "32", // Nako Rumah Sangrai Yogyakarta
   "30", // Hayati Coffee Roaster
   "29", // Couvee
   "28", // DUMMIN Coffee & Spaces UKDW
