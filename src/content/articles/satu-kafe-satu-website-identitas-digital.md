@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 32 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 32 landing page konsep dengan bahasa visual berbeda, termasuk Tanamera Tugu dan Nako Rumah Sangrai."
+title: "Satu Kafe, Satu Website: 34 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 34 landing page konsep dengan bahasa visual berbeda, termasuk Jeeva Yogyakarta dan Fore Godean."
 lang: id
 date: 2026-12-07
-updated: 2026-12-15
+updated: 2026-12-16
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -86,12 +86,24 @@ links:
     href: "https://kanmagroup.id/brands/kopi-nako-rumah-sangrai/about"
   - label: "Direktori resmi Rumah Sangrai"
     href: "https://kanmagroup.id/brands/kopi-nako-rumah-sangrai/outlets"
+  - label: "Konsep Jeeva — Rasa Berlapis"
+    href: "https://jeeva-rasa-berlapis-yogyakarta.d-raihan2004.chatgpt.site"
+  - label: "Kanal resmi Jeeva Yogyakarta"
+    href: "https://linktr.ee/Jeeva.yogyakarta"
+  - label: "Buku minuman resmi Jeeva"
+    href: "https://anyflip.com/wpfyo/jjmu/"
+  - label: "Konsep Fore Godean — Essentials Studio"
+    href: "https://fore-godean-essentials-studio.d-raihan2004.chatgpt.site"
+  - label: "Direktori resmi Fore Godean"
+    href: "https://stores.fore.coffee/fore-coffee-godean-coffee-shop-kec-kasihan-bantul-561993/Home"
+  - label: "Filosofi resmi Fore"
+    href: "https://fore.coffee/about-us/"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 32 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 34 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -142,3 +154,12 @@ Dua konsep berikutnya membawa total seri menjadi **32 landing page**. [Tanamera 
 [Kopi Nako Rumah Sangrai Yogyakarta — Time Rooms](https://nako-time-rooms-yogyakarta.d-raihan2004.chatgpt.site) memakai bidang biru pucat, potongan gambar geometris, serta tahapan waktu yang disusun bertingkat. Dasarnya adalah [cerita Everything Needs Time dan proses cold brew dari operator](https://kanmagroup.id/brands/kopi-nako-rumah-sangrai/about), dengan informasi kunjungan dari [direktori resmi Kanma Group](https://kanmagroup.id/brands/kopi-nako-rumah-sangrai/outlets). Susunan bagian dan komposisinya berbeda dari Red Line.
 
 Masing-masing halaman memiliki delapan section isi serta penutup sumber, dan enam gambar generatif orisinal yang diterapkan langsung. Gambar diberi alt text serta caption sebagai visual konsep, bukan foto tempat, produk, atau proses asli. Seluruh aset juga disimpan dalam repo bersama screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Kedua halaman menyatakan status konsep independen oleh Daffa Raihan dan tidak menyediakan alur transaksi.
+
+
+## Rilisan 16 Desember: rasa berlapis dan ruang esensial
+
+[Jeeva Yogyakarta — Rasa Berlapis](https://jeeva-rasa-berlapis-yogyakarta.d-raihan2004.chatgpt.site) menafsirkan identitas Modern Indonesian Cuisine & Specialty Coffee melalui warna jade–rose, tipografi Syne, kolase hero dua gambar, dan pasangan visual signature yang tidak simetris. Nama kopi panas, kopi dingin, signature, serta metode manual brew dirujuk dari [buku minuman](https://anyflip.com/wpfyo/jjmu/) yang masih ditautkan [kanal resmi Jeeva](https://linktr.ee/Jeeva.yogyakarta). Buku tersebut dipublikasikan pada 2023; konsep ini tidak menerbitkan harga lama sebagai harga terkini. Alamat, jam, serta ketersediaan saat ini tidak diasumsikan.
+
+[Fore Coffee Godean — Essentials Studio](https://fore-godean-essentials-studio.d-raihan2004.chatgpt.site) menggunakan hijau terang, objek krom, navigasi samping, potongan foto elips, dan susunan produk bertingkat seperti galeri. [Filosofi Grind The Essentials](https://fore.coffee/about-us/) menjadi titik berangkat desain, sementara alamat, jam harian, dan nama featured products berasal dari [direktori cabang Godean resmi](https://stores.fore.coffee/fore-coffee-godean-coffee-shop-kec-kasihan-bantul-561993/Home). Ruang hijau yang ditampilkan merupakan arsitektur imajiner, bukan foto cabang.
+
+Kedua rilisan membawa total seri menjadi **34 landing page konsep**. Masing-masing memiliki delapan section isi ditambah penutup sumber, enam gambar generatif orisinal dengan alt text dan caption yang jujur, serta screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Aset disimpan dalam repo. Tidak ada alur pemesanan, reservasi, atau pembayaran; setiap halaman menyatakan konsep independen oleh Daffa Raihan.

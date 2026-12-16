@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "32 coffee shop sites, each with its own visual language.",
+    impact: "34 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -610,6 +610,30 @@ export const projects: Project[] = [
           "Time Rooms · six generated visuals · actual live hero screenshot"
         ]
       },
+      {
+        "number": "33",
+        "name": "Jeeva Yogyakarta — Rasa Berlapis",
+        "url": "https://jeeva-rasa-berlapis-yogyakarta.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/jeeva-site.jpg",
+        "description": "An independent concept based on Jeeva’s official Modern Indonesian Cuisine & Specialty Coffee identity and linked beverage book. Jade-and-rose compositions explore hot coffee, iced coffee, signature names, manual brewing and canned formats across eight sections with six original generated visuals. Historical prices and unverified current operating details are omitted.",
+        "highlights": [
+          "Official identity and menu links (linktr.ee/Jeeva.yogyakarta)",
+          "Hot/iced coffee, signature and brewing references (official AnyFlip book, pp. 2–7)",
+          "Rasa Berlapis · six generated visuals · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "34",
+        "name": "Fore Coffee Godean — Essentials Studio",
+        "url": "https://fore-godean-essentials-studio.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/fore-site.jpg",
+        "description": "An independent gallery-style concept for Fore Coffee Godean in Ngestiharjo, Kasihan, Bantul. The official branch directory supplies its address, 07:00–23:00 daily hours and featured product names. Eight sections pair an electric-green-and-chrome studio direction with six original generated visuals and the brand’s Grind The Essentials philosophy.",
+        "highlights": [
+          "Godean address, daily hours and products (stores.fore.coffee official directory)",
+          "Grind The Essentials philosophy (fore.coffee/about-us)",
+          "Essentials Studio · six generated visuals · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -619,6 +643,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "33", // Jeeva Yogyakarta
+  "34", // Fore Coffee Godean
   "31", // Tanamera Tugu
   "32", // Nako Rumah Sangrai Yogyakarta
   "30", // Hayati Coffee Roaster
