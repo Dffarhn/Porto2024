@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "34 coffee shop sites, each with its own visual language.",
+    impact: "36 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -634,6 +634,30 @@ export const projects: Project[] = [
           "Essentials Studio · six generated visuals · actual live hero screenshot"
         ]
       },
+      {
+        "number": "35",
+        "name": "Kopi Kenangan Jogja City Mall — Memory Cinema",
+        "url": "https://kenangan-memory-cinema-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/kenangan-site.jpg",
+        "description": "An independent concept for the Jogja City Mall branch listed in the official Kenangan directory. Nine sections use cinematic amber light, dark burgundy, Bodoni Moda and a full-bleed hero to interpret the brand’s memory narrative, published coffee names, beans and history. Six original generated visuals are clearly labeled as imagined servings.",
+        "highlights": [
+          "Jogja City Mall, floor 2 and listed hours 10:00–21:30 (kenanganglobal.com/id/outlets)",
+          "Coffee names, Kenangan No. 7 and historical milestones (official menu and brand site)",
+          "Memory Cinema · six generated visuals · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "36",
+        "name": "Excelso Jogja City Mall — Ruang Rasa",
+        "url": "https://excelso-ruang-rasa-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/excelso-site.jpg",
+        "description": "An independent concept for Excelso, listed on the Ground Floor of Jogja City Mall by the mall’s official directory. Nine sections combine ultramarine, ivory, DM Serif Display and gallery still lifes with the brand’s 1991 history, national menu and coffee catalog. Six generated visuals are labeled as creative interpretations; branch hours and local stock are not assumed.",
+        "highlights": [
+          "Excelso on Ground Floor (jogjacitymall.com/floordir); branch hours omitted",
+          "1991 history, menu names and published tasting notes (excelso-coffee.com)",
+          "Ruang Rasa · six generated visuals · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -643,6 +667,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "35", // Kopi Kenangan Jogja City Mall
+  "36", // Excelso Jogja City Mall
   "33", // Jeeva Yogyakarta
   "34", // Fore Coffee Godean
   "31", // Tanamera Tugu

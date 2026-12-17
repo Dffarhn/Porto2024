@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 34 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 34 landing page konsep dengan bahasa visual berbeda, termasuk Jeeva Yogyakarta dan Fore Godean."
+title: "Satu Kafe, Satu Website: 36 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 36 landing page konsep, termasuk Kopi Kenangan dan Excelso Jogja dengan enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-16
+updated: 2026-12-17
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -98,12 +98,22 @@ links:
     href: "https://stores.fore.coffee/fore-coffee-godean-coffee-shop-kec-kasihan-bantul-561993/Home"
   - label: "Filosofi resmi Fore"
     href: "https://fore.coffee/about-us/"
+  - label: "Konsep Kopi Kenangan Jogja — Memory Cinema"
+    href: "https://kenangan-memory-cinema-jogja.d-raihan2004.chatgpt.site"
+  - label: "Menu dan cerita resmi Kopi Kenangan"
+    href: "https://kenanganglobal.com/id/"
+  - label: "Konsep Excelso Jogja — Ruang Rasa"
+    href: "https://excelso-ruang-rasa-jogja.d-raihan2004.chatgpt.site"
+  - label: "Sejarah resmi Excelso"
+    href: "https://excelso-coffee.com/our-history"
+  - label: "Direktori resmi Jogja City Mall"
+    href: "https://jogjacitymall.com/floordir"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 34 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 36 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -163,3 +173,12 @@ Masing-masing halaman memiliki delapan section isi serta penutup sumber, dan ena
 [Fore Coffee Godean — Essentials Studio](https://fore-godean-essentials-studio.d-raihan2004.chatgpt.site) menggunakan hijau terang, objek krom, navigasi samping, potongan foto elips, dan susunan produk bertingkat seperti galeri. [Filosofi Grind The Essentials](https://fore.coffee/about-us/) menjadi titik berangkat desain, sementara alamat, jam harian, dan nama featured products berasal dari [direktori cabang Godean resmi](https://stores.fore.coffee/fore-coffee-godean-coffee-shop-kec-kasihan-bantul-561993/Home). Ruang hijau yang ditampilkan merupakan arsitektur imajiner, bukan foto cabang.
 
 Kedua rilisan membawa total seri menjadi **34 landing page konsep**. Masing-masing memiliki delapan section isi ditambah penutup sumber, enam gambar generatif orisinal dengan alt text dan caption yang jujur, serta screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Aset disimpan dalam repo. Tidak ada alur pemesanan, reservasi, atau pembayaran; setiap halaman menyatakan konsep independen oleh Daffa Raihan.
+
+
+## Rilisan 17 Desember: memori sinematik dan ruang rasa
+
+[Kopi Kenangan Jogja City Mall — Memory Cinema](https://kenangan-memory-cinema-jogja.d-raihan2004.chatgpt.site) menempatkan foto konsep dalam cahaya amber, bayangan burgundy, tipografi Bodoni Moda, dan hero selebar layar. Cerita memori pada [situs brand](https://kenanganglobal.com/id/) menjadi arahan kreatif, sementara nama racikan mengikuti [menu resmi](https://kenanganglobal.com/id/menu). Alamat, lantai, dan jam 10.00–21.30 dirujuk dari [direktori gerai resmi](https://kenanganglobal.com/id/outlets) dengan filter Yogyakarta. Detail katalog nasional tidak diperlakukan sebagai jaminan stok cabang.
+
+[Excelso Jogja City Mall — Ruang Rasa](https://excelso-ruang-rasa-jogja.d-raihan2004.chatgpt.site) memakai ruang ivori, biru ultramarine, tipografi DM Serif Display, dan susunan still life seperti galeri. Urutan ceritanya berawal dari [sejarah 1991](https://excelso-coffee.com/our-history), kemudian minuman pada [katalog menu](https://excelso-coffee.com/our-menu), biji serta tasting notes pada [katalog produk](https://excelso-coffee.com/our-product), makanan, dan asal kopi. [Direktori resmi Jogja City Mall](https://jogjacitymall.com/floordir) mencantumkan Excelso pada GF; jam mal tidak digunakan sebagai jam gerai karena jam khusus Excelso belum terverifikasi.
+
+Total seri menjadi **36 landing page konsep**. Masing-masing rilisan baru memiliki sembilan section termasuk sumber, enam visual generatif orisinal yang terpasang, serta screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Seluruh visual disimpan ke repo dan diberi keterangan sebagai interpretasi kreatif, bukan foto kedai atau produk asli. Keduanya merupakan konsep independen oleh Daffa Raihan, tanpa afiliasi atau alur transaksi.
