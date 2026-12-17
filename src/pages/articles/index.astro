@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/LandingPage/Navbar.astro";
 import ArticleCard from "../../components/LandingPage/ArticleCard.astro";
 import { getCollection } from "astro:content";
+import { articleCategories, categoryOf } from "@/data/articleCategories";
 
 const navLinks = [
   { href: "/", text: "Home" },
@@ -14,6 +15,10 @@ const navLinks = [
 const articles = (await getCollection("articles", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+
+const categories = articleCategories
+  .map((name) => ({ name, count: articles.filter((a) => categoryOf(a) === name).length }))
+  .filter((c) => c.count > 0);
 
 const siteURL = (Astro.site ?? new URL(Astro.url.origin)).href.replace(/\/$/, "");
 const jsonLdExtra = [
@@ -66,12 +71,76 @@ const jsonLdExtra = [
 
       {articles.length === 0 && <p class="intro">No articles yet.</p>}
 
+      {articles.length > 0 && (
+        <div class="filters">
+          <input id="article-search" type="search" placeholder="Search articles…" aria-label="Search articles" autocomplete="off" />
+          <div class="chips" role="group" aria-label="Filter by category">
+            <button type="button" data-category="" aria-pressed="true">All <span>{articles.length}</span></button>
+            {categories.map((c) => (
+              <button type="button" data-category={c.name} aria-pressed="false">{c.name} <span>{c.count}</span></button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div class="grid">
-        {articles.map((entry, index) => <ArticleCard entry={entry} index={index} />)}
+        {articles.map((entry, index) => (
+          <div
+            class="item"
+            data-category={categoryOf(entry)}
+            data-search={[entry.data.title, entry.data.description, ...entry.data.tags].join(" ").toLowerCase()}
+          >
+            <ArticleCard entry={entry} index={index} />
+          </div>
+        ))}
       </div>
+      <p class="empty" role="status" hidden>No articles match your search.</p>
     </div>
   </main>
 </Layout>
+
+<script>
+  function initArticleFilters() {
+    const input = document.querySelector<HTMLInputElement>("#article-search");
+    if (!input || input.dataset.ready) return;
+    input.dataset.ready = "1";
+    const chips = [...document.querySelectorAll<HTMLButtonElement>(".chips button")];
+    const items = [...document.querySelectorAll<HTMLElement>(".grid .item")];
+    const empty = document.querySelector<HTMLElement>(".empty");
+
+    // State lives in the URL (?q=&category=) so Back from an article keeps the filter.
+    const params = new URLSearchParams(location.search);
+    let category = params.get("category") ?? "";
+    if (!chips.some((c) => c.dataset.category === category)) category = "";
+    input.value = params.get("q") ?? "";
+
+    const apply = () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const item of items) {
+        const ok = (!category || item.dataset.category === category) &&
+          words.every((w) => item.dataset.search!.includes(w));
+        item.hidden = !ok;
+        if (ok) shown++;
+      }
+      if (empty) empty.hidden = shown > 0;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.category === category)));
+      const url = new URL(location.href);
+      input.value.trim() ? url.searchParams.set("q", input.value.trim()) : url.searchParams.delete("q");
+      category ? url.searchParams.set("category", category) : url.searchParams.delete("category");
+      history.replaceState(history.state, "", url);
+    };
+
+    input.addEventListener("input", apply);
+    chips.forEach((c) => c.addEventListener("click", () => {
+      category = c.dataset.category ?? "";
+      apply();
+    }));
+    apply();
+  }
+  initArticleFilters();
+  document.addEventListener("astro:page-load", initArticleFilters);
+</script>
 
 <style>
   .page { min-height: 100vh; padding: 7rem 0 5rem; }
@@ -83,6 +152,25 @@ const jsonLdExtra = [
   h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 500; letter-spacing: -0.06em; line-height: 0.95; margin: 0 0 1rem; color: rgb(var(--text)); }
   h1 em { color: var(--signal); font-weight: 400; }
   .intro { color: rgb(var(--text-muted)); margin: 0 0 3rem; line-height: 1.7; max-width: 38rem; }
+  .filters { display: grid; gap: 1rem; margin-bottom: 2rem; }
+  #article-search {
+    width: 100%; max-width: 28rem; padding: 0.7rem 1rem; font: inherit; color: rgb(var(--text));
+    background: var(--paper); border: 1px solid var(--ink); border-radius: 0; outline: none;
+    transition: box-shadow 0.2s ease;
+  }
+  #article-search::placeholder { color: rgb(var(--text-muted)); }
+  #article-search:focus { box-shadow: 4px 4px 0 var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips button {
+    padding: 0.4rem 0.85rem; border: 1px solid var(--ink); border-radius: 999px; cursor: pointer;
+    background: transparent; color: rgb(var(--text)); font-family: var(--font-mono); font-size: 0.72rem;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .chips button span { opacity: 0.6; margin-left: 0.3rem; }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .empty { color: rgb(var(--text-muted)); padding: 2rem 0; }
+  .item { display: grid; min-width: 0; }
+  .item[hidden] { display: none; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } .page { padding-top: 6rem; } .inner { padding: 0 1rem; } }

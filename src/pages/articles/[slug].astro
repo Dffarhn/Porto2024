@@ -10,7 +10,9 @@ export async function getStaticPaths() {
 }
 
 const { entry, all } = Astro.props;
-const { Content } = await entry.render();
+const { Content, headings } = await entry.render();
+const toc = headings.filter((h) => h.depth === 2);
+const tocLabel = entry.data.lang === "id" ? "Daftar isi" : "Contents";
 const { title, description, date, updated, tags, links, cover, coverAlt, lang } = entry.data;
 const wordCount = entry.body.split(/\s+/).filter(Boolean).length;
 const readMinutes = Math.max(1, Math.round(wordCount / 200));
@@ -107,7 +109,27 @@ const jsonLdExtra = [
 
       <img class="cover" src={cover} alt={coverAlt} decoding="async" fetchpriority="high" />
 
-      <div class="prose"><Content /></div>
+      <div class="body">
+        {toc.length > 1 && (
+          <>
+            <details class="toc-mobile">
+              <summary>{tocLabel}</summary>
+              <ol>
+                {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+              </ol>
+            </details>
+            <aside class="toc-side">
+              <nav aria-label={tocLabel}>
+                <p>{tocLabel}</p>
+                <ol>
+                  {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+                </ol>
+              </nav>
+            </aside>
+          </>
+        )}
+        <div class="prose"><Content /></div>
+      </div>
 
       {links.length > 0 && (
         <section class="block">
@@ -134,9 +156,14 @@ const jsonLdExtra = [
       {relatedArticles.length > 0 && (
         <section class="block">
           <h2>Related articles</h2>
-          <ul>
+          <ul class="related">
             {relatedArticles.map((a) => (
-              <li><a href={`/articles/${a.slug}`}>{a.data.title}</a></li>
+              <li>
+                <a href={`/articles/${a.slug}`}>
+                  <img src={a.data.cover} alt="" loading="lazy" decoding="async" />
+                  <span>{a.data.title}</span>
+                </a>
+              </li>
             ))}
           </ul>
         </section>
@@ -144,6 +171,35 @@ const jsonLdExtra = [
     </article>
   </main>
 </Layout>
+
+<script>
+  let cleanup: (() => void) | undefined;
+  function initToc() {
+    cleanup?.();
+    cleanup = undefined;
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc-side a, .toc-mobile a")];
+    if (!links.length) return;
+    const heads = [...document.querySelectorAll<HTMLElement>(".prose h2[id]")];
+    const update = () => {
+      let current = heads[0];
+      for (const h of heads) if (h.getBoundingClientRect().top <= 160) current = h;
+      for (const a of links) {
+        if (a.hash === `#${current?.id}`) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      }
+    };
+    const close = () => document.querySelector(".toc-mobile")?.removeAttribute("open");
+    links.forEach((a) => a.addEventListener("click", close));
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    cleanup = () => {
+      window.removeEventListener("scroll", update);
+      links.forEach((a) => a.removeEventListener("click", close));
+    };
+  }
+  initToc();
+  document.addEventListener("astro:page-load", initToc);
+</script>
 
 <style>
   .page { min-height: 100vh; padding: 7rem 0 5rem; }
@@ -176,10 +232,49 @@ const jsonLdExtra = [
 *Caption* */
   .prose :global(img + em) { display: block; text-align: center; font-size: 0.82rem; margin-bottom: 1.8rem; }
 
+  .body { position: relative; }
+  .prose :global(h2) { scroll-margin-top: 6.5rem; }
+  .toc-side { display: none; }
+  .toc-side ol, .toc-mobile ol { list-style: none; margin: 0; padding: 0; display: grid; }
+  .toc-mobile { margin-bottom: 2rem; border: 1px solid rgba(var(--border), 0.7); border-radius: 10px; }
+  .toc-mobile summary {
+    padding: 0.7rem 1rem; cursor: pointer; font-family: var(--font-mono); font-size: 0.72rem;
+    letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--text));
+  }
+  .toc-mobile ol { padding: 0 1rem 0.6rem; }
+  .toc-mobile a { display: block; padding: 0.55rem 0; font-size: 0.9rem; line-height: 1.4; color: rgb(var(--text-muted)); }
+  .toc-mobile a[aria-current] { color: rgb(var(--text)); }
+  @media (min-width: 1240px) {
+    .toc-mobile { display: none; }
+    .toc-side { display: block; position: absolute; top: 0; bottom: 0; left: calc(100% + 3rem); width: 13.5rem; }
+    .toc-side nav { position: sticky; top: 7rem; }
+    .toc-side p {
+      margin: 0 0 0.75rem; font-family: var(--font-mono); font-size: 0.7rem;
+      letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--text-muted));
+    }
+    .toc-side a {
+      display: block; padding: 0.5rem 0 0.5rem 0.9rem; border-left: 2px solid rgba(var(--border), 0.6);
+      font-size: 0.82rem; line-height: 1.4; color: rgb(var(--text-muted));
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .toc-side a:hover { color: rgb(var(--text)); }
+    .toc-side a[aria-current] { color: rgb(var(--text)); border-left-color: var(--signal); }
+  }
+
   .block { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(var(--border), 0.5); }
   .block h2 { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.8rem; color: rgb(var(--text)); }
   .block ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .block a { color: rgb(var(--text)); text-decoration: underline; text-underline-offset: 3px; }
+  .block ul.related { gap: 0.9rem; }
+  .related a { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+  .related img {
+    flex: none; width: 8.5rem; aspect-ratio: 16 / 10; object-fit: cover;
+    border-radius: 10px; border: 1px solid rgba(var(--border), 0.6); transition: border-color 0.2s ease;
+  }
+  .related span { font-weight: 500; line-height: 1.4; text-underline-offset: 3px; }
+  .related a:hover img, .related a:focus-visible img { border-color: rgba(var(--text), 0.45); }
+  .related a:hover span, .related a:focus-visible span { text-decoration: underline; }
+  @media (max-width: 480px) { .related img { width: 6.5rem; } .related span { font-size: 0.9rem; } }
   .sub { font-family: var(--font-mono); font-size: 0.7rem; color: rgb(var(--text-muted)); margin-left: 0.4rem; }
   @media (max-width: 640px) { .page { padding-top: 6rem; } .inner { padding: 0 1rem; } }
 </style>
