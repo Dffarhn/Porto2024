@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "36 coffee shop sites, each with its own visual language.",
+    impact: "38 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -658,6 +658,30 @@ export const projects: Project[] = [
           "Ruang Rasa · six generated visuals · actual live hero screenshot"
         ]
       },
+      {
+        "number": "37",
+        "name": "Djournal Pakuwon Mall Jogja — Daily Bright",
+        "url": "https://djournal-daily-bright-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/djournal-site.jpg",
+        "description": "An independent concept for Djournal at Pakuwon Mall Jogja, listed by ISMAYA with daily hours 10:00–22:00. Nine sections use a lemon-yellow and cobalt poster direction, Archivo Black typography, fruit-inspired cold brew studies and six original generated visuals. Product names and the published 16-hour cold brew story come from official brand materials; local stock is not assumed.",
+        "highlights": [
+          "Pakuwon Mall Jogja and daily hours (ismaya.com/brands/djournal); unit address in official legacy directory",
+          "Cold brew names, Enrekang origin and 16-hour steep (legacy.ismaya.com/eat-drink/djournal)",
+          "Daily Bright · nine sections · six generated visuals · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "38",
+        "name": "Epic Coffee Yogyakarta — Material Study",
+        "url": "https://epic-material-study-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/epic-site.jpg",
+        "description": "An independent concept for Epic Coffee on Jl. Palagan Tentara Pelajar No. 29, Yogyakarta, using its linked SEP26 menu and official daily hours 08:00–23:00. Ten sections combine Fraunces typography, slate, clay and walnut still lifes with published blends, brewing methods, breakfast, pastry and main dishes. Six original generated visuals are labeled as imagined servings.",
+        "highlights": [
+          "Palagan No. 29 (official SEP26 menu p.28); daily hours (linktr.ee/epic_coffee)",
+          "Scarlet, Gunbarrel, Mozaic and menu names (SEP26 menu linked by the official brand channel)",
+          "Material Study · ten sections · six generated visuals · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -667,6 +691,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "37", // Djournal Pakuwon Mall Jogja
+  "38", // Epic Coffee Yogyakarta
   "35", // Kopi Kenangan Jogja City Mall
   "36", // Excelso Jogja City Mall
   "33", // Jeeva Yogyakarta

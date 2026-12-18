@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 36 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 36 landing page konsep, termasuk Kopi Kenangan dan Excelso Jogja dengan enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 38 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 38 landing page konsep, termasuk Djournal dan Epic Jogja dengan enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-17
+updated: 2026-12-18
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -108,12 +108,24 @@ links:
     href: "https://excelso-coffee.com/our-history"
   - label: "Direktori resmi Jogja City Mall"
     href: "https://jogjacitymall.com/floordir"
+  - label: "Konsep Djournal Pakuwon Mall Jogja — Daily Bright"
+    href: "https://djournal-daily-bright-jogja.d-raihan2004.chatgpt.site"
+  - label: "Profil dan direktori resmi Djournal"
+    href: "https://www.ismaya.com/brands/djournal"
+  - label: "Cerita cold brew resmi Djournal"
+    href: "https://legacy.ismaya.com/eat-drink/djournal"
+  - label: "Konsep Epic Coffee Yogyakarta — Material Study"
+    href: "https://epic-material-study-jogja.d-raihan2004.chatgpt.site"
+  - label: "Kanal resmi Epic Coffee"
+    href: "https://linktr.ee/epic_coffee"
+  - label: "Buku menu resmi Epic SEP26"
+    href: "https://ugc.production.linktr.ee/cadf2a73-55af-4399-88dc-39177e012f9f_EPIC-MENU-SEP26.pdf"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 36 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 38 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -182,3 +194,12 @@ Kedua rilisan membawa total seri menjadi **34 landing page konsep**. Masing-masi
 [Excelso Jogja City Mall — Ruang Rasa](https://excelso-ruang-rasa-jogja.d-raihan2004.chatgpt.site) memakai ruang ivori, biru ultramarine, tipografi DM Serif Display, dan susunan still life seperti galeri. Urutan ceritanya berawal dari [sejarah 1991](https://excelso-coffee.com/our-history), kemudian minuman pada [katalog menu](https://excelso-coffee.com/our-menu), biji serta tasting notes pada [katalog produk](https://excelso-coffee.com/our-product), makanan, dan asal kopi. [Direktori resmi Jogja City Mall](https://jogjacitymall.com/floordir) mencantumkan Excelso pada GF; jam mal tidak digunakan sebagai jam gerai karena jam khusus Excelso belum terverifikasi.
 
 Total seri menjadi **36 landing page konsep**. Masing-masing rilisan baru memiliki sembilan section termasuk sumber, enam visual generatif orisinal yang terpasang, serta screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Seluruh visual disimpan ke repo dan diberi keterangan sebagai interpretasi kreatif, bukan foto kedai atau produk asli. Keduanya merupakan konsep independen oleh Daffa Raihan, tanpa afiliasi atau alur transaksi.
+
+
+## Rilisan 18 Desember: keseharian cerah dan studi material
+
+[Djournal Pakuwon Mall Jogja — Daily Bright](https://djournal-daily-bright-jogja.d-raihan2004.chatgpt.site) memakai kuning lemon, biru cobalt, Archivo Black, dan hero dua gambar seperti poster. Sembilan section bergerak dari cerita keseharian menuju cold brew buah, proses 16 jam yang dipublikasikan, kopi berkrim, pastry, ruang imajiner, dan informasi kunjungan. Lokasi Pakuwon Mall Jogja serta jam harian 10.00–22.00 mengikuti [profil dan direktori resmi ISMAYA](https://www.ismaya.com/brands/djournal). Nama minuman dan cerita cold brew merujuk [materi resmi Djournal](https://legacy.ismaya.com/eat-drink/djournal); katalog brand tidak dianggap sebagai jaminan stok cabang.
+
+[Epic Coffee Yogyakarta — Material Study](https://epic-material-study-jogja.d-raihan2004.chatgpt.site) memilih ritme editorial dengan Fraunces, slate, clay, kayu walnut, masthead besar, serta hero panorama. Sepuluh section mengikuti blend, metode seduh, sarapan, pastry, makanan utama, minuman signature, kunjungan, FAQ, dan sumber. Fakta menu serta alamat Palagan No. 29 berasal dari [buku menu SEP26](https://ugc.production.linktr.ee/cadf2a73-55af-4399-88dc-39177e012f9f_EPIC-MENU-SEP26.pdf) yang ditautkan [kanal resmi Epic](https://linktr.ee/epic_coffee); kanal tersebut mencantumkan jam harian 08.00–23.00. Harga tidak diterbitkan dan ketersediaan perlu dikonfirmasi langsung.
+
+Total seri kini **38 landing page konsep**. Kedua rilisan baru masing-masing memakai enam visual generatif orisinal, dengan alt text dan caption yang menjelaskan bahwa gambar bukan dokumentasi gerai atau produk asli. Aset disimpan ke repo bersama screenshot hero dari kedua Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Seluruh halaman menyatakan konsep independen oleh Daffa Raihan tanpa afiliasi dan tanpa alur transaksi. Referensi foto dipakai sebagai arahan kategori serta material; foto sumber tidak diterbitkan ulang.
