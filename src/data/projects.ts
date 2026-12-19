@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "38 coffee shop sites, each with its own visual language.",
+    impact: "40 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -682,6 +682,30 @@ export const projects: Project[] = [
           "Material Study · ten sections · six generated visuals · actual live hero screenshot"
         ]
       },
+      {
+        "number": "39",
+        "name": "Toby’s Estate Pakuwon Jogja — Brass & Brew",
+        "url": "https://tobys-brass-brew-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/toby-site.jpg",
+        "description": "Independent concept for Toby’s Estate, listed on Ground Floor by Pakuwon Mall Jogja. Eight sections translate the official founder story and brand photography into charcoal, brass, architectural crops and Instrument Serif. Six generated visuals are labeled as imagined spaces and servings; branch hours and local menu availability are not assumed.",
+        "highlights": [
+          "Pakuwon Mall Jogja, GF and mall address (official tenant directory)",
+          "Founder journey and garage roastery story (tobysestatecoffee.co.id); visual references from linked @tobysestateid",
+          "Brass & Brew · eight sections · six original generated visuals · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "40",
+        "name": "TOMORO Pakuwon Jogja — Next Day Studio",
+        "url": "https://tomoro-next-day-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/tomoro-site.jpg",
+        "description": "Independent concept for TOMORO, listed on Level 1 of Pakuwon Mall Jogja. Nine sections use orange, lavender, circular image crops and Space Grotesk to interpret the official tomorrow narrative and national Pistachio Series imagery. Six original generated visuals are explicitly conceptual; no branch hours, prices or stock are inferred.",
+        "highlights": [
+          "Pakuwon Mall Jogja, Level 1 and mall address (official tenant directory)",
+          "Tomorrow narrative and 100% arabica statement (tomoro-coffee.com); national Pistachio Series (@tomorocoffee.id)",
+          "Next Day Studio · nine sections · six original generated visuals · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -691,6 +715,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "39", // Tobys Estate Pakuwon Jogja
+  "40", // TOMORO Pakuwon Jogja
   "37", // Djournal Pakuwon Mall Jogja
   "38", // Epic Coffee Yogyakarta
   "35", // Kopi Kenangan Jogja City Mall
