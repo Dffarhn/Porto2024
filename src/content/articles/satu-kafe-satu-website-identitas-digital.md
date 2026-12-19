@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 38 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 38 landing page konsep, termasuk Djournal dan Epic Jogja dengan enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 40 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 40 landing page konsep, termasuk Toby’s Estate dan TOMORO Jogja dengan enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-18
+updated: 2026-12-19
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -120,12 +120,24 @@ links:
     href: "https://linktr.ee/epic_coffee"
   - label: "Buku menu resmi Epic SEP26"
     href: "https://ugc.production.linktr.ee/cadf2a73-55af-4399-88dc-39177e012f9f_EPIC-MENU-SEP26.pdf"
+  - label: "Konsep Toby’s Estate Pakuwon Jogja — Brass & Brew"
+    href: "https://tobys-brass-brew-jogja.d-raihan2004.chatgpt.site"
+  - label: "Cerita resmi Toby’s Estate Indonesia"
+    href: "https://www.tobysestatecoffee.co.id/"
+  - label: "Direktori resmi Toby’s Estate Pakuwon Mall Jogja"
+    href: "https://pakuwonmalljogja.com/tenant/detail/toby-s-estate"
+  - label: "Konsep TOMORO Pakuwon Jogja — Next Day Studio"
+    href: "https://tomoro-next-day-jogja.d-raihan2004.chatgpt.site"
+  - label: "Cerita resmi TOMORO"
+    href: "https://www.tomoro-coffee.com/about"
+  - label: "Direktori resmi TOMORO Pakuwon Mall Jogja"
+    href: "https://pakuwonmalljogja.com/tenant/detail/tomoro-coffe"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 38 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 40 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -203,3 +215,12 @@ Total seri menjadi **36 landing page konsep**. Masing-masing rilisan baru memili
 [Epic Coffee Yogyakarta — Material Study](https://epic-material-study-jogja.d-raihan2004.chatgpt.site) memilih ritme editorial dengan Fraunces, slate, clay, kayu walnut, masthead besar, serta hero panorama. Sepuluh section mengikuti blend, metode seduh, sarapan, pastry, makanan utama, minuman signature, kunjungan, FAQ, dan sumber. Fakta menu serta alamat Palagan No. 29 berasal dari [buku menu SEP26](https://ugc.production.linktr.ee/cadf2a73-55af-4399-88dc-39177e012f9f_EPIC-MENU-SEP26.pdf) yang ditautkan [kanal resmi Epic](https://linktr.ee/epic_coffee); kanal tersebut mencantumkan jam harian 08.00–23.00. Harga tidak diterbitkan dan ketersediaan perlu dikonfirmasi langsung.
 
 Total seri kini **38 landing page konsep**. Kedua rilisan baru masing-masing memakai enam visual generatif orisinal, dengan alt text dan caption yang menjelaskan bahwa gambar bukan dokumentasi gerai atau produk asli. Aset disimpan ke repo bersama screenshot hero dari kedua Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Seluruh halaman menyatakan konsep independen oleh Daffa Raihan tanpa afiliasi dan tanpa alur transaksi. Referensi foto dipakai sebagai arahan kategori serta material; foto sumber tidak diterbitkan ulang.
+
+
+## Rilisan 19 Desember: kuningan dan studio hari esok
+
+[Toby’s Estate Pakuwon Jogja — Brass & Brew](https://tobys-brass-brew-jogja.d-raihan2004.chatgpt.site) memakai charcoal, kuningan, Instrument Serif, dan hero arsitektural yang terbagi vertikal. Delapan section bergerak dari identitas dan [cerita pendiri di situs Indonesia](https://www.tobysestatecoffee.co.id/) menuju studi kopi, warna minuman, tekstur makanan, momen dua gelas, kunjungan, serta sumber dan FAQ. Foto-foto pada [akun yang ditautkan situs brand](https://www.instagram.com/tobysestateid/) menjadi arahan kategori serta material. Ruang, saji, dan kemasan dibuat ulang sebagai konsep; nama menu yang belum dikonfirmasi tidak ditambahkan. [Direktori resmi mal](https://pakuwonmalljogja.com/tenant/detail/toby-s-estate) mencantumkan gerai pada GF.
+
+[TOMORO Pakuwon Jogja — Next Day Studio](https://tomoro-next-day-jogja.d-raihan2004.chatgpt.site) mengolah [gagasan tomorrow](https://www.tomoro-coffee.com/about) melalui oranye–lavender, Space Grotesk, bidang melingkar, serta studi cahaya siang dan senja. Sembilan section merujuk cerita nama, pernyataan 100% arabika pada situs brand, materi Pistachio Series pada [kanal resmi Indonesia](https://www.instagram.com/tomorocoffee.id/), galeri konsep, dan informasi kunjungan. [Direktori tenant resmi](https://pakuwonmalljogja.com/tenant/detail/tomoro-coffe) menempatkannya pada Level 1. Informasi nasional tidak diperlakukan sebagai jaminan stok cabang.
+
+Total seri menjadi **40 landing page konsep**. Masing-masing rilisan baru memiliki enam gambar generatif orisinal yang terpasang, berlabel sebagai visual konsep, serta screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Aset disimpan ke repo; foto rujukan tidak diterbitkan ulang. Kedua halaman menyatakan konsep independen oleh Daffa Raihan, bukan resmi atau berafiliasi, dan tidak menyediakan transaksi. Jam khusus kedua gerai belum terverifikasi sehingga tidak ditampilkan.
