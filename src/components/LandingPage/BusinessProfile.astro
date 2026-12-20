@@ -1,0 +1,76 @@
+---
+import { business } from "@/data/business";
+---
+
+<div class="business" id="business" data-reveal="fade">
+  <div>
+    <p class="business-label">Also on Google Maps · {business.area}</p>
+    <h3>IT solutions for your business.</h3>
+    <p>Websites, apps and internal systems, built by me. Find the listing as “{business.name}”.</p>
+  </div>
+  <div class="business-actions">
+    <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer">View on Google Maps ↗</a>
+    <a href={business.reviewUrl} target="_blank" rel="noopener noreferrer">Leave a review ↗</a>
+  </div>
+</div>
+
+<style>
+  .business {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid rgba(242, 240, 232, 0.3);
+  }
+
+  .business-label {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    color: var(--on-dark);
+    font-weight: 500;
+  }
+
+  h3 + p {
+    margin: 0;
+    max-width: 36rem;
+    color: var(--on-dark-muted);
+  }
+
+  .business-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid rgba(242, 240, 232, 0.35);
+    border-radius: 999px;
+    color: var(--on-dark);
+    font-size: 0.85rem;
+  }
+
+  a:first-child {
+    background: var(--acid);
+    border-color: var(--acid);
+    color: var(--on-acid);
+  }
+
+  a:hover { border-color: var(--on-dark); color: var(--acid); }
+  a:first-child:hover { color: var(--on-acid); }
+
+  @media (max-width: 760px) {
+    .business { flex-direction: column; align-items: flex-start; }
+  }
+</style>

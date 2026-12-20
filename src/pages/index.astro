@@ -11,6 +11,8 @@ import Education from "@/components/LandingPage/Education.astro";
 import LatestArticles from "@/components/LandingPage/LatestArticles.astro";
 import AudienceChooser from "@/components/LandingPage/AudienceChooser.astro";
 import StepNav from "@/components/LandingPage/StepNav.astro";
+import BusinessProfile from "@/components/LandingPage/BusinessProfile.astro";
+import { business } from "@/data/business";
 import { featuredProjects } from "@/data/projects";
 
 const navLinks = [
@@ -47,6 +49,23 @@ const jsonLdExtra = [
       url: `${siteURL}/projects/${project.slug}`,
       name: project.title,
     })),
+  },
+  {
+    "@type": "ProfessionalService",
+    "@id": `${siteURL}/#business`,
+    name: business.name,
+    url: `${siteURL}/`,
+    image: `${siteURL}/me.png`,
+    hasMap: business.mapsUrl,
+    sameAs: [business.mapsUrl],
+    founder: { "@id": `${siteURL}/#person` },
+    areaServed: "Yogyakarta",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Sleman",
+      addressRegion: "Daerah Istimewa Yogyakarta",
+      addressCountry: "ID",
+    },
   },
 ];
 ---
@@ -92,7 +111,9 @@ const jsonLdExtra = [
   </section>
   
   <section id="contact">
-    <FormLP />
+    <FormLP>
+      <BusinessProfile />
+    </FormLP>
   </section>
 
 
