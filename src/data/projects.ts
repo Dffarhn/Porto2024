@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "40 coffee shop sites, each with its own visual language.",
+    impact: "42 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -706,6 +706,30 @@ export const projects: Project[] = [
           "Next Day Studio · nine sections · six original generated visuals · actual live hero screenshot"
         ]
       },
+      {
+        "number": "41",
+        "name": "Silol Kopi & Eatery — Afterglow Frequency",
+        "url": "https://silol-afterglow-frequency.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/silol-site.jpg",
+        "description": "Independent concept for Silol in Kotabaru, Yogyakarta. Nine sections use aubergine, coral, mint, Barlow Condensed and a record-shaped hero to connect published coffee and food names with the brand’s daily music announcements. Six original generated visuals are labeled as imagined servings and spaces; address and 24-hour information follow official channels.",
+        "highlights": [
+          "Jl. Suroto 7 / Sabirin 22 and 24-hour opening (official @silolkopi); current links at taplink.cc/silolkopieatery",
+          "Affogato, V60, French Toast Bread, Gado-Gado and Taro Latte Ice (linked official menu, pp. 1, 15, 17–18)",
+          "Afterglow Frequency · nine sections · six original generated visuals · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "42",
+        "name": "Kalluna Yogyakarta — Woven Hours",
+        "url": "https://kalluna-woven-hours.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/kalluna-site.jpg",
+        "description": "Independent concept for Kalluna on Jl. Sajiono No. 13, Kotabaru. Nine sections interpret the official Calluna-inspired story and bohemian tropical identity through Cormorant Garamond, olive, terracotta and a three-image journal hero. Six original generated visuals are clearly conceptual; published food and drink photographs are references rather than claims of current availability.",
+        "highlights": [
+          "Sajiono No. 13, daily 10:00–23:00 and bohemian tropical architecture (kallunarestaurant.com)",
+          "Calluna name story (official About); six photo references including coffee, waffle, chicken, soto, mocktail and interior (official site)",
+          "Woven Hours · nine sections · six original generated visuals · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -715,6 +739,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "41", // Silol Kopi & Eatery
+  "42", // Kalluna Yogyakarta
   "39", // Tobys Estate Pakuwon Jogja
   "40", // TOMORO Pakuwon Jogja
   "37", // Djournal Pakuwon Mall Jogja
