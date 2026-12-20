@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 40 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 40 landing page konsep, termasuk Toby’s Estate dan TOMORO Jogja dengan enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 42 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 42 landing page konsep, termasuk Silol dan Kalluna Yogyakarta dengan enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-19
+updated: 2026-12-20
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -132,12 +132,22 @@ links:
     href: "https://www.tomoro-coffee.com/about"
   - label: "Direktori resmi TOMORO Pakuwon Mall Jogja"
     href: "https://pakuwonmalljogja.com/tenant/detail/tomoro-coffe"
+  - label: "Konsep Silol — Afterglow Frequency"
+    href: "https://silol-afterglow-frequency.d-raihan2004.chatgpt.site"
+  - label: "Kanal resmi Silol Kopi & Eatery"
+    href: "https://taplink.cc/silolkopieatery"
+  - label: "Konsep Kalluna — Woven Hours"
+    href: "https://kalluna-woven-hours.d-raihan2004.chatgpt.site"
+  - label: "Situs resmi Kalluna"
+    href: "https://kallunarestaurant.com/"
+  - label: "Cerita resmi Kalluna"
+    href: "https://kallunarestaurant.com/about/"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 40 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 42 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -224,3 +234,12 @@ Total seri kini **38 landing page konsep**. Kedua rilisan baru masing-masing mem
 [TOMORO Pakuwon Jogja — Next Day Studio](https://tomoro-next-day-jogja.d-raihan2004.chatgpt.site) mengolah [gagasan tomorrow](https://www.tomoro-coffee.com/about) melalui oranye–lavender, Space Grotesk, bidang melingkar, serta studi cahaya siang dan senja. Sembilan section merujuk cerita nama, pernyataan 100% arabika pada situs brand, materi Pistachio Series pada [kanal resmi Indonesia](https://www.instagram.com/tomorocoffee.id/), galeri konsep, dan informasi kunjungan. [Direktori tenant resmi](https://pakuwonmalljogja.com/tenant/detail/tomoro-coffe) menempatkannya pada Level 1. Informasi nasional tidak diperlakukan sebagai jaminan stok cabang.
 
 Total seri menjadi **40 landing page konsep**. Masing-masing rilisan baru memiliki enam gambar generatif orisinal yang terpasang, berlabel sebagai visual konsep, serta screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Aset disimpan ke repo; foto rujukan tidak diterbitkan ulang. Kedua halaman menyatakan konsep independen oleh Daffa Raihan, bukan resmi atau berafiliasi, dan tidak menyediakan transaksi. Jam khusus kedua gerai belum terverifikasi sehingga tidak ditampilkan.
+
+
+## Rilisan 20 Desember: frekuensi malam dan jurnal tropis
+
+[Silol Kopi & Eatery — Afterglow Frequency](https://silol-afterglow-frequency.d-raihan2004.chatgpt.site) memakai aubergine, coral, mint, Barlow Condensed, dan hero berbentuk piringan rekaman. Sembilan section bergerak dari identitas, informasi 24 jam, affogato, manual brew, makanan, taro, musik, kunjungan, hingga FAQ. Nama menu mengikuti buku yang ditautkan [Taplink resmi Silol](https://taplink.cc/silolkopieatery), sementara alamat Kotabaru serta pengumuman musik merujuk [akun resmi @silolkopi](https://www.instagram.com/silolkopi/). Waktu konser tidak digeneralisasi dari satu unggahan; harga dan stok tidak diterbitkan.
+
+[Kalluna Yogyakarta — Woven Hours](https://kalluna-woven-hours.d-raihan2004.chatgpt.site) memilih susunan seperti jurnal dengan hero tiga gambar, Cormorant Garamond, olive, dan terracotta. Sembilan section mengikuti cerita nama, kopi, dua suasana makanan, soto, bahasa ruang, minuman nonkopi, kunjungan, dan catatan transparansi. [Cerita resmi Kalluna](https://kallunarestaurant.com/about/) menyebut Calluna vulgaris sebagai inspirasi nama; [situs resminya](https://kallunarestaurant.com/) menjelaskan karakter bohemian tropis serta alamat Sajiono No. 13 dan jam harian 10.00–23.00. Foto makanan dan minuman pada situs brand dipakai sebagai referensi publikasi, bukan jaminan menu terkini.
+
+Total seri menjadi **42 landing page konsep**. Kedua rilisan masing-masing memiliki enam gambar generatif orisinal yang terpasang dan disimpan ke repo, bersama screenshot hero yang diambil dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Semua gambar diberi keterangan sebagai ruang atau penyajian imajiner, bukan dokumentasi kedai atau produk asli. Halaman menyatakan konsep independen oleh Daffa Raihan, tanpa afiliasi maupun alur transaksi. Foto sumber tidak diterbitkan ulang.
