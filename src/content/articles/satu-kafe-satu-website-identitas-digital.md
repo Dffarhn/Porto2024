@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 42 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 42 landing page konsep, termasuk Silol dan Kalluna Yogyakarta dengan enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 44 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 44 landing page konsep, termasuk Lantai Bumi dan Legend Coffee dengan enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-20
+updated: 2026-12-21
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -142,12 +142,20 @@ links:
     href: "https://kallunarestaurant.com/"
   - label: "Cerita resmi Kalluna"
     href: "https://kallunarestaurant.com/about/"
+  - label: "Konsep Lantai Bumi — Colour Fields"
+    href: "https://lantai-bumi-colour-fields.d-raihan2004.chatgpt.site"
+  - label: "Kanal resmi Lantai Bumi"
+    href: "https://linktr.ee/lantaibumi_"
+  - label: "Konsep Legend Coffee — Social Club"
+    href: "https://legend-coffee-social-club.d-raihan2004.chatgpt.site"
+  - label: "Kanal resmi Legend Coffee"
+    href: "https://linktr.ee/coffeelegend"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 42 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 44 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -243,3 +251,12 @@ Total seri menjadi **40 landing page konsep**. Masing-masing rilisan baru memili
 [Kalluna Yogyakarta — Woven Hours](https://kalluna-woven-hours.d-raihan2004.chatgpt.site) memilih susunan seperti jurnal dengan hero tiga gambar, Cormorant Garamond, olive, dan terracotta. Sembilan section mengikuti cerita nama, kopi, dua suasana makanan, soto, bahasa ruang, minuman nonkopi, kunjungan, dan catatan transparansi. [Cerita resmi Kalluna](https://kallunarestaurant.com/about/) menyebut Calluna vulgaris sebagai inspirasi nama; [situs resminya](https://kallunarestaurant.com/) menjelaskan karakter bohemian tropis serta alamat Sajiono No. 13 dan jam harian 10.00–23.00. Foto makanan dan minuman pada situs brand dipakai sebagai referensi publikasi, bukan jaminan menu terkini.
 
 Total seri menjadi **42 landing page konsep**. Kedua rilisan masing-masing memiliki enam gambar generatif orisinal yang terpasang dan disimpan ke repo, bersama screenshot hero yang diambil dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Semua gambar diberi keterangan sebagai ruang atau penyajian imajiner, bukan dokumentasi kedai atau produk asli. Halaman menyatakan konsep independen oleh Daffa Raihan, tanpa afiliasi maupun alur transaksi. Foto sumber tidak diterbitkan ulang.
+
+
+## Rilisan 21 Desember: bidang warna dan meja clubhouse
+
+[Lantai Bumi — Colour Fields](https://lantai-bumi-colour-fields.d-raihan2004.chatgpt.site) membawa lavender, indigo, peach, Bricolage Grotesque, identitas vertikal, dan hero panorama ke dalam delapan section. Susunannya bergerak dari identitas menuju Mont Blanc, pasangan kopi susu, matcha, pasta, rawon, kunjungan, serta FAQ. Nama dan enam referensi foto berasal dari [Menu Lantai Bumi 2026](https://drive.google.com/file/d/1yEQjcCJ1SUEb_wihttU0SSADAhuon3dt/view) yang ditautkan [hub resmi kedai](https://linktr.ee/lantaibumi_). Alamat Pogung mengikuti hub tersebut; jam buka tidak ditambahkan karena belum terverifikasi dari sumber primer yang dibaca.
+
+[Legend Coffee — Social Club](https://legend-coffee-social-club.d-raihan2004.chatgpt.site) memakai kuning madu, hijau forest, Bowlby One SC, bingkai foto membulat, dan hero tiga bidang yang berpusat pada meja makanan. Sembilan section mencakup identitas, tahun 2012, kopi, metode seduh, platter, pizza, wedangan, kunjungan, serta FAQ. [Buku menu Agustus 2026](https://ugc.production.linktr.ee/c89be6b4-11e4-4975-b3e5-395c12cb41c4_Buku-Menu-Legend-Agustus-2026-compressed.pdf) menyediakan nama dan referensi visual. Alamat Kotabaru serta jam Minggu–Jumat 10.00–01.00 dan Sabtu 10.00–02.00 mengikuti [hub resmi Legend](https://linktr.ee/coffeelegend), bukan agregator. Informasi menu tidak diperlakukan sebagai jaminan harga atau stok hari ini.
+
+Total seri menjadi **44 landing page konsep**. Masing-masing rilisan baru memakai enam gambar generatif orisinal dengan alt text dan caption yang menjelaskan statusnya sebagai visual konsep, bukan dokumentasi tempat atau produk asli. Seluruh aset disimpan di repo bersama screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Foto referensi tidak diterbitkan ulang. Kedua halaman menyatakan konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi dengan kedai; tidak ada alur transaksi, pemesanan, atau reservasi.

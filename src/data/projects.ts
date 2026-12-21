@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "42 coffee shop sites, each with its own visual language.",
+    impact: "44 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -730,6 +730,30 @@ export const projects: Project[] = [
           "Woven Hours · nine sections · six original generated visuals · actual live hero screenshot"
         ]
       },
+      {
+        "number": "43",
+        "name": "Lantai Bumi — Colour Fields",
+        "url": "https://lantai-bumi-colour-fields.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/bumi-site.jpg",
+        "description": "Independent concept for Lantai Bumi in Pogung, Sleman. Eight sections interpret the officially linked Menu Lantai Bumi 2026 through lavender, indigo, peach, Bricolage Grotesque and a vertical identity rail. Six original generated visuals explore published coffee, matcha, pasta and rawon references; operating hours, prices and stock are not assumed.",
+        "highlights": [
+          "Pogung Baru, Pogung Kidul, Sinduadi, Sleman (linktr.ee/lantaibumi_)",
+          "Mont Blanc, Kopi Susu Gula Aren, Creamy Butterscotch, Matcha Latte, Creamy Mushroom and Rawon (official linked 2026 menu, pp. 3, 5, 7)",
+          "Colour Fields · eight sections · six original generated visuals · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "44",
+        "name": "Legend Coffee — Social Club",
+        "url": "https://legend-coffee-social-club.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/legend-site.jpg",
+        "description": "Independent concept for Legend Coffee on Jl. Abu Bakar Ali No. 24–26, Kotabaru. Nine sections use honey yellow, forest green, Bowlby One SC, rounded photo frames and a clubhouse composition. Six original generated visuals follow the official August 2026 menu; the hub supplies opening hours and address. Menu publication is not treated as a guarantee of current stock or prices.",
+        "highlights": [
+          "Kotabaru address; Sun–Fri 10:00–01:00 and Sat 10:00–02:00 (linktr.ee/coffeelegend)",
+          "Est. 2012, coffee, brewing methods, Platter, Legend Pizza and Wedang Uwuh (official August 2026 menu, pp. 1, 3, 6, 10–11, 15)",
+          "Social Club · nine sections · six original generated visuals · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -739,6 +763,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "43", // Lantai Bumi
+  "44", // Legend Coffee
   "41", // Silol Kopi & Eatery
   "42", // Kalluna Yogyakarta
   "39", // Tobys Estate Pakuwon Jogja
