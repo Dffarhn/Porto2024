@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "44 coffee shop sites, each with its own visual language.",
+    impact: "46 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -754,6 +754,30 @@ export const projects: Project[] = [
           "Social Club · nine sections · six original generated visuals · actual live hero screenshot"
         ]
       },
+      {
+        number: "45",
+        name: "Starbucks Pakuwon Jogja — Layers of a Cup",
+        url: "https://starbucks-layers-of-a-cup-jogja.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/starbucks-site.jpg",
+        description: "Independent concept for Starbucks, listed on GF by Pakuwon Mall Jogja. Nine sections use Manrope, evergreen, ivory, glass reflections and layered drink studies. Six original generated visuals interpret the national espresso catalog; the official heritage story supplies the 1971 Seattle origin. Branch hours, prices and stock are not assumed.",
+        highlights: [
+          "Pakuwon Mall Jogja, GF and mall address (pakuwonmalljogja.com/tenant/detail/starbucks)",
+          "1971 heritage and six espresso photo references (starbucks.co.id official heritage and beverage catalog)",
+          "Layers of a Cup · nine sections · six generated visuals · actual live hero screenshot",
+        ],
+      },
+      {
+        number: "46",
+        name: "J.CO Reserve Pakuwon Jogja — The Glaze Gallery",
+        url: "https://jco-glaze-gallery-jogja.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/jco-site.jpg",
+        description: "Independent concept for J.CO Reserve, listed on GF by Pakuwon Mall Jogja. Nine sections combine Dela Gothic One, apricot, pink, chocolate, a centered gallery hero and a receipt-shaped location panel. Six original generated visuals explore published J.CO coffee and donut references. National catalog information is kept separate from branch availability.",
+        highlights: [
+          "J.CO Reserve, Pakuwon Mall Jogja GF and mall address (official tenant directory)",
+          "Arabica and medium-roast brand story; Alcapone, Black Jack, Berry Spears and coffee names (jcodonuts.com official catalog)",
+          "The Glaze Gallery · nine sections · six generated visuals · actual live hero screenshot",
+        ],
+      },
     ],
   },
 ];
@@ -763,6 +787,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "45", // Starbucks — Layers of a Cup
+  "46", // J.CO Reserve — The Glaze Gallery
   "43", // Lantai Bumi
   "44", // Legend Coffee
   "41", // Silol Kopi & Eatery

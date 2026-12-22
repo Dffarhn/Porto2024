@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 44 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 44 landing page konsep, termasuk Lantai Bumi dan Legend Coffee dengan enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 46 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 46 landing page konsep, termasuk Starbucks dan J.CO Reserve Jogja dengan enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-21
+updated: 2026-12-22
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -150,12 +150,20 @@ links:
     href: "https://legend-coffee-social-club.d-raihan2004.chatgpt.site"
   - label: "Kanal resmi Legend Coffee"
     href: "https://linktr.ee/coffeelegend"
+  - label: "Konsep Starbucks Pakuwon Jogja — Layers of a Cup"
+    href: "https://starbucks-layers-of-a-cup-jogja.d-raihan2004.chatgpt.site"
+  - label: "Katalog espresso resmi Starbucks Indonesia"
+    href: "https://www.starbucks.co.id/collections/espresso-beverages"
+  - label: "Konsep J.CO Reserve Pakuwon Jogja — The Glaze Gallery"
+    href: "https://jco-glaze-gallery-jogja.d-raihan2004.chatgpt.site"
+  - label: "Cerita kopi resmi J.CO Indonesia"
+    href: "https://jcodonuts.com/id/in/coffee"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 44 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 46 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -260,3 +268,12 @@ Total seri menjadi **42 landing page konsep**. Kedua rilisan masing-masing memil
 [Legend Coffee — Social Club](https://legend-coffee-social-club.d-raihan2004.chatgpt.site) memakai kuning madu, hijau forest, Bowlby One SC, bingkai foto membulat, dan hero tiga bidang yang berpusat pada meja makanan. Sembilan section mencakup identitas, tahun 2012, kopi, metode seduh, platter, pizza, wedangan, kunjungan, serta FAQ. [Buku menu Agustus 2026](https://ugc.production.linktr.ee/c89be6b4-11e4-4975-b3e5-395c12cb41c4_Buku-Menu-Legend-Agustus-2026-compressed.pdf) menyediakan nama dan referensi visual. Alamat Kotabaru serta jam Minggu–Jumat 10.00–01.00 dan Sabtu 10.00–02.00 mengikuti [hub resmi Legend](https://linktr.ee/coffeelegend), bukan agregator. Informasi menu tidak diperlakukan sebagai jaminan harga atau stok hari ini.
 
 Total seri menjadi **44 landing page konsep**. Masing-masing rilisan baru memakai enam gambar generatif orisinal dengan alt text dan caption yang menjelaskan statusnya sebagai visual konsep, bukan dokumentasi tempat atau produk asli. Seluruh aset disimpan di repo bersama screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Foto referensi tidak diterbitkan ulang. Kedua halaman menyatakan konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi dengan kedai; tidak ada alur transaksi, pemesanan, atau reservasi.
+
+
+## Rilisan 22 Desember: lapisan cangkir dan galeri glaze
+
+[Starbucks Pakuwon Jogja — Layers of a Cup](https://starbucks-layers-of-a-cup-jogja.d-raihan2004.chatgpt.site) memakai Manrope, hijau evergreen, ivory, pantulan kaca, serta hero asimetris dengan studi minuman berlapis. Sembilan section mencakup identitas, cerita brand, ristretto, tekstur Flat White, dua aksen espresso, shaken espresso, indeks minuman, lokasi, serta sumber dan FAQ. [Our Heritage resmi](https://www.starbucks.co.id/pages/our-heritage) menjadi dasar cerita 1971 di Seattle dan inspirasi coffee bar Italia. Enam foto dalam [katalog espresso resmi](https://www.starbucks.co.id/collections/espresso-beverages) menjadi referensi kategori dan material, tanpa diterbitkan ulang. [Direktori Pakuwon Mall Jogja](https://pakuwonmalljogja.com/tenant/detail/starbucks) mencantumkan Starbucks pada GF.
+
+[J.CO Reserve Pakuwon Jogja — The Glaze Gallery](https://jco-glaze-gallery-jogja.d-raihan2004.chatgpt.site) menggunakan Dela Gothic One, aprikot, pink, cokelat, hero poster terpusat, galeri donat bertingkat, serta panel lokasi seperti kertas struk. Sembilan section mengikuti identitas, Alcapone, cerita kopi, hazelnut latte, dua warna donat, iced caramel, pilihan katalog, kunjungan, serta sumber dan FAQ. Dasar narasinya adalah [cerita kopi J.CO](https://jcodonuts.com/id/in/coffee), [katalog kopi](https://jcodonuts.com/id/in/menu/jcoffee), dan [katalog donat](https://jcodonuts.com/id/in/menu/donuts). [Direktori resmi mal](https://pakuwonmalljogja.com/tenant/detail/j-co-reserve) mencatat nama tenant J.CO Reserve pada GF. Katalog nasional tidak diperlakukan sebagai menu atau stok cabang yang sudah dikonfirmasi.
+
+Total seri kini **46 landing page konsep**. Masing-masing rilisan baru memakai enam gambar generatif orisinal yang dipasang langsung dan disimpan ke repo, disertai screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Alt text dan caption menyebut visual sebagai interpretasi kreatif, bukan dokumentasi tempat atau produk asli. Kedua halaman adalah konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi. Tidak ada alur transaksi; harga, stok, dan jam khusus cabang yang belum terverifikasi tidak ditambahkan.
