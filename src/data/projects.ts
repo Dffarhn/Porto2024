@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "46 coffee shop sites, each with its own visual language.",
+    impact: "48 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -778,6 +778,30 @@ export const projects: Project[] = [
           "The Glaze Gallery · nine sections · six generated visuals · actual live hero screenshot",
         ],
       },
+      {
+        number: "47",
+        name: "ARAH Coffee Tugu — Flavour Routes",
+        url: "https://arah-flavour-routes-jogja.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/arah-site.jpg",
+        description: "Independent concept for ARAHome Tugu at Jl. P. Mangkubumi No.24, listed in ARAH’s official directory. Nine sections use Unbounded, mint, vermilion and geometric studio compositions to explore the national Aero and ARAHbica catalog. Six original generated visuals are labeled as imagined servings; conflicting published hours, prices and local stock are not assumed.",
+        highlights: [
+          "ARAHome Tugu address and work/connect/rest positioning (arahcoffee.co.id/location)",
+          "Six primary product-photo references; Aero Berrycano, Pandancano, Peachcano and ARAHbica names (official product catalog)",
+          "Flavour Routes · nine sections · six original generated visuals · live hero screenshot",
+        ],
+      },
+      {
+        number: "48",
+        name: "Sapulu Coffee — The Veranda Letter",
+        url: "https://sapulu-veranda-letter-jogja.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/sapulu-site.jpg",
+        description: "Independent concept based on The Chendela & Sapulu Coffee owner publications, which describe a small veranda café at Panembahan Mangkurat 10, Kraton. Nine sections combine Gloock, burgundy, mint, framed architectural imagery and six original generated visuals. Coffee names and visual references are presented as archival material rather than claims about today’s menu, facilities or hours.",
+        highlights: [
+          "Owner-published veranda story and Kraton address (thechendela.wordpress.com/sapulu-coffee)",
+          "Six visual references from owner publications, including a dated March 2020 article; historical operating claims omitted",
+          "The Veranda Letter · nine sections · six original generated visuals · live hero screenshot",
+        ],
+      },
     ],
   },
 ];
@@ -787,6 +811,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "47", // ARAH Tugu — Flavour Routes
+  "48", // Sapulu — The Veranda Letter
   "45", // Starbucks — Layers of a Cup
   "46", // J.CO Reserve — The Glaze Gallery
   "43", // Lantai Bumi

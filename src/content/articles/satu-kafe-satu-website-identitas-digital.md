@@ -1,9 +1,9 @@
 ---
-title: "Satu Kafe, Satu Website: 46 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 46 landing page konsep, termasuk Starbucks dan J.CO Reserve Jogja dengan enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 48 Identitas Digital"
+description: "Seri 1 Coffee 1 Web merancang 48 landing page konsep, termasuk ARAH Tugu dan Sapulu dengan enam visual generatif orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-23
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
@@ -158,12 +158,20 @@ links:
     href: "https://jco-glaze-gallery-jogja.d-raihan2004.chatgpt.site"
   - label: "Cerita kopi resmi J.CO Indonesia"
     href: "https://jcodonuts.com/id/in/coffee"
+  - label: "Konsep ARAH Tugu — Flavour Routes"
+    href: "https://arah-flavour-routes-jogja.d-raihan2004.chatgpt.site"
+  - label: "Katalog resmi ARAH"
+    href: "https://arahcoffee.co.id/product"
+  - label: "Konsep Sapulu — The Veranda Letter"
+    href: "https://sapulu-veranda-letter-jogja.d-raihan2004.chatgpt.site"
+  - label: "Publikasi pemilik Sapulu"
+    href: "https://thechendela.wordpress.com/sapulu-coffee/"
 draft: false
 ---
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 46 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 48 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -277,3 +285,12 @@ Total seri menjadi **44 landing page konsep**. Masing-masing rilisan baru memaka
 [J.CO Reserve Pakuwon Jogja — The Glaze Gallery](https://jco-glaze-gallery-jogja.d-raihan2004.chatgpt.site) menggunakan Dela Gothic One, aprikot, pink, cokelat, hero poster terpusat, galeri donat bertingkat, serta panel lokasi seperti kertas struk. Sembilan section mengikuti identitas, Alcapone, cerita kopi, hazelnut latte, dua warna donat, iced caramel, pilihan katalog, kunjungan, serta sumber dan FAQ. Dasar narasinya adalah [cerita kopi J.CO](https://jcodonuts.com/id/in/coffee), [katalog kopi](https://jcodonuts.com/id/in/menu/jcoffee), dan [katalog donat](https://jcodonuts.com/id/in/menu/donuts). [Direktori resmi mal](https://pakuwonmalljogja.com/tenant/detail/j-co-reserve) mencatat nama tenant J.CO Reserve pada GF. Katalog nasional tidak diperlakukan sebagai menu atau stok cabang yang sudah dikonfirmasi.
 
 Total seri kini **46 landing page konsep**. Masing-masing rilisan baru memakai enam gambar generatif orisinal yang dipasang langsung dan disimpan ke repo, disertai screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Alt text dan caption menyebut visual sebagai interpretasi kreatif, bukan dokumentasi tempat atau produk asli. Kedua halaman adalah konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi. Tidak ada alur transaksi; harga, stok, dan jam khusus cabang yang belum terverifikasi tidak ditambahkan.
+
+
+## Rilisan 23 Desember: jalur rasa dan surat dari teras
+
+[ARAH Coffee Tugu — Flavour Routes](https://arah-flavour-routes-jogja.d-raihan2004.chatgpt.site) memakai Unbounded, mint, vermilion, komposisi geometris, hero tiga minuman, panorama pandan, dan diptych kopi susu bertingkat. Sembilan section bergerak dari identitas menuju gagasan ARAHome, tiga minuman Aero, ARAHbica, indeks katalog, lokasi, serta sumber dan FAQ. Nama serta bahan mengikuti [katalog resmi ARAH](https://arahcoffee.co.id/product); enam foto produknya diperiksa sebagai referensi. Alamat Mangkubumi No.24 merujuk [direktori ARAHome Tugu](https://arahcoffee.co.id/location). Beberapa versi halaman sumber menampilkan jam berbeda, sehingga konsep tidak mengasumsikan jam terkini. Katalog nasional bukan jaminan stok cabang.
+
+[Sapulu Coffee — The Veranda Letter](https://sapulu-veranda-letter-jogja.d-raihan2004.chatgpt.site) memilih Gloock, burgundy, mint, foto arsitektur imajiner dalam bingkai, serta alur seperti surat bergambar. Sembilan section mencakup identitas, cerita teras, nama kopi dalam arsip, meja pagi, material, studi minuman nonkopi, ambang pintu, alamat, serta sumber dan FAQ. Dasarnya adalah [halaman pemilik The Chendela & Sapulu Coffee](https://thechendela.wordpress.com/sapulu-coffee/) dan [publikasi 29 Maret 2020](https://thechendela.wordpress.com/2020/03/29/sapulu-coffee-yang-aesthetic/). Enam referensi foto menjadi arahan kategori serta material; harga, fasilitas, jam lama, dan layanan sarapan tidak dinyatakan sebagai informasi sekarang. Americano, Cappuccino, Kopi Wedang, serta Green tea ditempatkan dalam konteks publikasi arsip, bukan daftar menu terkini.
+
+Total seri kini **48 landing page konsep**. Masing-masing rilisan memiliki enam gambar generatif orisinal yang terpasang, dengan alt text dan caption yang jujur. Dua belas aset serta screenshot hero dari kedua Site live disimpan dalam repo untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Foto sumber tidak diterbitkan ulang. Halaman menyatakan konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi; tidak ada transaksi, reservasi, atau pembayaran. Rilisan sebelumnya tetap dipertahankan.
