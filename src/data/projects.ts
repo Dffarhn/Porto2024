@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "48 coffee shop sites, each with its own visual language.",
+    impact: "50 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -802,6 +802,30 @@ export const projects: Project[] = [
           "The Veranda Letter · nine sections · six original generated visuals · live hero screenshot",
         ],
       },
+      {
+        number: "49",
+        name: "Roaster and Bear — The Bear’s Table",
+        url: "https://roaster-bear-table-jogja.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/roaster-site.jpg",
+        description: "Independent concept for Roaster and Bear Restaurant at Mangkubumi No.52, Yogyakarta, using the location linked by its official hub. Nine sections explore its published coffee and food menu through Lilita One, cornflower blue, sculptural studio imagery and six original generated visuals. Imagined servings are labeled; current hours, prices and availability are not assumed.",
+        highlights: [
+          "Mangkubumi No.52 address (Location linked from linktr.ee/roasterandbear)",
+          "Six official photo references: Coffee Bear Latte, Avocado Coffee, Classic Affogato, Caffe Latte Ice, Burnt Cheese Tart and American Cheese Burger (linked RoBe 20 12 2026 menu, pp. 12, 26, 30, 32–33)",
+          "The Bear’s Table · nine sections · six original generated visuals · actual live hero screenshot",
+        ],
+      },
+      {
+        number: "50",
+        name: "ViaVia Jogja — Common Ground Atlas",
+        url: "https://viavia-common-ground-atlas-jogja.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/viavia-site.jpg",
+        description: "Independent concept for ViaVia Restaurant at Prawirotaman No.30, based on its official website, menu and FAQ. Nine sections connect its 1995 Jogja story, coffee, breakfast, bakery and art space through Anton, lime, petrol and an atlas-like masthead. Six original generated visuals depict imagined scenes; conflicting official hours are disclosed and no transactions are offered.",
+        highlights: [
+          "Restaurant No.30 and separate Bakery No.32; 18 December 1995 Jogja opening and local art-space story (viaviajogja.com and official FAQ)",
+          "Six official visual references: three restaurant images and sourdough, artisan brown bun, pain au chocolat; coffee and food names (official website and restaurant menu)",
+          "Common Ground Atlas · nine sections · six original generated visuals · actual live hero screenshot",
+        ],
+      },
     ],
   },
 ];
@@ -811,6 +835,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "49", // Roaster and Bear — The Bear’s Table
+  "50", // ViaVia — Common Ground Atlas
   "47", // ARAH Tugu — Flavour Routes
   "48", // Sapulu — The Veranda Letter
   "45", // Starbucks — Layers of a Cup
