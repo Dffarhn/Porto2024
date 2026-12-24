@@ -1,15 +1,23 @@
 ---
-title: "Satu Kafe, Satu Website: 48 Identitas Digital"
-description: "Seri 1 Coffee 1 Web merancang 48 landing page konsep, termasuk ARAH Tugu dan Sapulu dengan enam visual generatif orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 50 Identitas Digital"
+description: "Seri 1 Coffee 1 Web mencapai 50 konsep, termasuk Roaster and Bear serta ViaVia Jogja dengan desain berbeda dan enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-23
+updated: 2026-12-24
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
 relatedProjects: ["1-coffee-1-web"]
 relatedArticles: ["mibebi-pos-kafe-operasional"]
 links:
+  - label: "Konsep Roaster and Bear — The Bear’s Table"
+    href: "https://roaster-bear-table-jogja.d-raihan2004.chatgpt.site"
+  - label: "Hub resmi Roaster and Bear"
+    href: "https://linktr.ee/roasterandbear"
+  - label: "Konsep ViaVia Jogja — Common Ground Atlas"
+    href: "https://viavia-common-ground-atlas-jogja.d-raihan2004.chatgpt.site"
+  - label: "Situs resmi ViaVia Jogja"
+    href: "https://viaviajogja.com/"
   - label: "Landing page AFTR Coffee Sagan"
     href: "https://aftr-coffee-sagan.d-raihan2004.chatgpt.site"
   - label: "Landing page First Lap Coffee"
@@ -171,7 +179,7 @@ draft: false
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 48 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 50 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -294,3 +302,12 @@ Total seri kini **46 landing page konsep**. Masing-masing rilisan baru memakai e
 [Sapulu Coffee — The Veranda Letter](https://sapulu-veranda-letter-jogja.d-raihan2004.chatgpt.site) memilih Gloock, burgundy, mint, foto arsitektur imajiner dalam bingkai, serta alur seperti surat bergambar. Sembilan section mencakup identitas, cerita teras, nama kopi dalam arsip, meja pagi, material, studi minuman nonkopi, ambang pintu, alamat, serta sumber dan FAQ. Dasarnya adalah [halaman pemilik The Chendela & Sapulu Coffee](https://thechendela.wordpress.com/sapulu-coffee/) dan [publikasi 29 Maret 2020](https://thechendela.wordpress.com/2020/03/29/sapulu-coffee-yang-aesthetic/). Enam referensi foto menjadi arahan kategori serta material; harga, fasilitas, jam lama, dan layanan sarapan tidak dinyatakan sebagai informasi sekarang. Americano, Cappuccino, Kopi Wedang, serta Green tea ditempatkan dalam konteks publikasi arsip, bukan daftar menu terkini.
 
 Total seri kini **48 landing page konsep**. Masing-masing rilisan memiliki enam gambar generatif orisinal yang terpasang, dengan alt text dan caption yang jujur. Dua belas aset serta screenshot hero dari kedua Site live disimpan dalam repo untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Foto sumber tidak diterbitkan ulang. Halaman menyatakan konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi; tidak ada transaksi, reservasi, atau pembayaran. Rilisan sebelumnya tetap dipertahankan.
+
+
+## Rilisan 24 Desember: meja beruang dan atlas pertemuan
+
+[Roaster and Bear — The Bear’s Table](https://roaster-bear-table-jogja.d-raihan2004.chatgpt.site) memakai Lilita One, biru cornflower, kuning, hero studio dengan latte berkarakter beruang, serta bidang foto bundar dan panorama makanan. Sembilan section mencakup identitas, karakter nama, Coffee Bear Latte, pasangan kopi, Avocado Coffee, burger, dessert, lokasi, serta sumber dan FAQ. Enam foto rujukan berasal dari [buku menu resmi RoBe 20 12 2026](https://drive.google.com/file/d/1iDCyThoWp3WY9C9ZWGBivXfTkhdhyuFD/view), yang ditautkan [hub kedai](https://linktr.ee/roasterandbear). Alamat Mangkubumi No.52 mengikuti lokasi pada hub tersebut; jam dan stok hari ini tidak diasumsikan.
+
+[ViaVia Jogja — Common Ground Atlas](https://viavia-common-ground-atlas-jogja.d-raihan2004.chatgpt.site) memilih Anton, lime, petrol, masthead besar, dan susunan foto seperti atlas meja bersama. Sembilan section mengikuti identitas, cerita 1995, kopi, breakfast, bakery, lintas rasa, seni, alamat, serta sumber dan FAQ. Cerita pembukaan Jogja pada 18 Desember 1995 dan ruang seniman lokal mengikuti [FAQ resmi](https://viaviajogja.com/about-viavia/); nama hidangan berasal dari [menu restoran](https://viaviajogja.com/viavia-restaurant-jogja/restaurant-menu/). Enam referensi visual restoran dan roti ditelusuri pada [situs resmi](https://viaviajogja.com/). Alamat restoran No.30 dibedakan dari bakery No.32. Jam yang berbeda antara isi utama dan footer dijelaskan, sehingga tidak diklaim sebagai jam pasti.
+
+Total seri kini **50 landing page konsep**. Kedua rilisan masing-masing memiliki enam gambar generatif orisinal yang diterapkan langsung, disimpan ke repo, serta diberi alt text dan caption sebagai visual imajiner. Screenshot hero dari kedua Site live juga disimpan untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Foto referensi tidak diterbitkan ulang. Setiap halaman menyatakan konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi; tidak ada pemesanan, pembayaran, atau reservasi.
