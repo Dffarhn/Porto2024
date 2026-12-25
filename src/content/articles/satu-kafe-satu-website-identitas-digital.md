@@ -1,15 +1,23 @@
 ---
-title: "Satu Kafe, Satu Website: 50 Identitas Digital"
-description: "Seri 1 Coffee 1 Web mencapai 50 konsep, termasuk Roaster and Bear serta ViaVia Jogja dengan desain berbeda dan enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 52 Identitas Digital"
+description: "Seri 1 Coffee 1 Web mencapai 52 konsep, termasuk Loko Café dan Point Coffee Malioboro dengan desain berbeda serta enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-24
+updated: 2026-12-25
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
 relatedProjects: ["1-coffee-1-web"]
 relatedArticles: ["mibebi-pos-kafe-operasional"]
 links:
+  - label: "Konsep Loko Café Malioboro — Peron Rasa"
+    href: "https://loko-peron-rasa-malioboro.d-raihan2004.chatgpt.site"
+  - label: "Sumber operator Loko Café Malioboro"
+    href: "https://www.reska.id/index.php/BeritaInformasi/berita/278"
+  - label: "Konsep Point Coffee Malioboro — City Pulse"
+    href: "https://point-city-pulse-malioboro.d-raihan2004.chatgpt.site"
+  - label: "Katalog resmi Point Coffee"
+    href: "https://pointcoffee.id/coffee-menu/"
   - label: "Konsep Roaster and Bear — The Bear’s Table"
     href: "https://roaster-bear-table-jogja.d-raihan2004.chatgpt.site"
   - label: "Hub resmi Roaster and Bear"
@@ -179,7 +187,7 @@ draft: false
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 50 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 52 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -311,3 +319,12 @@ Total seri kini **48 landing page konsep**. Masing-masing rilisan memiliki enam 
 [ViaVia Jogja — Common Ground Atlas](https://viavia-common-ground-atlas-jogja.d-raihan2004.chatgpt.site) memilih Anton, lime, petrol, masthead besar, dan susunan foto seperti atlas meja bersama. Sembilan section mengikuti identitas, cerita 1995, kopi, breakfast, bakery, lintas rasa, seni, alamat, serta sumber dan FAQ. Cerita pembukaan Jogja pada 18 Desember 1995 dan ruang seniman lokal mengikuti [FAQ resmi](https://viaviajogja.com/about-viavia/); nama hidangan berasal dari [menu restoran](https://viaviajogja.com/viavia-restaurant-jogja/restaurant-menu/). Enam referensi visual restoran dan roti ditelusuri pada [situs resmi](https://viaviajogja.com/). Alamat restoran No.30 dibedakan dari bakery No.32. Jam yang berbeda antara isi utama dan footer dijelaskan, sehingga tidak diklaim sebagai jam pasti.
 
 Total seri kini **50 landing page konsep**. Kedua rilisan masing-masing memiliki enam gambar generatif orisinal yang diterapkan langsung, disimpan ke repo, serta diberi alt text dan caption sebagai visual imajiner. Screenshot hero dari kedua Site live juga disimpan untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Foto referensi tidak diterbitkan ulang. Setiap halaman menyatakan konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi; tidak ada pemesanan, pembayaran, atau reservasi.
+
+
+## Rilisan 25 Desember: peron rasa dan denyut kota
+
+[Loko Café Malioboro — Peron Rasa](https://loko-peron-rasa-malioboro.d-raihan2004.chatgpt.site) memakai Oswald, petrol, amber, hero dekat rel, dan alur Medang–Madang–Jagongan. Sembilan section bergerak dari identitas dan cerita arsip menuju kopi, singkong, nasi goreng, sei, mi, kunjungan, serta sumber dan FAQ. Nama hidangan merujuk [publikasi operator 28 Maret 2026](https://www.reska.id/index.php/BeritaInformasi/berita/278); cerita peresmian 2018 dan metode seduh mengikuti [arsip 2019](https://www.reska.id/index.php/BeritaInformasi/berita/3), dengan konteks tanggal yang jelas. Gerai Malioboro dibedakan dari Tugu sesuai [direktori operator](https://www.reska.id/index.php/TentangKami/cafe). Jam terkini, resep, stok, dan harga tidak diasumsikan.
+
+[Point Coffee Malioboro — City Pulse](https://point-city-pulse-malioboro.d-raihan2004.chatgpt.site) memilih Bungee, magenta–turquoise, hero poster dengan foto di kiri, bidang mocha lebar, komposisi caramel bersudut, dan diptych kopi panas. Delapan section mencakup identitas, cerita brand, coffee jelly, mocha, caramel, dua kopi panas, lokasi, serta sumber dan FAQ. [Katalog nasional resmi](https://pointcoffee.id/coffee-menu/) menyediakan enam foto rujukan serta nama minuman; [halaman About](https://pointcoffee.id/about/) menjadi dasar milestone 2016 dan 2019. Point Malioboro tercatat sebagai TX20, Yogyakarta, pada baris21 halaman pertama [daftar outlet dari Bank Mandiri](https://www.bankmandiri.co.id/documents/20143/488301691/List%2BOutlet%2BPoint%2BCoffee.pdf/95e91063-4649-fe70-eefd-f81dee8fef3a?t=1775461025822). Katalog nasional tidak dijadikan jaminan stok gerai, dan detail alamat atau jam tanpa bukti khusus tidak ditambahkan.
+
+Total seri kini **52 landing page konsep**. Kedua rilisan masing-masing memakai enam gambar generatif orisinal yang terpasang dan disimpan ke repo, bersama screenshot hero dari kedua Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Alt text dan caption menjelaskan bahwa ruang, produk, dan penyajian merupakan visual imajiner. Foto referensi tidak diterbitkan ulang. Keduanya adalah konsep independen oleh Daffa Raihan, tidak resmi atau berafiliasi, tanpa pemesanan, pembayaran, maupun reservasi.
