@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "50 coffee shop sites, each with its own visual language.",
+    impact: "52 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -826,6 +826,30 @@ export const projects: Project[] = [
           "Common Ground Atlas · nine sections · six original generated visuals · actual live hero screenshot",
         ],
       },
+      {
+        number: "51",
+        name: "Loko Café Malioboro — Peron Rasa",
+        url: "https://loko-peron-rasa-malioboro.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/loko-site.jpg",
+        description: "Independent concept for Loko Café Malioboro, described by KAI Services near Tugu Station and Jalan Malioboro. Nine sections translate the operator’s Medang–Madang–Jagongan story and published food names into Oswald, dark petrol, amber light and a cinematic railway scene. Six original generated visuals are labeled as imagined scenes and servings; current hours, stock and prices are not assumed.",
+        highlights: [
+          "Malioboro near Tugu/Pasar Kembang; separate from Loko Café Tugu (reska.id operator directory and dated articles)",
+          "Six operator photo references; Singkong Goreng Boper, nasi goreng loko, Sei Sapi and Mie Godog Jawa (KAI Services, 28 March 2026); 2018 inauguration and brewing story (2019 archive)",
+          "Peron Rasa · nine sections · six original generated visuals · actual live hero screenshot",
+        ],
+      },
+      {
+        number: "52",
+        name: "Point Coffee Malioboro — City Pulse",
+        url: "https://point-city-pulse-malioboro.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/point-site.jpg",
+        description: "Independent concept for Point Malioboro, Yogyakarta, listed as TX20 in Bank Mandiri’s Point Coffee outlet document. Eight sections use Bungee, magenta, turquoise and graphic studio compositions to explore Point’s national coffee catalog and brand history. Six original generated visuals are labeled as imagined servings; exact street details, hours, prices and local menu availability are not assumed.",
+        highlights: [
+          "POINT MALIOBORO — YOGYAKARTA, TX20, row 21/page 1 (Bank Mandiri primary partner outlet PDF)",
+          "2016/2019 brand milestones and six distinct coffee photo references (pointcoffee.id official About and Coffee Series)",
+          "City Pulse · eight sections · six original generated visuals · actual live hero screenshot",
+        ],
+      },
     ],
   },
 ];
@@ -835,6 +859,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "51", // Loko Café Malioboro — Peron Rasa
+  "52", // Point Coffee Malioboro — City Pulse
   "49", // Roaster and Bear — The Bear’s Table
   "50", // ViaVia — Common Ground Atlas
   "47", // ARAH Tugu — Flavour Routes
