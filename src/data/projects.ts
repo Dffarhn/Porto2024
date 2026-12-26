@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "52 coffee shop sites, each with its own visual language.",
+    impact: "54 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -850,6 +850,30 @@ export const projects: Project[] = [
           "City Pulse · eight sections · six original generated visuals · actual live hero screenshot",
         ],
       },
+      {
+        number: "53",
+        name: "CBTL Plaza Ambarukmo — Violet Interval",
+        url: "https://cbtl-violet-interval.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/cbtl-site.jpg",
+        description: "Independent concept for The Coffee Bean & Tea Leaf Plaza Ambarukmo, listed by its Indonesian operator in Sleman. Nine sections combine STIX Two Text, plum, lavender, an arched still-life hero and staggered coffee, tea and bakery compositions. Six original generated visuals are labeled as concept images; national catalog examples do not imply branch availability.",
+        highlights: [
+          "Plaza Ambarukmo LG (2), Adisucipto No.80 and 10.00–22.00 WIB (cbtl.transfoodbeverage.com/lokasi branch listing)",
+          "1963 brand heritage, six official category photo references, Espresso, Hot Tea and croissant names (official Indonesian website and national catalogs)",
+          "Violet Interval · nine sections · six original generated visuals committed to repo · actual live hero screenshot",
+        ],
+      },
+      {
+        number: "54",
+        name: "TUKU Kotabaru — Etalase Tetangga",
+        url: "https://tuku-etalase-tetangga.d-raihan2004.chatgpt.site",
+        img: "/project/1coffe1web/tuku-site.jpg",
+        description: "Independent concept for TUKU Kotabaru, explicitly named in the brand’s official market-snack newsletter. Nine sections use Roboto Slab, green tile, dark wood, a wide countertop hero and a shelf-like national drinks catalog. Six original generated visuals depict imagined servings, objects and a studio set. Exact street details, hours, prices and local stock are not assumed.",
+        highlights: [
+          "Kotabaru market-snack story and Report Card Day at TUKU Jogja (tuku.coffee/en/newsletter); Cipete brand origin (official About)",
+          "Six official photo references from homepage, TOSERBAKU and Kotabaru newsletter; beverage names from national catalog, without branch-stock claims",
+          "Etalase Tetangga · nine sections · six original generated visuals committed to repo · actual live hero screenshot",
+        ],
+      },
     ],
   },
 ];
@@ -859,6 +883,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "53", // CBTL Plaza Ambarukmo — Violet Interval
+  "54", // TUKU Kotabaru — Etalase Tetangga
   "51", // Loko Café Malioboro — Peron Rasa
   "52", // Point Coffee Malioboro — City Pulse
   "49", // Roaster and Bear — The Bear’s Table
