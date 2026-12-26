@@ -1,15 +1,23 @@
 ---
-title: "Satu Kafe, Satu Website: 52 Identitas Digital"
-description: "Seri 1 Coffee 1 Web mencapai 52 konsep, termasuk Loko Café dan Point Coffee Malioboro dengan desain berbeda serta enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 54 Identitas Digital"
+description: "Seri 1 Coffee 1 Web mencapai 54 konsep, termasuk CBTL Ambarukmo dan TUKU Kotabaru dengan desain berbeda serta enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-25
+updated: 2026-12-26
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
 relatedProjects: ["1-coffee-1-web"]
 relatedArticles: ["mibebi-pos-kafe-operasional"]
 links:
+  - label: "Konsep CBTL Plaza Ambarukmo — Violet Interval"
+    href: "https://cbtl-violet-interval.d-raihan2004.chatgpt.site"
+  - label: "Lokasi resmi CBTL Indonesia"
+    href: "https://cbtl.transfoodbeverage.com/lokasi"
+  - label: "Konsep TUKU Kotabaru — Etalase Tetangga"
+    href: "https://tuku-etalase-tetangga.d-raihan2004.chatgpt.site"
+  - label: "Surat kabar resmi TUKU"
+    href: "https://www.tuku.coffee/en/newsletter"
   - label: "Konsep Loko Café Malioboro — Peron Rasa"
     href: "https://loko-peron-rasa-malioboro.d-raihan2004.chatgpt.site"
   - label: "Sumber operator Loko Café Malioboro"
@@ -187,7 +195,7 @@ draft: false
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 52 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 54 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -328,3 +336,12 @@ Total seri kini **50 landing page konsep**. Kedua rilisan masing-masing memiliki
 [Point Coffee Malioboro — City Pulse](https://point-city-pulse-malioboro.d-raihan2004.chatgpt.site) memilih Bungee, magenta–turquoise, hero poster dengan foto di kiri, bidang mocha lebar, komposisi caramel bersudut, dan diptych kopi panas. Delapan section mencakup identitas, cerita brand, coffee jelly, mocha, caramel, dua kopi panas, lokasi, serta sumber dan FAQ. [Katalog nasional resmi](https://pointcoffee.id/coffee-menu/) menyediakan enam foto rujukan serta nama minuman; [halaman About](https://pointcoffee.id/about/) menjadi dasar milestone 2016 dan 2019. Point Malioboro tercatat sebagai TX20, Yogyakarta, pada baris21 halaman pertama [daftar outlet dari Bank Mandiri](https://www.bankmandiri.co.id/documents/20143/488301691/List%2BOutlet%2BPoint%2BCoffee.pdf/95e91063-4649-fe70-eefd-f81dee8fef3a?t=1775461025822). Katalog nasional tidak dijadikan jaminan stok gerai, dan detail alamat atau jam tanpa bukti khusus tidak ditambahkan.
 
 Total seri kini **52 landing page konsep**. Kedua rilisan masing-masing memakai enam gambar generatif orisinal yang terpasang dan disimpan ke repo, bersama screenshot hero dari kedua Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Alt text dan caption menjelaskan bahwa ruang, produk, dan penyajian merupakan visual imajiner. Foto referensi tidak diterbitkan ulang. Keduanya adalah konsep independen oleh Daffa Raihan, tidak resmi atau berafiliasi, tanpa pemesanan, pembayaran, maupun reservasi.
+
+
+## Rilisan 26 Desember: jeda ungu dan etalase tetangga
+
+[CBTL Plaza Ambarukmo — Violet Interval](https://cbtl-violet-interval.d-raihan2004.chatgpt.site) memakai STIX Two Text, plum, lavender, hero foto berbentuk lengkung, dan ritme still life yang bergantian. Sembilan section bergerak dari identitas menuju warisan 1963, kopi dan teh, indeks minuman, bakery, studi muffin serta cake, kategori katalog, kunjungan, dan FAQ; sumber resmi berada di penutup. [Situs operator Indonesia](https://cbtl.transfoodbeverage.com/) menjadi dasar sejarah brand, sementara Espresso, Hot Tea, Affogato, serta contoh croissant merujuk [katalog minuman](https://cbtl.transfoodbeverage.com/menu/beverage) dan [bakery resmi](https://cbtl.transfoodbeverage.com/menu/bakery). [Daftar lokasi operator](https://cbtl.transfoodbeverage.com/lokasi) mencatat Plaza Ambarukmo LG (2), Adisucipto No.80, Sleman, dengan jam 10.00–22.00 WIB. Katalog nasional tidak dianggap sebagai stok cabang.
+
+[TUKU Kotabaru — Etalase Tetangga](https://tuku-etalase-tetangga.d-raihan2004.chatgpt.site) memilih Roboto Slab, hijau ubin, kayu gelap, foto lebar seperti meja etalase, dan katalog minuman berbentuk rak. Sembilan section mencakup identitas, awal brand di Cipete, nama minuman nasional, cerita jajanan pasar Kotabaru, studi benda, budaya bertetangga, set studio imajiner, orientasi Kotabaru, dan FAQ; sumber resmi berada di penutup. [Surat kabar resmi](https://www.tuku.coffee/en/newsletter) secara eksplisit memuat cerita jajanan pasar di TUKU Kotabaru serta Report Card Day at TUKU Jogja. Nama Kopi Susu Tetangga, Mini KST, KST Nabati, dan lainnya mengikuti [katalog nasional](https://www.tuku.coffee/id). Cerita komunitas ditempatkan sebagai arsip, bukan jadwal acara. Alamat bernomor dan jam buka tidak ditambahkan karena belum terverifikasi dari sumber operator yang diperiksa.
+
+Total seri menjadi **54 landing page konsep**. Kedua rilisan masing-masing memiliki enam gambar generatif orisinal yang terpasang dan disimpan ke repo. Dua screenshot hero diambil dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Alt text dan caption menerangkan bahwa gambar bukan foto kedai, produk, atau merchandise asli. Foto referensi tidak diterbitkan ulang. Seluruh halaman menyatakan konsep independen oleh Daffa Raihan, bukan resmi atau berafiliasi, tanpa pemesanan, reservasi, maupun pembayaran.
