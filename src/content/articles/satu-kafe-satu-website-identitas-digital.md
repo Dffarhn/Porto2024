@@ -1,15 +1,23 @@
 ---
-title: "Satu Kafe, Satu Website: 54 Identitas Digital"
-description: "Seri 1 Coffee 1 Web mencapai 54 konsep, termasuk CBTL Ambarukmo dan TUKU Kotabaru dengan desain berbeda serta enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 56 Identitas Digital"
+description: "Seri 1 Coffee 1 Web mencapai 56 konsep, termasuk Tujuan dan Filosofi Kopi Palagan dengan desain berbeda serta enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-26
+updated: 2026-12-27
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
 relatedProjects: ["1-coffee-1-web"]
 relatedArticles: ["mibebi-pos-kafe-operasional"]
 links:
+  - label: "Konsep Tujuan — Mosaic Table"
+    href: "https://tujuan-mosaic-table.d-raihan2004.chatgpt.site"
+  - label: "Hub resmi Tujuan"
+    href: "https://linktr.ee/tujuan.id"
+  - label: "Konsep Filosofi Kopi Palagan — Serambi Cerita"
+    href: "https://filosofi-serambi-cerita.d-raihan2004.chatgpt.site"
+  - label: "Halaman resmi Filosofi Kopi Palagan"
+    href: "https://www.filosofikopi.id/kedai/filosofi-kopi-palagan"
   - label: "Konsep CBTL Plaza Ambarukmo — Violet Interval"
     href: "https://cbtl-violet-interval.d-raihan2004.chatgpt.site"
   - label: "Lokasi resmi CBTL Indonesia"
@@ -195,7 +203,7 @@ draft: false
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 54 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 56 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -345,3 +353,12 @@ Total seri kini **52 landing page konsep**. Kedua rilisan masing-masing memakai 
 [TUKU Kotabaru — Etalase Tetangga](https://tuku-etalase-tetangga.d-raihan2004.chatgpt.site) memilih Roboto Slab, hijau ubin, kayu gelap, foto lebar seperti meja etalase, dan katalog minuman berbentuk rak. Sembilan section mencakup identitas, awal brand di Cipete, nama minuman nasional, cerita jajanan pasar Kotabaru, studi benda, budaya bertetangga, set studio imajiner, orientasi Kotabaru, dan FAQ; sumber resmi berada di penutup. [Surat kabar resmi](https://www.tuku.coffee/en/newsletter) secara eksplisit memuat cerita jajanan pasar di TUKU Kotabaru serta Report Card Day at TUKU Jogja. Nama Kopi Susu Tetangga, Mini KST, KST Nabati, dan lainnya mengikuti [katalog nasional](https://www.tuku.coffee/id). Cerita komunitas ditempatkan sebagai arsip, bukan jadwal acara. Alamat bernomor dan jam buka tidak ditambahkan karena belum terverifikasi dari sumber operator yang diperiksa.
 
 Total seri menjadi **54 landing page konsep**. Kedua rilisan masing-masing memiliki enam gambar generatif orisinal yang terpasang dan disimpan ke repo. Dua screenshot hero diambil dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Alt text dan caption menerangkan bahwa gambar bukan foto kedai, produk, atau merchandise asli. Foto referensi tidak diterbitkan ulang. Seluruh halaman menyatakan konsep independen oleh Daffa Raihan, bukan resmi atau berafiliasi, tanpa pemesanan, reservasi, maupun pembayaran.
+
+
+## Rilisan 27 Desember: meja mosaik dan serambi cerita
+
+[Tujuan — Mosaic Table](https://tujuan-mosaic-table.d-raihan2004.chatgpt.site) memakai Chivo, teal, terracotta, ochre, bidang mosaik, serta komposisi meja yang lebar. Sembilan section mencakup identitas, cerita brand, kopi, manual method, nasi goreng, pasta, minuman lokal, studi ruang, serta alamat dan FAQ; sumber berada di penutup. Alamat Tirtodipuran No.17C dan identitas cafe/multifunction space mengikuti [hub resmi Tujuan](https://linktr.ee/tujuan.id). Nama Tujuan Latte, V60, Nasi Goreng Pagi, Pesto Chicken Katsu, Wedang Uwuh dan lainnya berasal dari [menu yang ditautkan kedai](https://heyzine.com/flip-book/a75d561c53.html). Enam foto referensi ditelusuri pada [profil operator](https://drive.google.com/file/d/10I7PjOMw9IMXf7FaYYBajGr5qsmGcnIX/view), yang dibuat pada 2023 dan diunggah pada 2024. Jam lama, paket, harga, fasilitas dan agenda arsip tidak dianggap informasi operasional sekarang.
+
+[Filosofi Kopi Palagan — Serambi Cerita](https://filosofi-serambi-cerita.d-raihan2004.chatgpt.site) memilih Forum, powder blue, ink, bingkai arsitektural dan panorama paviliun imajiner. Delapan section bergerak dari identitas menuju cerita buku/film, joglo, percakapan di sekitar kopi, pekarangan, senja, alamat, dan FAQ. [Halaman resmi Palagan](https://www.filosofikopi.id/kedai/filosofi-kopi-palagan) menyediakan alamat Pandhawa No.001/17, Sleman, serta cerita joglo kayu jati dan kaitan dengan film kedua. [Sepenggal Kisah](https://www.filosofikopi.id/about-us) memberi konteks perjalanan dari buku Dee Lestari dan film 2015 menuju kedai pertama di Melawai; tahun itu tidak dijadikan tahun pembukaan Palagan. Enam foto dalam [direktori brand](https://www.filosofikopi.id/store-1), ditambah foto khusus Palagan, dipakai sebagai referensi komposisi dan material. Foto cabang lain tidak dijadikan bukti fasilitas Palagan. Menu dan jam yang belum terverifikasi tidak ditampilkan.
+
+Total seri menjadi **56 landing page konsep**. Masing-masing rilisan baru memiliki enam gambar generatif orisinal yang terpasang langsung dan disimpan ke repo, bersama dua screenshot hero dari Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Alt text dan caption menjelaskan bahwa ruang, benda, dan sajian bersifat imajinatif. Foto sumber serta adegan film tidak diterbitkan ulang. Keduanya adalah konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi, tanpa pemesanan, reservasi atau pembayaran.

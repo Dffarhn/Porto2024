@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "54 coffee shop sites, each with its own visual language.",
+    impact: "56 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -874,6 +874,30 @@ export const projects: Project[] = [
           "Etalase Tetangga · nine sections · six original generated visuals committed to repo · actual live hero screenshot",
         ],
       },
+      {
+        "number": "55",
+        "name": "Tujuan — Mosaic Table",
+        "url": "https://tujuan-mosaic-table.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/tujuan-site.jpg",
+        "description": "Independent concept for Tujuan Cafe at Tirtodipuran No.17C, Yogyakarta, based on its official hub, linked menu and archival profile. Nine sections use Chivo, teal, terracotta, ochre and tile-like compositions to explore coffee, manual methods, rice, pasta and local drinks. Six original generated visuals are labeled as imagined spaces and servings; old hours, packages and current stock are not assumed.",
+        "highlights": [
+          "Tirtodipuran No.17C and Cafe/Multifunction identity (linktr.ee/tujuan.id); six photo references from the operator-linked profile, created 2023/uploaded 2024",
+          "Coffee, Manual Method, Nasi Goreng, pasta, Wedang Uwuh and Sarsaparilla names (officially linked Heyzine menu); prices and current availability omitted",
+          "Mosaic Table · nine sections · six original generated visuals committed to repo · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "56",
+        "name": "Filosofi Kopi Palagan — Serambi Cerita",
+        "url": "https://filosofi-serambi-cerita.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/filosofi-site.jpg",
+        "description": "Independent concept for Filosofi Kopi Palagan at Pandhawa No.001/17, Sleman, listed on the official brand website. Eight sections translate its book-to-film story and teak-joglo setting through Forum, powder blue, ink and architectural compositions. Six original generated visuals depict imagined pavilions, objects and courtyards, with no film stills or claims about unverified menu items and opening hours.",
+        "highlights": [
+          "Palagan address, teak joglos, outdoor courtyard and connection to the second film (filosofikopi.id/kedai/filosofi-kopi-palagan)",
+          "Book/film/2015 Melawai origin from official About; six official brand photo references plus a Palagan-specific photo, without republishing or transferring other branches’ facilities",
+          "Serambi Cerita · eight sections · six original generated visuals committed to repo · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -883,6 +907,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "55", // Tujuan — Mosaic Table
+  "56", // Filosofi Kopi Palagan — Serambi Cerita
   "53", // CBTL Plaza Ambarukmo — Violet Interval
   "54", // TUKU Kotabaru — Etalase Tetangga
   "51", // Loko Café Malioboro — Peron Rasa
