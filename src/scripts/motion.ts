@@ -81,11 +81,14 @@ function countUp(el: HTMLElement) {
 /* ---------- scroll progress + nav state (also fine with reduced motion) ---------- */
 
 function initScrollProgress() {
+  // Set on the bar itself: a variable on <html> makes the browser restyle the whole page every frame.
+  const bar = document.querySelector<HTMLElement>(".scroll-progress");
+  if (!bar) return;
   let ticking = false;
   const update = () => {
     const max = root.scrollHeight - window.innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    root.style.setProperty("--scroll-progress", p.toFixed(4));
+    bar.style.setProperty("--scroll-progress", p.toFixed(4));
     ticking = false;
   };
   window.addEventListener(
@@ -206,6 +209,8 @@ function initParallax() {
   let ticking = false;
   const update = () => {
     const vh = window.innerHeight;
+    // Read every position first, then write, so the layout is only computed once per frame.
+    const moves: [HTMLElement, string][] = [];
     items.forEach((item) => {
       if (!item.visible && item.mode !== "scroll") return;
       let y: number;
@@ -216,7 +221,10 @@ function initParallax() {
         const offset = Math.max(-vh, Math.min(vh, rect.top + rect.height / 2 - vh / 2));
         y = -offset * item.speed;
       }
-      item.el.style.setProperty("--py", `${(y * scale).toFixed(1)}px`);
+      moves.push([item.el, `${(y * scale).toFixed(1)}px`]);
+    });
+    moves.forEach(([el, y]) => {
+      if (el.style.getPropertyValue("--py") !== y) el.style.setProperty("--py", y);
     });
     ticking = false;
   };
