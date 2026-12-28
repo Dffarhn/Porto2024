@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
+import AudienceScene from "./AudienceScene.astro";
 import { audiences, type AudienceSlug } from "@/data/audiences";
-import portrait from "../../assets/me.png";
 
 // What each card leads to: a short preview of the page behind it.
 const hints: Record<AudienceSlug, string> = {
@@ -27,41 +26,7 @@ const cards = order.map((slug) => audiences.find((audience) => audience.slug ===
               <span class="arrow" aria-hidden="true">↗</span>
             </span>
 
-            {audience.slug === "freelance" && (
-              <span class="window" aria-hidden="true">
-                <span class="dots"><i></i><i></i><i></i></span>
-                <span class="screen">
-                  <span class="side"><i></i><i></i><i></i><i></i></span>
-                  <span class="tiles"><i></i><i></i><i></i></span>
-                  <span class="bars">
-                    {[35, 55, 45, 70, 60, 100].map((height) => <i style={`height:${height}%`} />)}
-                  </span>
-                </span>
-              </span>
-            )}
-
-            {audience.slug === "hire" && (
-              <span class="profile" aria-hidden="true">
-                <Image class="photo" src={portrait} alt="" width={112} height={112} />
-                <span class="who">
-                  <b>Daffa Raihan</b>
-                  <small>Full-stack Developer</small>
-                  <span class="chips"><span>Golang</span><span>React</span><span>CI/CD</span></span>
-                </span>
-                <span class="tag">CV</span>
-              </span>
-            )}
-
-            {audience.slug === "research" && (
-              <svg class="graph" viewBox="0 0 130 42" aria-hidden="true" focusable="false">
-                <path d="M8 30 38 10 70 28 100 8 122 24M38 10H100" />
-                <circle cx="8" cy="30" r="4" />
-                <circle cx="38" cy="10" r="5" />
-                <circle class="focus" cx="70" cy="28" r="6" />
-                <circle cx="100" cy="8" r="4" />
-                <circle cx="122" cy="24" r="3" />
-              </svg>
-            )}
+            <span class="stage"><AudienceScene slug={audience.slug} /></span>
 
             <span class="copy">
               <strong>{audience.choice}</strong>
@@ -215,175 +180,19 @@ const cards = order.map((slug) => audiences.find((audience) => audience.slug ===
     color: inherit;
   }
 
-  /* Decorative mini app window on the featured card. */
-  .window {
-    display: block;
-    margin: 2rem -3.5rem 2.5rem 0;
-    padding: 1rem;
-    border-radius: 14px;
-    background: #161713;
-    rotate: -3deg;
-    transition: rotate 350ms var(--ease-out);
-  }
-
-  a.freelance:hover .window,
-  a.freelance:focus-visible .window {
-    rotate: 0deg;
-  }
-
-  .window i {
-    display: block;
-    background: #3a3b34;
-  }
-
-  .dots {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 1rem;
-  }
-
-  .dots i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-
-  .dots i:first-child {
-    background: var(--acid);
-  }
-
-  .screen {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    gap: 0.75rem 1rem;
-  }
-
-  .side {
-    display: grid;
-    grid-row: span 2;
-    align-content: start;
-    gap: 0.6rem;
-  }
-
-  .side i {
-    height: 8px;
-    border-radius: 4px;
-  }
-
-  .tiles {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  .tiles i {
-    height: 2.75rem;
-    border-radius: 8px;
-    background: #2a2b25;
-  }
-
-  .tiles i:first-child,
-  .bars i:last-child {
-    background: var(--acid);
-  }
-
-  .bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.5rem;
-    height: 5rem;
-  }
-
-  .bars i {
-    flex: 1;
-    border-radius: 3px 3px 0 0;
-  }
-
-  /* Decorative mini profile card on the hiring card. */
-  .profile {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 1.25rem 0 1.75rem;
-    padding: 1rem;
-    border-radius: 14px;
-    background: #f3f1ea;
-    color: #161713;
-    rotate: 2deg;
-    transition: rotate 350ms var(--ease-out);
-  }
-
-  a.hire:hover .profile,
-  a.hire:focus-visible .profile {
-    rotate: 0deg;
-  }
-
-  .profile :global(.photo) {
-    flex: none;
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 50%;
-    background: var(--acid);
-    object-fit: cover;
-    object-position: top;
-  }
-
-  .who {
+  /* Adegan 3D memakai lebar kartu penuh supaya kepingannya tidak terpotong. */
+  .stage {
     display: grid;
     flex: 1;
-    min-width: 0;
-    line-height: 1.3;
+    margin: 0 calc(clamp(1.25rem, 2.5vw, 2rem) * -1) 1rem;
   }
 
-  .who b {
-    font-weight: 500;
+  .stage :global(.audience-scene) {
+    min-height: 13rem;
   }
 
-  .who small {
-    font-size: 0.8rem;
-    color: #5c5d55;
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 0.5rem;
-  }
-
-  .chips span {
-    padding: 0.1rem 0.55rem;
-    border: 1px solid rgba(22, 23, 19, 0.25);
-    border-radius: 99px;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-  }
-
-  .tag {
-    align-self: flex-start;
-    padding: 0.15rem 0.5rem;
-    border-radius: 6px;
-    background: #161713;
-    color: #fff;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-  }
-
-  .graph {
-    width: 9rem;
-    height: auto;
-    margin: 0.75rem 0 1.25rem;
-    fill: var(--ink);
-  }
-
-  .graph path {
-    fill: none;
-    stroke: rgba(var(--text), 0.45);
-  }
-
-  .graph .focus {
-    fill: var(--signal);
+  .freelance .stage :global(.audience-scene) {
+    min-height: 19rem;
   }
 
   @media (max-width: 760px) {

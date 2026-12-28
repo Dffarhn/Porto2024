@@ -1,0 +1,45 @@
+---
+// Logo DR 3D yang menemani scroll. Hanya di layar lebar, karena butuh ruang kosong di samping judul.
+---
+
+<div class="scroll-logo" aria-hidden="true"></div>
+
+<style>
+  .scroll-logo {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 380px;
+    height: 380px;
+    z-index: 40;
+    display: none;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  @media (min-width: 1100px) {
+    .scroll-logo {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".scroll-logo");
+  const wide = window.matchMedia("(min-width: 1100px)");
+
+  // three.js baru diunduh di layar lebar, setelah halaman selesai dimuat.
+  function start() {
+    if (!root || !wide.matches) return;
+    wide.removeEventListener("change", start);
+    import("@/scripts/scroll-logo")
+      .then((module) => module.mount(root))
+      .catch(() => root.remove());
+  }
+
+  const idle = () => (window.requestIdleCallback ?? window.setTimeout)(start);
+  wide.addEventListener("change", start);
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
+</script>

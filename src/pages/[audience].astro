@@ -1,7 +1,9 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Navbar from "@/components/LandingPage/Navbar.astro";
+import AudienceScene from "@/components/LandingPage/AudienceScene.astro";
 import { audiences, type Audience } from "@/data/audiences";
+import { getProjectBySlug } from "@/data/projects";
 
 export function getStaticPaths() {
   return audiences.map((audience) => ({
@@ -34,6 +36,7 @@ const navLinks = [
       </nav>
 
       <header class="intro">
+        <div class="intro-copy">
         <h1 data-split>{audience.headline}</h1>
         <p data-reveal style="--i:3">{audience.lead}</p>
         {audience.heroLinks && (
@@ -51,6 +54,8 @@ const navLinks = [
             ))}
           </div>
         )}
+        </div>
+        <div class="intro-scene"><AudienceScene slug={audience.slug} eager /></div>
       </header>
 
       {audience.facts.length > 0 && (
@@ -70,7 +75,7 @@ const navLinks = [
           <div class="impact">
             {audience.impact.map((item) => (
               <p data-reveal>
-                <strong>{item.value}</strong>
+                <strong data-count>{item.value}</strong>
                 <span>{item.label}</span>
               </p>
             ))}
@@ -155,6 +160,9 @@ const navLinks = [
         <ul>
           {audience.proofs.map((proof) => (
             <li data-reveal>
+              {proof.project && getProjectBySlug(proof.project)?.img && (
+                <img class="shot" src={getProjectBySlug(proof.project)!.img} alt="" width="640" height="400" loading="lazy" decoding="async" />
+              )}
               <h3>{proof.title}</h3>
               <p>{proof.text}</p>
               {proof.project && (
@@ -259,12 +267,37 @@ const navLinks = [
   }
 
   .intro {
-    padding: clamp(2.5rem, 7vw, 5rem) 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+  }
+
+  /* Sedikit melewati batas kolom supaya adegannya terasa besar. */
+  .intro-scene {
+    margin-right: -4rem;
+  }
+
+  .intro-scene :global(.audience-scene) {
+    height: 27rem;
+  }
+
+  .shot {
+    width: calc(100% + 2.5rem);
+    height: auto;
+    max-width: none;
+    aspect-ratio: 16 / 10;
+    margin: -1.25rem -1.25rem 0.5rem;
+    border-bottom: 1px solid rgba(var(--border), 0.8);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    object-fit: cover;
+    object-position: top;
   }
 
   h1 {
     max-width: 15ch;
-    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-size: clamp(2.6rem, 5.4vw, 4.5rem);
     font-weight: 500;
     line-height: 0.98;
   }
@@ -572,7 +605,21 @@ const navLinks = [
     margin-top: 3.5rem;
   }
 
+  @media (max-width: 1240px) {
+    .intro-scene {
+      margin-right: 0;
+    }
+  }
+
   @media (max-width: 760px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .intro-scene :global(.audience-scene) {
+      height: 15rem;
+    }
+
     .rows li {
       grid-template-columns: 1fr;
       gap: 0.4rem;

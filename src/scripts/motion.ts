@@ -64,7 +64,7 @@ function countUp(el: HTMLElement) {
   if (!match) return;
   const [, prefix, numeric, suffix] = match;
   const target = parseFloat(numeric.replace(",", "."));
-  const decimals = numeric.includes(".") || numeric.includes(",") ? 1 : 0;
+  const decimals = numeric.split(/[.,]/)[1]?.length ?? 0;
   const duration = 1400;
   const start = performance.now();
 

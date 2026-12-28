@@ -1,0 +1,66 @@
+---
+// Adegan 3D per jenis pengunjung, plus peta di bagian Google Maps. Gambar diam selalu ada; di layar lebar diganti versi bergerak.
+import type { AudienceSlug } from "@/data/audiences";
+
+interface Props {
+  slug: AudienceSlug | "map";
+  /** Gambar di layar pertama halaman, jangan ditunda. */
+  eager?: boolean;
+}
+
+const { slug, eager = false } = Astro.props;
+const size = { freelance: [805, 519], hire: [898, 575], research: [760, 642], map: [724, 569] }[slug];
+---
+
+<span class="audience-scene" data-scene={slug} aria-hidden="true">
+  <img src={`/3d/${slug}.webp`} alt="" width={size[0]} height={size[1]} loading={eager ? "eager" : "lazy"} decoding="async" />
+  <canvas></canvas>
+</span>
+
+<style>
+  .audience-scene {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  img,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    box-sizing: border-box;
+    padding: 0.5rem 1.5rem;
+    object-fit: contain;
+  }
+
+  canvas,
+  .is-live img {
+    visibility: hidden;
+  }
+
+  .is-live canvas {
+    visibility: visible;
+  }
+</style>
+
+<script>
+  const roots = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
+  const allowed = window.matchMedia("(min-width: 1100px) and (prefers-reduced-motion: no-preference)");
+
+  // Diagram tiga peran dan angka di AboutPage.astro ikut digambar di sini, supaya cukup satu WebGL renderer.
+  // Disiapkan saat halaman sudah tenang, supaya tidak tersendat ketika pengunjung sampai di adegannya.
+  if (allowed.matches && roots.length) {
+    const start = () => {
+      import("@/scripts/audience-scenes").then((module) => module.mount(roots)).catch(() => {});
+    };
+    const idle = () => (window.requestIdleCallback ?? window.setTimeout)(start);
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+  }
+</script>

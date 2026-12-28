@@ -1,4 +1,0 @@
-# Kubus tiga lapis: UI (atas), API (tengah), database (bawah). Z = atas. Material akhir diatur di scroll-cube.ts.
-ui = rect2d(2.0, 2.0, r=0.22) | extrude2d(0.36, 0.92) | mat("ui", color=(0.85,0.85,0.83), roughness=0.3) | smooth()
-api = rect2d(2.0, 2.0, r=0.22) | extrude2d(-0.28, 0.28) | mat("api", color=(0.03,0.095,1.0), roughness=0.3) | smooth()
-db = rect2d(2.0, 2.0, r=0.22) | extrude2d(-0.92, -0.36) | mat("db", color=(0.01,0.01,0.012), roughness=0.3) | smooth()

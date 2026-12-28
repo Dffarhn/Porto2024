@@ -53,6 +53,8 @@ const stackGroups = [
       <figure class="route" data-reveal="fade" style="--i:2">
         <figcaption>One path · three roles</figcaption>
         <div class="route-canvas">
+          {/* Versi 3D untuk layar lebar (src/scripts/audience-scenes.ts); SVG di bawahnya tetap mengatur gerak. */}
+          <div class="route-scene" data-scene="roles" aria-hidden="true"><canvas></canvas></div>
           <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
             <g class="route-lines" fill="none" stroke-linecap="round">
               <path class="line line-trunk" pathLength="1" d="M14 150 H80" />
@@ -89,7 +91,10 @@ const stackGroups = [
           <article class="stat" data-reveal style={`--i:${index}`}>
             <a href={stat.href}>
               <i class="stat-arrow" aria-hidden="true">{stat.arrow}</i>
-              <strong data-count>{stat.value}</strong>
+              <span class="stat-number">
+                <strong data-count>{stat.value}</strong>
+                <span class="stat-scene" data-scene="number" data-text={stat.value} aria-hidden="true"><canvas></canvas></span>
+              </span>
               <span class="stat-label">{stat.label}</span>
               <span class="stat-note">{stat.note}</span>
             </a>
@@ -344,6 +349,20 @@ const stackGroups = [
     overflow: visible;
   }
 
+  .route-scene,
+  .route-scene canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* SVG hanya disembunyikan, karena animasinya dibaca oleh versi 3D. */
+  .route-scene.is-live + svg {
+    visibility: hidden;
+  }
+
   .route .line {
     stroke: rgba(242, 240, 232, 0.4);
     stroke-width: 1.5;
@@ -578,9 +597,35 @@ const stackGroups = [
 
   .stat-note { color: var(--on-dark-muted); }
 
+  .stat-number {
+    position: relative;
+    font-size: clamp(2.6rem, 5vw, 5rem);
+    line-height: 0.9;
+  }
+
+  /* Angka 3D menutupi angka biasa, yang tetap ada untuk pembaca layar. */
+  .stat-scene {
+    position: absolute;
+    left: -0.15em;
+    top: 50%;
+    height: 1.3em;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  .stat-scene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .stat-number:has(.is-live) strong {
+    opacity: 0;
+  }
+
   .stat strong {
     color: var(--on-dark);
-    font-size: clamp(2.6rem, 5vw, 5rem);
+    font-size: inherit;
     font-weight: 500;
     letter-spacing: -0.07em;
     line-height: 0.9;
