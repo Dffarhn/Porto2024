@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "56 coffee shop sites, each with its own visual language.",
+    impact: "58 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -898,6 +898,30 @@ export const projects: Project[] = [
           "Serambi Cerita · eight sections · six original generated visuals committed to repo · actual live hero screenshot"
         ]
       },
+      {
+        "number": "57",
+        "name": "Cafe Brick — Side Street Gazette",
+        "url": "https://cafe-brick-side-street.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/brick-site.jpg",
+        "description": "Independent archival concept for Cafe Brick in Sleman. Nine sections reinterpret the operator’s London-inspired origin, March 2017 opening and Damai No.8 address through Bitter, crimson, navy and an offset gazette composition. Six original generated images depict imagined architecture, objects and servings; historical operational details are not presented as current.",
+        "highlights": [
+          "London trip, March 2017 opening and Sleman address (PT Winangun Redja Lestari operator prospectus, archival era 2020)",
+          "Six distinct primary photo references from prospectus pp.1,9,14,20; no source photos republished or current menu/hours/facilities assumed",
+          "Side Street Gazette · nine sections · six original generated visuals committed to repo · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "58",
+        "name": "My Kopi-O! Yogyakarta — Rantang Rasa",
+        "url": "https://mykopio-rantang-rasa.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/mykopio-site.jpg",
+        "description": "Independent concept for My Kopi-O! Indonesian Bistro Yogyakarta at Candrakirana No.21, listed by its local hub. Nine sections translate the local Food Menu 2026 into turquoise, marigold, oxblood, Paytone One and playful tabletop compositions. Six original generated food images are clearly labeled as imagined servings; prices, current stock and unverified operating details are omitted.",
+        "highlights": [
+          "Candrakirana No.21, Terban (linktr.ee/mykopioyogyakarta); contemporary kopitiam inspiration (linked local Food Menu 2026, p.1)",
+          "Six distinct official menu photo references: Serikaya Butter Toast, Tempe Mendoan, Croissant Cheese Mayo, Nasi Lemak Ayam Rempah, Nasi Goreng Babat and Wonton Chili Oil (pp.3–5,8–9,18)",
+          "Rantang Rasa · nine sections · six original generated visuals committed to repo · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -907,6 +931,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "57", // Cafe Brick — Side Street Gazette
+  "58", // My Kopi-O! Yogyakarta — Rantang Rasa
   "55", // Tujuan — Mosaic Table
   "56", // Filosofi Kopi Palagan — Serambi Cerita
   "53", // CBTL Plaza Ambarukmo — Violet Interval
