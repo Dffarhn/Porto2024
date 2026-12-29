@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "58 coffee shop sites, each with its own visual language.",
+    impact: "60 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -922,6 +922,30 @@ export const projects: Project[] = [
           "Rantang Rasa · nine sections · six original generated visuals committed to repo · actual live hero screenshot"
         ]
       },
+      {
+        "number": "59",
+        "name": "Kopi Se-Indonesia JCM — Kain & Kopi",
+        "url": "https://ksi-kain-kopi-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/ksi-site.jpg",
+        "description": "Independent concept for Kopi Se-Indonesia JCM, a Jogja City Mall branch listed by the official brand hub. Nine sections explore its 2026 catalog through Prata, indigo, brass and original textile still lifes. All six generated images depict imagined servings and props; branch hours, floor, stock and sourcing are not assumed.",
+        "highlights": [
+          "JCM branch (linktr.ee/kopiseindonesia); mall address (jogjacitymall.com/floordir); since 2019 and drink categories (linked MENU KSI 2026 L2)",
+          "Six primary photo references: latte, pour-over, flavour coffee, Yakult, milkshake and tea, catalog physical pp.1–6; no source photos republished",
+          "Kain & Kopi · nine sections · six original generated images committed to repo · actual public Site hero screenshot"
+        ]
+      },
+      {
+        "number": "60",
+        "name": "Sepakat Coffee — Sela Spektrum",
+        "url": "https://sepakat-sela-spektrum.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/sepakat-site.jpg",
+        "description": "Independent concept for Sepakat Coffee in Ngropoh, Condongcatur, Sleman, using the address and catalog linked by the official local hub. Nine sections pair Sora, cobalt, mint and staggered drink portraits with six original generated food and drink images. Imagined styling is clearly labeled; hours, promotions, prices and facilities are not assumed.",
+        "highlights": [
+          "Wahid Hasyim No.187A, Ngropoh address (official MENU SEPAKAT 2026, pp.1/13, linked at linktr.ee/sepakat_coffee)",
+          "Six official photo references: Sunshine State, Love Story, Tupatma, Matcha Latte, Classic Cordon Bleu and Beef Bacoon Cheese Burger, menu pp.7–9",
+          "Sela Spektrum · nine sections · six original generated images committed to repo · actual public Site hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -931,6 +955,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "59", // Kopi Se-Indonesia JCM — Kain & Kopi
+  "60", // Sepakat Coffee — Sela Spektrum
   "57", // Cafe Brick — Side Street Gazette
   "58", // My Kopi-O! Yogyakarta — Rantang Rasa
   "55", // Tujuan — Mosaic Table
