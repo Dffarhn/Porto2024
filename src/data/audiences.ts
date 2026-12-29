@@ -1,3 +1,5 @@
+import { mailto } from "./contact";
+
 // One short landing page per kind of visitor (/hire, /freelance, /research) plus the chooser on
 // the homepage. Claims here must match src/data/projects.ts and src/data/llms-base.txt.
 
@@ -40,7 +42,7 @@ export interface Audience {
   faqs?: { q: string; a: string }[];
 }
 
-const linkedIn = "https://linkedin.com/in/dapdap";
+export const linkedIn = "https://linkedin.com/in/dapdap";
 
 export const audiences: Audience[] = [
   {
@@ -54,6 +56,7 @@ export const audiences: Audience[] = [
     lead: "Backend-focused software engineer working on production systems, APIs, business automation and applied AI. Open to remote roles only.",
     heroLinks: [
       { label: "Download CV", href: "/project/CV.pdf", download: true },
+      { label: "Email me ↗", href: mailto("Remote role") },
       { label: "View engineering work ↓", href: "#work" },
     ],
     facts: [
@@ -108,8 +111,8 @@ export const audiences: Audience[] = [
     cta: {
       title: "Have a remote role open?",
       text: "Send me the role and the stack. I will tell you honestly whether I fit.",
-      label: "Message me on LinkedIn",
-      href: linkedIn,
+      label: "Email me",
+      href: mailto("Remote role"),
     },
     secondary: { label: "Download CV", href: "/project/CV.pdf", download: true },
   },
@@ -123,7 +126,7 @@ export const audiences: Audience[] = [
     headline: "Your business deserves better software.",
     lead: "I help businesses, schools and organisations turn everyday problems into websites, custom applications and automation.",
     heroLinks: [
-      { label: "Discuss your project ↗", href: linkedIn },
+      { label: "Discuss your project ↗", href: mailto("New project") },
       { label: "See services ↓", href: "#services" },
     ],
     facts: [],
@@ -188,7 +191,7 @@ export const audiences: Audience[] = [
       title: "Start with a short discussion",
       text: "Describe what you need and when you need it. We agree on scope first, then on price.",
       label: "Discuss your project",
-      href: linkedIn,
+      href: mailto("New project"),
     },
   },
   {
@@ -202,6 +205,7 @@ export const audiences: Audience[] = [
     lead: "I am a Master's student in Informatics at Universitas Islam Indonesia. My work connects explainable AI with software that people can actually use.",
     heroLinks: [
       { label: "Download CV", href: "/project/CV.pdf", download: true },
+      { label: "Email me ↗", href: mailto("Research collaboration") },
       { label: "Explore research ↓", href: "#work" },
     ],
     facts: [
@@ -243,7 +247,7 @@ export const audiences: Audience[] = [
       title: "Working on a related question?",
       text: "Share your topic and what you are looking for: a co-author, a prototype or a data pipeline.",
       label: "Propose a collaboration",
-      href: linkedIn,
+      href: mailto("Research collaboration"),
     },
     secondary: { label: "Download CV", href: "/project/CV.pdf", download: true },
   },

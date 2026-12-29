@@ -1,8 +1,9 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Navbar from "@/components/LandingPage/Navbar.astro";
+import EmailLine from "@/components/LandingPage/EmailLine.astro";
 import AudienceScene from "@/components/LandingPage/AudienceScene.astro";
-import { audiences, type Audience } from "@/data/audiences";
+import { audiences, linkedIn, type Audience } from "@/data/audiences";
 import { getProjectBySlug } from "@/data/projects";
 
 export function getStaticPaths() {
@@ -15,8 +16,8 @@ export function getStaticPaths() {
 const { audience } = Astro.props as { audience: Audience };
 
 const navLinks = [
-  { href: "/#about", text: "Profile" },
   { href: "/#projects", text: "Work" },
+  { href: "/#about", text: "Profile" },
   { href: "/articles", text: "Articles" },
   { href: "/#contact", text: "Contact" },
 ];
@@ -206,11 +207,13 @@ const navLinks = [
         <div>
           <h2>{audience.cta.title}</h2>
           <p>{audience.cta.text}</p>
+          <EmailLine />
         </div>
         <div class="actions">
-          <a class="primary" href={audience.cta.href} target="_blank" rel="noopener noreferrer">
+          <a class="primary" href={audience.cta.href}>
             {audience.cta.label} ↗
           </a>
+          <a href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           {audience.secondary && (
             <a href={audience.secondary.href} download={audience.secondary.download}>
               {audience.secondary.label}
@@ -297,6 +300,7 @@ const navLinks = [
 
   h1 {
     max-width: 15ch;
+    text-wrap: balance;
     font-size: clamp(2.6rem, 5.4vw, 4.5rem);
     font-weight: 500;
     line-height: 0.98;
@@ -401,6 +405,8 @@ const navLinks = [
     color: var(--on-dark-muted);
   }
 
+  .cta :global(.email-line) { margin-top: 0.75rem; }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -485,7 +491,7 @@ const navLinks = [
   .impact strong {
     font-size: clamp(2.4rem, 5vw, 4rem);
     font-weight: 500;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.045em;
     line-height: 1;
   }
 

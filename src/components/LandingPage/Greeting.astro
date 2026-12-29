@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../../assets/me.png";
+import { mailto } from "@/data/contact";
 
 const socialLinks = [
   { href: "https://github.com/Dffarhn", label: "GitHub" },
@@ -53,7 +54,6 @@ const socialLinks = [
                 fetchpriority="high"
                 decoding="async"
               />
-              <span class="portrait-mark">DR.</span>
             </div>
           </div>
         </div>
@@ -66,6 +66,7 @@ const socialLinks = [
 
     <div class="hero-footer">
       <div class="hero-social">
+        <a href={mailto()}>Email ↗</a>
         {socialLinks.map((link) => (
           <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
         ))}
@@ -175,7 +176,7 @@ const socialLinks = [
   .hero-title {
     font-size: clamp(3.7rem, 7.3vw, 7.5rem);
     font-weight: 500;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.045em;
     line-height: 0.84;
     margin: 0;
     max-width: 10ch;
@@ -345,17 +346,6 @@ const socialLinks = [
     object-fit: cover;
     filter: saturate(0.75) contrast(1.05);
     display: block;
-  }
-
-  .portrait-mark {
-    position: absolute;
-    right: -0.15rem;
-    bottom: -0.7rem;
-    color: var(--acid);
-    font-size: clamp(2.8rem, 5vw, 5rem);
-    font-weight: 700;
-    letter-spacing: -0.08em;
-    line-height: 1;
   }
 
   .visual-note {

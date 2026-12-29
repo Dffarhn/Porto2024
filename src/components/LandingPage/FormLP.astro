@@ -1,4 +1,7 @@
 ---
+import EmailLine from "./EmailLine.astro";
+import { mailto } from "@/data/contact";
+
 const socialLinks = [
   { href: "https://github.com/Dffarhn", label: "GitHub" },
   { href: "https://linkedin.com/in/dapdap", label: "LinkedIn" },
@@ -13,7 +16,9 @@ const socialLinks = [
       <p class="availability"><span></span> Open to opportunities</p>
     </div>
 
-    <h2><span class="cta-line" data-split>Have a difficult problem?</span><br /><a data-reveal style="--i:4" href="https://linkedin.com/in/dapdap" target="_blank" rel="noopener noreferrer">Let’s build through it. <span>↗</span></a></h2>
+    <h2><span class="cta-line" data-split>Have a difficult problem?</span><br /><a data-reveal style="--i:4" href={mailto("Project inquiry")}>Let’s build through it. <span>↗</span></a></h2>
+
+    <div class="contact-email" data-reveal="fade"><EmailLine /></div>
 
     <slot />
 
@@ -71,13 +76,16 @@ const socialLinks = [
   }
 
   h2 {
-    margin: clamp(4rem, 10vw, 9rem) 0;
+    margin: clamp(4rem, 10vw, 9rem) 0 0;
     color: var(--on-dark);
     font-size: clamp(3rem, 7vw, 7.5rem);
     font-weight: 500;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
     line-height: 0.95;
   }
+
+  .contact-email { margin: 2rem 0 clamp(3.5rem, 7vw, 6.5rem); }
 
   h2 a {
     display: inline-flex;

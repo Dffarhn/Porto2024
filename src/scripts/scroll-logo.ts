@@ -7,8 +7,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { getStage, glossy } from "./stage";
 
-/** Bagian yang punya ruang kosong di kanan judulnya. Bagian lain memakai ukuran kecil di pojok. */
-const SECTIONS = ["about", "projects", "articles", "education", "contact"];
+/** Selain di hero, logo besar hanya muncul di kontak supaya tidak berulang. Sisanya kecil di pojok. */
+const SECTIONS = ["contact"];
 const BOX = 380; // sisi kanvas (px); logo selebar LOGO_FILL darinya
 const LOGO_FILL = 0.78;
 const MIN_GAP = 200;

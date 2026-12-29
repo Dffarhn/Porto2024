@@ -1,0 +1,66 @@
+---
+import { email, mailto } from "@/data/contact";
+// Address plus a copy button, for visitors without a mail app set up. Meant for dark surfaces.
+---
+
+<p class="email-line">
+  <a href={mailto()}>{email}</a>
+  <button type="button" data-copy={email}>Copy email</button>
+</p>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    const label = button.textContent;
+    let timer: number | undefined;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        button.textContent = "Copied";
+      } catch {
+        // Clipboard blocked: select the address so it can be copied by hand.
+        const address = button.previousElementSibling;
+        if (address) getSelection()?.selectAllChildren(address);
+        button.textContent = "Press Ctrl+C";
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (button.textContent = label), 2000);
+    });
+  });
+</script>
+
+<style>
+  .email-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    color: var(--on-dark);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  a:hover { color: var(--acid); }
+
+  button {
+    min-width: 7.5rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid rgba(242, 240, 232, 0.35);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  button:hover { border-color: var(--acid); color: var(--acid); }
+</style>
