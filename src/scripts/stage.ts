@@ -2,21 +2,24 @@
 // Bahan fisik three.js butuh beberapa detik untuk disiapkan kartu grafis pada kunjungan pertama, jadi
 // pantulannya dipanggang ke public/3d/gloss.webp: kiri = warna dasar, kanan = kilau.
 import {
-  Color, NeutralToneMapping, type PerspectiveCamera, type Scene, ShaderMaterial, SRGBColorSpace, TextureLoader, WebGLRenderer,
+  Color, NeutralToneMapping, type PerspectiveCamera, type Scene, ShaderMaterial, SRGBColorSpace, type Texture, TextureLoader, WebGLRenderer,
 } from "three";
 
 const shared = { gloss: { value: null as unknown } };
 
-/** Warna akhir = tint x warna titik (bila ada). glow 0..1 menuju warna rata tanpa bayangan. */
-export function glossy(tint: number | Color = 0xffffff, glow = 0) {
+/** Warna akhir = tint x warna titik x gambar (bila ada). glow 0..1 menuju warna rata tanpa bayangan. */
+export function glossy(tint: number | Color = 0xffffff, glow = 0, map?: Texture) {
   return new ShaderMaterial({
-    uniforms: { gloss: shared.gloss as { value: never }, tint: { value: new Color(tint) }, glow: { value: glow } },
+    defines: map ? { USE_PICTURE: "" } : {},
+    uniforms: { picture: { value: map ?? null }, gloss: shared.gloss as { value: never }, tint: { value: new Color(tint) }, glow: { value: glow } },
     vertexShader: `
       attribute vec3 color;
       varying vec3 vColor;
       varying vec3 vNormal;
       varying vec3 vView;
+      varying vec2 vPicture;
       void main() {
+        vPicture = uv;
         vec4 seen = modelViewMatrix * vec4(position, 1.0);
         vColor = color;
         vNormal = normalMatrix * normal;
@@ -30,6 +33,8 @@ export function glossy(tint: number | Color = 0xffffff, glow = 0) {
       varying vec3 vColor;
       varying vec3 vNormal;
       varying vec3 vView;
+      varying vec2 vPicture;
+      uniform sampler2D picture;
       void main() {
         vec3 view = normalize(vView);
         vec3 n = normalize(vNormal);
@@ -39,6 +44,9 @@ export function glossy(tint: number | Color = 0xffffff, glow = 0) {
         vec3 body = texture2D(gloss, vec2(uv.x * 0.5, uv.y)).rgb * 4.0;
         vec3 shine = texture2D(gloss, vec2(uv.x * 0.5 + 0.5, uv.y)).rgb * 4.0;
         vec3 base = tint * vColor;
+        #ifdef USE_PICTURE
+          base *= texture2D(picture, vPicture).rgb;
+        #endif
         gl_FragColor = vec4(mix(base * body + shine, base, glow), 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -65,6 +73,8 @@ export function getStage() {
     shared.gloss.value = map;
 
     const renderer = new WebGLRenderer({ alpha: true, antialias: true });
+    // Pemeriksaan error shader menahan halaman; nyalakan lagi saat menulis shader baru.
+    renderer.debug.checkShaderErrors = import.meta.env.DEV;
     renderer.toneMapping = NeutralToneMapping;
     renderer.setScissorTest(true);
     const size = { width: 0, height: 0 };

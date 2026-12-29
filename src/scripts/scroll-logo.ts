@@ -99,6 +99,9 @@ export async function mount(root: HTMLElement) {
   };
   let area = locate();
   let page = document.documentElement.clientWidth;
+  // Ruang kosong di kanan isi halaman; logo kecil harus muat di situ supaya tidak menutupi teks.
+  const margin = () => page - (document.querySelector(".project-list")?.getBoundingClientRect().right ?? 0);
+  let gutter = margin();
   let hush = 0;
   let count = 0;
   let frame = 0;
@@ -123,12 +126,12 @@ export async function mount(root: HTMLElement) {
     const goal = dock && dock === best ? fit(dock) : 0;
     weight = reduced.matches ? goal : mix(weight, goal, 1 - Math.exp(-dt * 7));
 
-    const small = { x: page - 45, y: window.innerHeight - 112, width: 46 };
+    const small = { x: page - gutter / 2, y: window.innerHeight - 112, width: Math.min(46, gutter - 10) };
     const x = dock ? mix(small.x, dock.x, weight) : small.x;
     const y = dock ? mix(small.y, dock.y - window.scrollY, weight) : small.y;
     // Mengecil lebih dulu dan meredup di tengah jalan, supaya tidak menimpa teks saat berpindah.
     const corner = small.y + window.scrollY;
-    const blocked = area && area.top < corner + 40 && area.bottom > corner - 40 ? 1 : 0;
+    const blocked = gutter < 44 || (area && area.top < corner + 40 && area.bottom > corner - 40) ? 1 : 0;
     hush = reduced.matches ? blocked : mix(hush, blocked, 1 - Math.exp(-dt * 7));
     root.style.opacity = String((1 - 2.8 * weight * (1 - weight)) * (1 - hush * (1 - weight)));
     const width = dock ? mix(small.width, dock.width, weight ** 4) : small.width;
@@ -157,6 +160,7 @@ export async function mount(root: HTMLElement) {
     docks = measure();
     area = locate();
     page = document.documentElement.clientWidth;
+    gutter = margin();
     dock = docks[index];
     request();
   };

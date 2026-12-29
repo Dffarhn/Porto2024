@@ -1,28 +1,16 @@
 // Semua adegan 3D selain logo: kartu dan halaman pengunjung, diagram tiga peran, angka statistik, peta.
+// Adegan kartu proyek ada di project-scenes.ts.
 // Digambar oleh renderer bersama di stage.ts, lalu disalin ke kanvas 2D masing-masing.
 import {
-  BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, CylinderGeometry, DirectionalLight,
-  ExtrudeGeometry, Group, IcosahedronGeometry, LatheGeometry, Mesh, MeshBasicMaterial, Object3D,
-  PerspectiveCamera, PlaneGeometry, Path, Quaternion, RingGeometry, Scene, Shape, ShapeGeometry, SphereGeometry,
-  SRGBColorSpace, Texture, TextureLoader, TorusGeometry, TubeGeometry, Vector3, Euler, Vector2,
+  BoxGeometry, CanvasTexture, CatmullRomCurve3, CylinderGeometry, ExtrudeGeometry, Euler, Group, IcosahedronGeometry,
+  LatheGeometry, Mesh, MeshBasicMaterial, Object3D, Path, PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry,
+  Scene, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector2, Vector3,
 } from "three";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import digitShapes from "@/data/digit-shapes.json";
+import { barista, cashier, deployer, scanner } from "./project-scenes";
+import { type Act, BLUE, clamp, ease, gloss, graphite, paint, picture, PURPLE, slab, texture } from "./scene-kit";
 import { getStage, glossy } from "./stage";
-
-interface Act {
-  object: Object3D;
-  /** Lebar dan tinggi yang harus muat di kanvas. */
-  size: [number, number];
-  /** Jarak tambahan kamera; 0 bila ukurannya harus pas dengan kanvas. */
-  margin?: number;
-  update: (time: number) => void;
-}
-
-const BLUE = new Color(0x2f9fe0);
-const PURPLE = new Color(0x9a3fc0);
-const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
-const ease = (v: number) => (v < 0.5 ? 4 * v ** 3 : 1 - (2 - 2 * v) ** 3 / 2);
 
 /** Angka acak yang selalu sama, supaya susunan tidak berubah tiap kunjungan. */
 function seeded(seed: number) {
@@ -30,58 +18,6 @@ function seeded(seed: number) {
     seed = (seed * 16807) % 2147483647;
     return seed / 2147483647;
   };
-}
-
-// Bahan yang sama dengan logo DR.
-const gloss = glossy();
-const graphite = glossy(0x1b1d22);
-
-function paint(geometry: BufferGeometry, width: number) {
-  const position = geometry.getAttribute("position");
-  const colors = new Float32Array(position.count * 3);
-  const color = new Color();
-  for (let i = 0; i < position.count; i++) {
-    color.lerpColors(BLUE, PURPLE, clamp(position.getX(i) / width + 0.5)).toArray(colors, i * 3);
-  }
-  geometry.setAttribute("color", new BufferAttribute(colors, 3));
-  return geometry;
-}
-
-function roundedRect(w: number, h: number, r: number) {
-  const s = new Shape();
-  const x = w / 2;
-  const y = h / 2;
-  s.moveTo(-x + r, -y).lineTo(x - r, -y).quadraticCurveTo(x, -y, x, -y + r).lineTo(x, y - r)
-    .quadraticCurveTo(x, y, x - r, y).lineTo(-x + r, y).quadraticCurveTo(-x, y, -x, y - r).lineTo(-x, -y + r)
-    .quadraticCurveTo(-x, -y, -x + r, -y);
-  return s;
-}
-
-/** Lempeng bersudut bulat, berpusat di nol, menghadap +z. */
-function slab(w: number, h: number, d: number, r: number, material = gloss) {
-  const bevel = Math.min(d * 0.3, 0.03);
-  const shape = roundedRect(w - bevel * 2, h - bevel * 2, r);
-  const raw = new ExtrudeGeometry(shape, {
-    depth: d - bevel * 2, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 10,
-  }).translate(0, 0, -d / 2 + bevel);
-  const geometry = toCreasedNormals(raw, 0.6);
-  return new Mesh(material === gloss ? paint(geometry, w) : geometry, material);
-}
-
-/** Gambar datar bersudut bulat. */
-function picture(w: number, h: number, r: number, map: Texture) {
-  const geometry = new ShapeGeometry(roundedRect(w, h, r), 10);
-  const position = geometry.getAttribute("position");
-  const uv = geometry.getAttribute("uv");
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, position.getX(i) / w + 0.5, position.getY(i) / h + 0.5);
-  return new Mesh(geometry, new MeshBasicMaterial({ map, toneMapped: false }));
-}
-
-async function texture(url: string) {
-  const map = await new TextureLoader().loadAsync(url);
-  map.colorSpace = SRGBColorSpace;
-  map.anisotropy = 8;
-  return map;
 }
 
 function keyboard() {
@@ -596,6 +532,7 @@ function roles(_aspect: number, stage: HTMLElement): Act {
 
 const acts: Record<string, (aspect: number, root: HTMLElement) => Act | Promise<Act>> = {
   freelance: clients, hire: companies, research: researchers, roles, number: digits, map,
+  mibebi: cashier, imuii: deployer, halalmate: scanner, coffee: barista,
 };
 
 export async function mount(roots: HTMLElement[]) {

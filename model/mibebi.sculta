@@ -1,0 +1,12 @@
+# Mesin kasir Mibebi, dari logonya. x = lebar, y = tinggi, z = depan.
+# Warna akhir, layar, kartu dan struk diatur di src/scripts/project-scenes.ts menurut nama bahannya.
+def plat(w, h, r, a, b, e, x=0, y=0) = loft([(a, rect2d(w-2*e, h-2*e, r=r-e, at=(x,y))), (a+0.3*e, rect2d(w-0.6*e, h-0.6*e, r=r-0.3*e, at=(x,y))), (a+e, rect2d(w, h, r=r, at=(x,y))), (b-e, rect2d(w, h, r=r, at=(x,y))), (b-0.3*e, rect2d(w-0.6*e, h-0.6*e, r=r-0.3*e, at=(x,y))), (b, rect2d(w-2*e, h-2*e, r=r-e, at=(x,y)))]) | rot(90,0,0)
+badan = plat(2.3, 2.95, 0.3, -0.5, 0.42, 0.08, 0, -0.45) | mat("kuning", color=(0.93,0.46,0.01))
+kepala = plat(1.95, 1.55, 0.26, -0.42, 0.56, 0.08, 0, 1.18) | mat("kuning", color=(0.93,0.46,0.01))
+tombol = plat(0.4, 1.15, 0.12, -0.28, 0.2, 0.05, 1.17, -0.05) | mat("oranye", color=(0.8,0.3,0.01))
+bingkai = plat(1.62, 1.12, 0.17, 0.5, 0.63, 0.03, 0, 1.2) | mat("hitam", color=(0.02,0.02,0.03))
+mulut = plat(1.5, 0.24, 0.11, 0.36, 0.49, 0.03, 0, -1.32) | mat("hitam", color=(0.02,0.02,0.03))
+pelat = plat(1.56, 0.98, 0.18, 0.36, 0.5, 0.03, 0, -0.32) | mat("krem", color=(1,0.95,0.86))
+huruf_m = tube([(-0.52,-0.58,0.52),(-0.52,-0.12,0.52)], r=0.088) | add(tube(bezier([(-0.52,-0.3,0.52),(-0.52,-0.02,0.52),(-0.18,-0.02,0.52),(-0.18,-0.3,0.52)], segs=16) + [(-0.18,-0.58,0.52)], r=0.088)) | add(tube(bezier([(-0.18,-0.3,0.52),(-0.18,-0.02,0.52),(0.16,-0.02,0.52),(0.16,-0.3,0.52)], segs=16) + [(0.16,-0.58,0.52)], r=0.088)) | rot(90,0,0) | mat("merah", color=(0.76,0.02,0.03))
+huruf_i = tube([(0.47,-0.58,0.52),(0.47,-0.14,0.52)], r=0.088) | rot(90,0,0) | mat("merah", color=(0.76,0.02,0.03))
+titik_i = sphere(0.105, segs=24, at=(0.47,-0.53,0.08)) | mat("merah", color=(0.76,0.02,0.03))

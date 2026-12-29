@@ -1,8 +1,16 @@
 ---
 import { spotlightProjects, moreProjects, allTags, seriesProjects } from "@/data/projects";
 import { demos } from "@/data/demos";
+import AudienceScene from "./AudienceScene.astro";
 
 const INITIAL_VISIBLE = 6;
+
+/** Proyek yang kartunya memakai adegan 3D, dengan warna latarnya. Screenshot-nya tetap ada di halaman proyek. */
+const scenes: Record<string, { slug: "imuii" | "mibebi" | "halalmate"; background: string }> = {
+  imuii: { slug: "imuii", background: "linear-gradient(135deg, #10131c, #1f2a44)" },
+  mibebi: { slug: "mibebi", background: "linear-gradient(135deg, #1d140b, #43240d)" },
+  halalmate: { slug: "halalmate", background: "linear-gradient(135deg, #0b1720, #0f3a3a)" },
+};
 
 const series = seriesProjects[0];
 const coffeeSites = series?.coffeeSites ?? [];
@@ -23,7 +31,11 @@ const previewSites = coffeeSites.slice(0, 3);
       {spotlightProjects.map((project, index) => (
         <article class="project" style={`--project-accent: rgb(${project.accent})`}>
           <a class="project-media" data-wipe={index % 2 === 1 ? "right" : ""} data-follow href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`}>
-            {project.img ? (
+            {scenes[project.slug] ? (
+              <div class="project-scene" style={`background: ${scenes[project.slug].background}`}>
+                <AudienceScene slug={scenes[project.slug].slug} />
+              </div>
+            ) : project.img ? (
               <img data-parallax-img="0.07" src={project.img} alt={`Preview of ${project.title}`} loading="lazy" decoding="async" />
             ) : (
               <div class="project-placeholder">{project.initials}</div>
@@ -105,7 +117,10 @@ const previewSites = coffeeSites.slice(0, 3);
             <p class="coffee-count" data-reveal style="--i:1">{coffeeSites.length} places · {coffeeSites.length} visual languages</p>
             <h2 data-split style="--sd:100ms">One coffee.<br /><em>One website.</em></h2>
           </div>
-          <p class="coffee-copy" data-reveal style="--i:4">{series.shortDescription}</p>
+          <div class="coffee-aside" data-reveal style="--i:4">
+            <div class="coffee-scene"><AudienceScene slug="coffee" /></div>
+            <p class="coffee-copy">{series.shortDescription}</p>
+          </div>
         </header>
 
         <a class="coffee-gallery" href={`/projects/${series.slug}`} aria-label="Explore the One Coffee One Web series">
@@ -221,6 +236,18 @@ const previewSites = coffeeSites.slice(0, 3);
     object-fit: cover;
     object-position: top center;
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-scene {
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-scene :global(.audience-scene) {
+    height: 100%;
+  }
+
+  .project-scene :global(img) {
+    padding: 0;
   }
 
   .project-media:hover img {
@@ -559,6 +586,7 @@ const previewSites = coffeeSites.slice(0, 3);
   }
 
   .coffee-heading {
+    grid-template-columns: minmax(110px, 0.2fr) 1fr minmax(0, 0.85fr);
     align-items: start;
   }
 
@@ -575,9 +603,20 @@ const previewSites = coffeeSites.slice(0, 3);
     color: rgba(22, 23, 19, 0.65);
   }
 
+  .coffee-scene {
+    aspect-ratio: 1000 / 680;
+  }
+
+  .coffee-scene :global(.audience-scene) {
+    height: 100%;
+  }
+
+  .coffee-scene :global(img) {
+    padding: 0;
+  }
+
   .coffee-copy {
-    margin: 0;
-    align-self: end;
+    margin: 1rem 0 0;
     font-size: 1rem;
     line-height: 1.6;
     color: rgba(22, 23, 19, 0.7);

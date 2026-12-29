@@ -1,0 +1,11 @@
+# Mesin deploy IMUII: tiga modul server dengan logo M timbul di atasnya. Depan = -y, atas = z.
+# Lampu, kubus proyek dan jendela aplikasi digambar di src/scripts/project-scenes.ts.
+def modul(z) = loft([(z, rect2d(3.36, 2.36, r=0.22)), (z+0.02, rect2d(3.45, 2.45, r=0.265)), (z+0.07, rect2d(3.5, 2.5, r=0.29)), (z+0.55, rect2d(3.5, 2.5, r=0.29)), (z+0.6, rect2d(3.45, 2.45, r=0.265)), (z+0.62, rect2d(3.36, 2.36, r=0.22))])
+modul_1 = modul(-1.55) | mat("grafit", color=(0.05,0.06,0.09))
+modul_2 = modul(-0.69) | mat("grafit", color=(0.05,0.06,0.09))
+modul_3 = modul(0.17) | mat("grafit", color=(0.05,0.06,0.09))
+poros = box(2.9, 1.9, 2.0, at=(0,0,-0.35)) | mat("gelap", color=(0.01,0.01,0.02))
+ventilasi = box(0.07, 0.06, 0.3, at=[(x, -1.245, z) for (x,z) in [(0.72,-1.24),(0.89,-1.24),(1.06,-1.24),(0.72,-0.38),(0.89,-0.38),(1.06,-0.38),(0.72,0.48),(0.89,0.48),(1.06,0.48)]]) | mat("gelap", color=(0.01,0.01,0.02))
+cincin_a = arc_tube(center=(0,0,0), rx=0.84, rz=0.84, start=38, end=172, r=0.075) | rot(-90,0,0) | move(0,0,0.84) | mat("biru", color=(0.1,0.5,0.9))
+cincin_b = arc_tube(center=(0,0,0), rx=0.84, rz=0.84, start=215, end=352, r=0.075) | rot(-90,0,0) | move(0,0,0.84) | mat("biru", color=(0.1,0.5,0.9))
+huruf_m = tube([(-0.4,-0.36,0.85),(-0.4,0.34,0.85),(0,-0.08,0.85),(0.4,0.34,0.85),(0.4,-0.36,0.85)], r=0.09) | mat("biru", color=(0.1,0.5,0.9))

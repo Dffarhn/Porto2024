@@ -1,15 +1,15 @@
 ---
-// Adegan 3D per jenis pengunjung, plus peta di bagian Google Maps. Gambar diam selalu ada; di layar lebar diganti versi bergerak.
+// Adegan 3D per jenis pengunjung, peta di bagian Google Maps, dan kartu proyek. Gambar diam selalu ada; di layar lebar diganti versi bergerak.
 import type { AudienceSlug } from "@/data/audiences";
 
 interface Props {
-  slug: AudienceSlug | "map";
+  slug: AudienceSlug | "map" | "imuii" | "mibebi" | "halalmate" | "coffee";
   /** Gambar di layar pertama halaman, jangan ditunda. */
   eager?: boolean;
 }
 
 const { slug, eager = false } = Astro.props;
-const size = { freelance: [805, 519], hire: [898, 575], research: [760, 642], map: [724, 569] }[slug];
+const size = { freelance: [805, 519], hire: [898, 575], research: [760, 642], map: [724, 569], imuii: [1000, 625], mibebi: [1000, 625], halalmate: [1000, 625], coffee: [1000, 680] }[slug];
 ---
 
 <span class="audience-scene" data-scene={slug} aria-hidden="true">
