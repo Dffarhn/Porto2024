@@ -1,15 +1,23 @@
 ---
-title: "Satu Kafe, Satu Website: 60 Identitas Digital"
-description: "Seri 1 Coffee 1 Web mencapai 60 konsep, termasuk Kopi Se-Indonesia JCM dan Sepakat Coffee dengan desain berbeda serta enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 62 Identitas Digital"
+description: "Seri 1 Coffee 1 Web mencapai 62 konsep, termasuk Le Travail Laksda dan Kopi Ketjil dengan desain berbeda serta enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-29
+updated: 2026-12-30
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
 relatedProjects: ["1-coffee-1-web"]
 relatedArticles: ["mibebi-pos-kafe-operasional"]
 links:
+  - label: "Konsep Le Travail Laksda — Oblique Objects"
+    href: "https://letravail-oblique-objects-jogja.d-raihan2004.chatgpt.site"
+  - label: "Hub resmi Le Travail dan E-Menu"
+    href: "https://linktr.ee/letravail"
+  - label: "Konsep Kopi Ketjil — Ketjil, Banyak Cerita"
+    href: "https://ketjil-banyak-cerita-jogja.d-raihan2004.chatgpt.site"
+  - label: "Galeri menu resmi Kopi Ketjil"
+    href: "https://www.kopiketjil.com/gallery/menu"
   - label: "Konsep Kopi Se-Indonesia JCM — Kain & Kopi"
     href: "https://ksi-kain-kopi-jogja.d-raihan2004.chatgpt.site"
   - label: "Hub resmi Kopi Se-Indonesia dan katalog 2026"
@@ -219,7 +227,7 @@ draft: false
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 60 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 62 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -396,3 +404,12 @@ Total seri menjadi **58 landing page konsep**. Masing-masing rilisan baru memili
 [Sepakat Coffee — Sela Spektrum](https://sepakat-sela-spektrum.d-raihan2004.chatgpt.site) memilih Sora, cobalt, silver, mint, dua potret minuman berlengkung dengan tinggi berselang, blok warna, serta panorama makanan. Sembilan section mencakup identitas, indeks kopi, pasangan Sunshine State dan Love Story, Tupatma, Matcha Latte, Classic Cordon Bleu, Beef Bacoon Cheese Burger, lokasi, serta sumber dan FAQ. [Hub resmi Sepakat](https://linktr.ee/sepakat_coffee) menautkan [MENU SEPAKAT 2026](https://drive.google.com/file/d/1V5K3m0EqPL6mcByP8ZiO-bzkAgL-R6Fx/view?usp=sharing). Halaman 7–9 menyediakan enam foto referensi berbeda tersebut, halaman 5–6 memuat nama dan komposisi kopi, sedangkan halaman 1/13 mencantumkan Jl. Wahid Hasyim No.187A, dn. Ngropoh, Condongcatur, Sleman. Jendela promo dalam dokumen tidak dianggap jam buka. Harga, promo, fasilitas, dan stok terkini tidak diasumsikan.
 
 Total seri menjadi **60 landing page konsep**. Dua rilisan ini masing-masing memakai enam gambar generatif orisinal yang diterapkan langsung dan disimpan ke repo, ditambah screenshot hero dari Site publik untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Caption dan alt text menyebut sajian serta properti sebagai visual imajiner. Foto sumber tidak diterbitkan ulang. Keduanya adalah konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi dengan kedai, tanpa alur pemesanan, reservasi, atau pembayaran.
+
+
+## Rilisan 30 Desember: sudut objek dan cerita ketjil
+
+[Le Travail Laksda — Oblique Objects](https://letravail-oblique-objects-jogja.d-raihan2004.chatgpt.site) menggunakan Anybody, charcoal, aluminium, tangerine, potongan gambar miring, dan pergantian komposisi benda. Sembilan section bergerak dari identitas menuju spektrum menu, Oslo, Yoja, Dirty Latte, White Cookie, cold brew, Laksda, serta sumber dan FAQ. [Hub resmi Le Travail](https://linktr.ee/letravail) menautkan [E-Menu enam halaman](https://drive.google.com/file/d/10WdeJUT2mz09j9AcfRrIUBNCsNDZNnVw/view?usp=drivesdk) serta pin Laksda Store. Pin tersebut menampilkan Laksda Adisucipto No.19, Demangan, Gondokusuman, Kota Yogyakarta. Enam foto referensi terpisah adalah Espresso, Oslo, Yoja pada halaman 2, Dirty Latte pada halaman 3, serta White Cookie dan Cold Brew Grape pada halaman 6. PDF bermetadata Februari 2026; nama dan deskripsi katalog tidak dianggap jaminan harga atau stok terkini. Jam buka dan fasilitas tidak ditetapkan.
+
+[Kopi Ketjil — Ketjil, Banyak Cerita](https://ketjil-banyak-cerita-jogja.d-raihan2004.chatgpt.site) memilih Yeseva One, Plus Jakarta Sans, gamboge, berry, hero dua sajian berselang, cangkir bundar, dan properti kertas. Sembilan section mencakup identitas, cerita nama, Americano, kopi susu jelly, pandan green tea, lapis legit, ragam meja, informasi Jogja, serta sumber dan FAQ. [Cerita resmi brand](https://www.kopiketjil.com/about-us/background/) menyebut langkah awal pada 2010, peluncuran pada 2014, makna biji kecil bernilai besar, serta roaster di Jogjakarta. Enam foto pada [galeri resmi](https://www.kopiketjil.com/gallery/menu) menjadi rujukan: Americano, Avocado Coffee, Iced Kopi Susu Jelly, Pandan Green Tea, Avocado Toast, dan Lapis Legit. Resep, topping, porsi, dan stok tidak disimpulkan dari foto. [Daftar outlet Indonesia saat riset](https://www.kopiketjil.com/outlets/list/1) menyebut Jogja-Pop up Store dengan keterangan **Address to be announced**; alamat lama, pin peta, jam buka, dan klaim operasional pop-up tidak diterbitkan sebagai informasi terkini.
+
+Total seri menjadi **62 landing page konsep**. Masing-masing rilisan baru memiliki enam gambar generatif orisinal yang sudah dipasang pada Site dan disimpan ke repo, bersama screenshot hero dari kedua URL publik untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Caption dan alt text menjelaskan status gambar sebagai sajian imajiner. Foto sumber tidak diterbitkan ulang. Kedua halaman adalah konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi dengan kedai, tanpa alur pemesanan, reservasi, atau pembayaran.

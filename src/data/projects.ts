@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "60 coffee shop sites, each with its own visual language.",
+    impact: "62 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -946,6 +946,30 @@ export const projects: Project[] = [
           "Sela Spektrum · nine sections · six original generated images committed to repo · actual public Site hero screenshot"
         ]
       },
+      {
+        "number": "61",
+        "name": "Le Travail Laksda — Oblique Objects",
+        "url": "https://letravail-oblique-objects-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/letravail-site.jpg",
+        "description": "Independent concept for Le Travail Laksda in Demangan, Yogyakarta, using the E-Menu and Laksda pin linked by its official hub. Nine sections pair Anybody typography, charcoal, silver, tangerine and oblique still lifes with published coffee descriptions. Six original generated visuals are explicitly imagined; hours, prices, current stock and facilities are not assumed.",
+        "highlights": [
+          "Laksda Store and linked E-Menu (linktr.ee/letravail); Laksda Adisucipto No.19, Demangan address (operator-linked Maps pin)",
+          "Six primary photo references: Espresso, Oslo, Yoja, Dirty Latte, White Cookie and Cold Brew Grape (official linked menu, physical pp.2,3,6; PDF metadata February 2026)",
+          "Oblique Objects · nine sections · six original generated visuals committed to repo · actual live hero screenshot"
+        ]
+      },
+      {
+        "number": "62",
+        "name": "Kopi Ketjil — Ketjil, Banyak Cerita",
+        "url": "https://ketjil-banyak-cerita-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/ketjil-site.jpg",
+        "description": "Independent concept for the Jogjakarta-origin Kopi Ketjil brand, whose current official list names a Jogja pop-up with its address still to be announced. Nine sections combine Yeseva One, gamboge, berry, paper-sculpture still lifes and six original generated visuals. Brand history and menu names follow official pages; old addresses, hours, recipes and Jogja stock are not assumed.",
+        "highlights": [
+          "Small coffee meaning, 2010 steps and 2014 launch, Jogjakarta roasters (kopiketjil.com/about-us/background); Jogja-Pop up Store address TBA (current official Indonesia outlet list)",
+          "Six distinct official gallery references: Americano, Avocado Coffee, Iced Kopi Susu Jelly, Pandan Green Tea, Avocado Toast and Lapis Legit (kopiketjil.com/gallery/menu)",
+          "Ketjil, Banyak Cerita · nine sections · six original generated visuals committed to repo · actual live hero screenshot"
+        ]
+      },
     ],
   },
 ];
@@ -955,6 +979,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "61", // Le Travail Laksda — Oblique Objects
+  "62", // Kopi Ketjil — Ketjil, Banyak Cerita
   "59", // Kopi Se-Indonesia JCM — Kain & Kopi
   "60", // Sepakat Coffee — Sela Spektrum
   "57", // Cafe Brick — Side Street Gazette
