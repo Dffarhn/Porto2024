@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "62 coffee shop sites, each with its own visual language.",
+    impact: "64 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -970,6 +970,30 @@ export const projects: Project[] = [
           "Ketjil, Banyak Cerita · nine sections · six original generated visuals committed to repo · actual live hero screenshot"
         ]
       },
+      {
+        "number": "63",
+        "name": "Piyama Café — Table Notes",
+        "url": "https://piyama-table-notes-20261231.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/piyama-site.jpg",
+        "description": "Independent concept for Piyama Café at Kotta GO Yogyakarta, Jl. Pangeran Diponegoro No.87, following the operator’s introduction and food/drink menus. Nine sections combine Bodoni Moda, pine green, terracotta, pink, an arched table still life and staggered food compositions. Six original generated visuals are labeled as imagined; published hours are attributed and current availability is not assumed.",
+        "highlights": [
+          "Kotta GO operator: location, breakfast 06.00–10.00 and à la carte 11.00–22.00 (kottahotels.com/yogyakarta/piyama-cafe/); selected menu descriptions from official food and beverage pages",
+          "Six primary photo references: two introduction photos, three gallery photos and Cireng Kotta photo (official operator pages; exact URLs in docs/coffee-research/2026-12-31.md)",
+          "Table Notes · nine sections · six original generated images committed to repo · screenshot of actual public Site hero"
+        ]
+      },
+      {
+        "number": "64",
+        "name": "Sebelas Coffee Monjali — Jurnal Sepanjang Hari",
+        "url": "https://sebelas-monjali-after-hours-20261231.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/sebelas-monjali-site.jpg",
+        "description": "Independent concept for Sebelas Coffee Rumah Monjali at Jl. Monjali No.111, Sinduadi, Sleman. Nine sections use Barlow Condensed, acid-paper editorial fields, a panoramic spotlight hero and six original generated studies. The official hub lists Monjali and 24-hour hours; the company profile supplies 2018. Archived can imagery is clearly historical, without current-stock or facility claims.",
+        "highlights": [
+          "Monjali and published 24-hour hours (linktr.ee/sebelascoffee); 2018 and primary address (official company LinkedIn); Monjali No.111 corroborated by BCA partner page dated October 2026",
+          "Six primary visual references: five photos and one brand identity graphic from the official Buffer page, company profile and BCA partner banner; expired promotion is not presented as active",
+          "Jurnal Sepanjang Hari · nine sections · six original generated images committed to repo · actual live hero screenshot; old Sites remain unchanged"
+        ]
+      },
     ],
   },
 ];
@@ -979,6 +1003,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "63", // Piyama Café — Table Notes
+  "64", // Sebelas Coffee Monjali — Jurnal Sepanjang Hari
   "61", // Le Travail Laksda — Oblique Objects
   "62", // Kopi Ketjil — Ketjil, Banyak Cerita
   "59", // Kopi Se-Indonesia JCM — Kain & Kopi
