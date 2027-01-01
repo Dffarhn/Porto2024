@@ -1,15 +1,23 @@
 ---
-title: "Satu Kafe, Satu Website: 64 Identitas Digital"
-description: "Seri 1 Coffee 1 Web mencapai 64 konsep, termasuk Piyama Café dan Sebelas Monjali dengan sembilan section serta enam visual orisinal per rilisan."
+title: "Satu Kafe, Satu Website: 66 Identitas Digital"
+description: "Seri 1 Coffee 1 Web mencapai 66 konsep, termasuk Nest Giwangan dan Punika Deli dengan sembilan section serta enam visual orisinal per rilisan."
 lang: id
 date: 2026-12-07
-updated: 2026-12-31
+updated: 2027-01-01
 tags: ["Web Design", "Coffee Shop", "Brand Storytelling", "UX"]
 cover: "/articles/satu-kafe-satu-website-identitas-digital.webp"
 coverAlt: "Pemilik dan barista kafe meninjau beberapa konsep landing page yang berbeda di sebuah laptop."
 relatedProjects: ["1-coffee-1-web"]
 relatedArticles: ["mibebi-pos-kafe-operasional"]
 links:
+  - label: "Konsep Nest Giwangan — Ring of Gathering"
+    href: "https://nest-ring-of-gathering-jogja.d-raihan2004.chatgpt.site"
+  - label: "Hub resmi Nest dan menu 2026"
+    href: "https://linktr.ee/nestcoffeendonuts"
+  - label: "Konsep Punika Deli — Deli Cabinet"
+    href: "https://punika-deli-cabinet-jogja.d-raihan2004.chatgpt.site"
+  - label: "Operator resmi Punika Deli"
+    href: "https://www.royalambarrukmo.com/a-royal-culinary-experience-awaits/punika-deli/"
   - label: "Konsep Piyama Café — Table Notes"
     href: "https://piyama-table-notes-20261231.d-raihan2004.chatgpt.site"
   - label: "Operator resmi Piyama Café"
@@ -235,7 +243,7 @@ draft: false
 
 Banyak kedai kopi memakai website untuk menjawab pertanyaan sederhana: lokasinya di mana, buka sampai jam berapa, dan apa yang bisa dipesan? Informasi itu penting, tetapi sebuah halaman juga dapat membantu pengunjung membayangkan suasana tempat sebelum mereka datang. Di situlah identitas sebuah kedai perlu terasa, bukan hanya tercantum.
 
-**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 64 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
+**[1 Coffee 1 Web](/projects/1-coffee-1-web)** adalah seri desain yang membuat satu landing page untuk setiap kedai kopi. Catatan proyek kini mencakup 66 landing page konsep dengan bahasa visual masing-masing. Semua halaman yang dirilis adalah konsep portfolio independen, bukan kanal resmi atau situs yang berafiliasi dengan kedai.
 
 ## Karakter tempat menjadi bahan desain
 
@@ -430,3 +438,12 @@ Total seri menjadi **62 landing page konsep**. Masing-masing rilisan baru memili
 [Sebelas Coffee Monjali — Jurnal Sepanjang Hari](https://sebelas-monjali-after-hours-20261231.d-raihan2004.chatgpt.site) memilih Barlow Condensed, bidang acid-paper yang terang, kontras hitam, hero panorama bersorot, dan studi benda. Sembilan section mengikuti identitas, lokasi Monjali, aktivitas, tahun pendirian, iced latte, cerita biji dan manusia, arsip kaleng, jam pada hub, serta sumber. [Hub resmi](https://linktr.ee/sebelascoffee) mencantumkan Monjali dan informasi 24 jam; [profil perusahaan](https://id.linkedin.com/company/sebelas-coffee) memuat 2018 serta alamat utama. [Halaman mitra BCA bertanggal Oktober 2026](https://promo.bca.co.id/en/all/2026/10/27/16/Sebelas-Coffee) turut mengonfirmasi Monjali No.111; promosi yang sudah berakhir tidak ditampilkan sebagai penawaran aktif. Lima foto dan satu identitas grafis dari kanal primer menjadi enam referensi visual. Arsip kaleng pada [halaman brand](https://sebelascoffee.start.page/) diperlakukan sebagai arsip, bukan bukti produk masih tersedia.
 
 Total seri menjadi **64 landing page konsep**. Masing-masing rilisan ini memiliki enam gambar generatif orisinal yang dipasang langsung dan disimpan di repo, bersama dua screenshot hero dari URL live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Caption serta alt text menjelaskan bahwa gambar merupakan sajian, benda, atau tokoh rekaan, bukan dokumentasi kedai dan produk asli. Foto referensi tidak diterbitkan ulang. Kedua Site adalah konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi, tanpa alur pemesanan, reservasi atau pembayaran. Rilisan sebelumnya dipertahankan.
+
+
+## Rilisan 1 Januari 2027: lingkaran pertemuan dan kabinet deli
+
+[Nest Coffee & Donuts Giwangan — Ring of Gathering](https://nest-ring-of-gathering-jogja.d-raihan2004.chatgpt.site) memakai Climate Crisis, Work Sans, fuchsia, cokelat pekat, biru muda, dan donat yang disusun seperti patung studio. Sembilan section bergerak dari identitas menuju donat, gagasan berkumpul, Putu, Orange Oasis, toast, indeks menu, Giwangan, serta sumber dan FAQ. [Hub resmi Nest](https://linktr.ee/nestcoffeendonuts) mencantumkan identitas by Seken Living, lokasi Giwangan di Ringroad Selatan dan jam 09.00–22.00. [NEW MENU NEST 2026 yang ditautkan hub](https://drive.google.com/file/d/1CgrDrAzgkfbRkyHzoYDmDKYsOIQ9iQu7/view) menjadi dasar gagasan A Place to Gather serta nama dan komposisi pilihan menu. Enam foto rujukan berbeda adalah komposisi toast halaman 5, tiga foto donat pada halaman 23, komposisi signature coffee halaman 28, serta komposisi mocktail halaman 31. Harga, stok dan detail yang tidak dinyatakan sumber tidak ditambahkan.
+
+[Punika Deli — Deli Cabinet](https://punika-deli-cabinet-jogja.d-raihan2004.chatgpt.site) memilih Marcellus, Public Sans, cobalt, silver, ivory, hero arsitektural, dan panel teks yang bergeser dari gambar. Sembilan section mengikuti identitas, cerita nama, kopi, sparkling lychee, deli, salad, burger, kunjungan, serta sumber dan FAQ. [Halaman operator Royal Ambarrukmo](https://www.royalambarrukmo.com/a-royal-culinary-experience-awaits/punika-deli/) menyediakan arti nama, kopi Jawa dan Sumatra, lokasi di depan lobi, alamat Laksda Adisutjipto No.81, serta jam yang dipublikasikan 07.30–00.00. [Punika Deli New Menu 2026](https://www.royalambarrukmo.com/wp-content/uploads/sites/130/2026/12/PUNIKA-DELI-NEW-MENU-2026.pdf) menyediakan nama dan bahan hidangan serta enam foto terpisah: salad dan light bites pada halaman digital 2, burger dan sandwich pada halaman 4, kopi dan sparkling ginger lychee pada halaman 6. Jam sarapan pada dokumen tidak dijadikan jam buka venue; ketersediaan hari ini tidak diasumsikan.
+
+Total seri menjadi **66 landing page konsep**. Masing-masing rilisan baru memiliki enam gambar generatif orisinal yang terpasang langsung dan disimpan ke repo, ditambah screenshot hero dari kedua Site live untuk kartu [proyek 1 Coffee 1 Web](/projects/1-coffee-1-web). Alt text dan caption menjelaskan bahwa sajian, ruang, properti, dan plating adalah visual konsep, bukan dokumentasi produk atau tempat sebenarnya. Foto referensi tidak diterbitkan ulang. Keduanya merupakan konsep independen oleh Daffa Raihan, bukan situs resmi dan tidak berafiliasi, tanpa pemesanan, reservasi, maupun pembayaran.

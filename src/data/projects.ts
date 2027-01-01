@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "64 coffee shop sites, each with its own visual language.",
+    impact: "66 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -994,6 +994,30 @@ export const projects: Project[] = [
           "Jurnal Sepanjang Hari · nine sections · six original generated images committed to repo · actual live hero screenshot; old Sites remain unchanged"
         ]
       },
+      {
+        "number": "65",
+        "name": "Nest Coffee & Donuts Giwangan — Ring of Gathering",
+        "url": "https://nest-ring-of-gathering-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/nest-site.jpg",
+        "description": "Independent concept for Nest Coffee & Donuts Giwangan on Jl. Ringroad Selatan, Yogyakarta, following the brand hub and its 2026 menu. Nine sections use Climate Crisis, fuchsia, cocoa, sky blue and sculptural donut compositions. Six original generated visuals are labeled as imagined; published hours are attributed and current stock is not assumed.",
+        "highlights": [
+          "Giwangan, by Seken Living and published 09.00–22.00 hours (linktr.ee/nestcoffeendonuts); A Place to Gather, selected menu names and ingredients (linked NEW MENU NEST 2026)",
+          "Six distinct primary photo references: toast composition p.5; Chocolate, Matcha Cheese and Almond photos p.23; signature coffee composition p.28; mocktail composition p.31 (exact source and positions in docs/coffee-research/2027-01-01.md)",
+          "Ring of Gathering · nine sections · six original generated images committed to repo · screenshot of the actual public Site hero"
+        ]
+      },
+      {
+        "number": "66",
+        "name": "Punika Deli — Deli Cabinet",
+        "url": "https://punika-deli-cabinet-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/punika-site.jpg",
+        "description": "Independent concept for Punika Deli at the front of Royal Ambarrukmo’s lobby, Jl. Laksda Adisutjipto No.81, Yogyakarta. Nine sections combine Marcellus, cobalt, silver, ivory, architectural still lifes and offset deli compositions. Six original generated visuals are explicitly imagined; name, coffee origins and selected menu descriptions follow the operator.",
+        "highlights": [
+          "Name meaning, Java/Sumatra coffee, lobby location and published 07.30–00.00 hours (royalambarrukmo.com official Punika page); menu names and ingredients (PUNIKA DELI NEW MENU 2026)",
+          "Six distinct primary photos: salad and light bites p.2, burger and sandwiches p.4, coffee and sparkling ginger lychee p.6 of the official menu; menu breakfast timing is not treated as venue opening time",
+          "Deli Cabinet · nine sections · six original generated images committed to repo · screenshot of the actual public Site hero"
+        ]
+      },
     ],
   },
 ];
@@ -1003,6 +1027,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "65", // Nest Coffee & Donuts Giwangan — Ring of Gathering
+  "66", // Punika Deli — Deli Cabinet
   "63", // Piyama Café — Table Notes
   "64", // Sebelas Coffee Monjali — Jurnal Sepanjang Hari
   "61", // Le Travail Laksda — Oblique Objects
