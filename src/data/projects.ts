@@ -305,7 +305,7 @@ export const projects: Project[] = [
       "Storytelling, typography, layout, and interaction tailored per brand",
     ],
     techStack: ["Landing pages", "Brand storytelling", "Custom visual language"],
-    impact: "66 coffee shop sites, each with its own visual language.",
+    impact: "68 coffee shop sites, each with its own visual language.",
     img: "/project/1coffe1web/udmitra.webp",
     direction:
       "1 Coffee 1 Web is not just rebuilding coffee shop websites. Every project tries to answer one question: if this coffee shop's character were translated into a website, how would it feel? That is why each project has a different visual language, typography, storytelling, layout, and interaction.",
@@ -1018,6 +1018,30 @@ export const projects: Project[] = [
           "Deli Cabinet · nine sections · six original generated images committed to repo · screenshot of the actual public Site hero"
         ]
       },
+      {
+        "number": "67",
+        "name": "Temu Kamu Yogyakarta — Pita Pertemuan",
+        "url": "https://temukamu-pita-pertemuan-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/temukamu-site.jpg",
+        "description": "Independent concept for Temu Kamu Coffee & Eatery Yogyakarta at Laksda Adisucipto No.53, Demangan, following the official outlet, brand timeline and New 2025 catalogue. Nine sections use Changa One, Onest, cyan, coral and original ribbon still lifes. Six generated visuals are explicitly imagined; conflicting hours and phone details are omitted.",
+        "highlights": [
+          "2021 Express, 2022 Coffee & Eatery and 2023 Yogyakarta expansion (temukamu.id/about-us/); No.53 address (official Yogyakarta and outlet pages)",
+          "Six distinct photo references from official New 2025 catalogue: carafe p.4, three separate latte photos p.6, soup composition p.27 and rice/noodle composition p.28; source images are not republished",
+          "Pita Pertemuan · nine sections · six original generated images committed to repo · actual public Site hero screenshot; current stock and recipe details are not assumed"
+        ]
+      },
+      {
+        "number": "68",
+        "name": "Kebon Ndalem — Bingkai Rasa",
+        "url": "https://kebon-ndalem-bingkai-rasa-jogja.d-raihan2004.chatgpt.site",
+        "img": "/project/1coffe1web/kebon-ndalem-site.jpg",
+        "description": "Independent concept for Kebon Ndalem Coffee & Eatery at Pangeran Diponegoro No.2, Yogyakarta, based on the official hub and linked 2026 food/beverage catalogue. Nine sections pair Instrument Serif, burgundy, brass frames, walnut and cinematic still lifes. Six original generated visuals are labeled as imagined; menu time windows are distinguished from confirmed opening hours.",
+        "highlights": [
+          "Diponegoro No.2 and breakfast/main-menu time-window labels (linktr.ee/kebonndalemjogja); selected coffee, mocktail and dish names/ingredients (linked Food and Beverages Menu Kebon Ndalem 2026)",
+          "Six distinct primary photo compositions from the official PDF: rice p.4, snacks p.13, signature coffee p.16, Coffee & Milk p.17, fresh mocktails p.18 and coffee mocktails p.19; no reference photos republished",
+          "Bingkai Rasa · nine sections · six original generated images committed to repo · actual public hero screenshot; no current-stock, venue-interior or facility claims"
+        ]
+      },
     ],
   },
 ];
@@ -1027,6 +1051,8 @@ export const projects: Project[] = [
 // the `number` written in the data above (its original id) and renumbered 01.. after sorting, so new
 // sites can be appended with the next free number and then slotted into this list.
 const coffeeOrder = [
+  "67", // Temu Kamu Yogyakarta — Pita Pertemuan
+  "68", // Kebon Ndalem — Bingkai Rasa
   "65", // Nest Coffee & Donuts Giwangan — Ring of Gathering
   "66", // Punika Deli — Deli Cabinet
   "63", // Piyama Café — Table Notes
